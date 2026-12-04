@@ -28,30 +28,18 @@ const CancelarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdemS
 	const [dataMotivosCancelamento, setDataMotivosCancelamento] = React.useState([])
 	const [dataItens, setDataitens] = React.useState([])
 
-	const userLogar = () => {
-		console.log('Aqui............')
-	}
-
 	const sendData = async ({
 		motivo_cancel_id
 	}) => {
-
 
 		const data = {
 			motivo_cancel_id
 		}
 
-
 		const { url, options } = ORDEM_SERVICO_CANCEL_POST(idOrdemServico, data, getToken());
-
-
 		const { response, json } = await request(url, options);
-		console.log('Save consulta here')
-		console.log(json)
-		if (json) {
-			console.log('Response Save consulta here')
-			console.log(json)
 
+		if (json) {
 			callback();
 			setShowModalCriarOrdemServico();
 			setCancelarOrdemServico(false);
@@ -68,42 +56,50 @@ const CancelarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdemS
 	}
 
 	const requestAllMotivoCancel = async () => {
-
 		const { url, options } = MOTIVOS_CANCEL_OS_ALL_POST({}, getToken());
-
-
 		const { response, json } = await dataRequest.request(url, options);
-		console.log('All consultas here')
-		console.log(json)
+
 		if (json) {
 			setDataMotivosCancelamento(json)
 		} else {
-
 			setDataMotivosCancelamento([]);
 		}
-
-
 	}
 
 	const preparaMotivoCancelToForm = () => {
-		if (dataMotivosCancelamento.hasOwnProperty('mensagem') && Array.isArray(dataMotivosCancelamento.mensagem) && dataMotivosCancelamento.mensagem.length > 0) {
-			let filiais = dataMotivosCancelamento.mensagem.map(({ id, motivo }, index, arr) => ({ label: motivo, valor: id, props: {} }))
-			filiais.unshift({ label: 'Selecione...', valor: '', props: { selected: 'selected', disabled: 'disabled' } })
+		let data = dataMotivosCancelamento
 
-			return filiais;
+		if (data?.mensagem) {
+			data = data?.mensagem
 		}
+
+		if (data?.data) {
+			data = data?.data
+		}
+
+		if (data?.data) {
+			data = data?.data
+		}
+
+		if (data && Array.isArray(data) && data.length > 0) {
+			let motives = data.map(({ id, motivo }, index, arr) => ({ label: motivo, valor: id, props: {} }))
+			motives.unshift({ label: 'Selecione...', valor: '', props: { selected: 'selected', disabled: 'disabled' } })
+
+			return motives;
+		}
+
 		return []
 	}
 
 	const dataToFormOrdemServico = () => {
 		let obj = { motivo_cancel_id: '' }
+
 		if (dataOrdemServicoChoice && dataOrdemServicoChoice.hasOwnProperty('mensagem')) {
 			let data = dataOrdemServicoChoice.mensagem;
 
 			if (data.hasOwnProperty('motivo_cancel_id')) {
 				obj.motivo_cancel_id = data.motivo_cancel_id;
 			}
-
 		}
 
 		return obj;
@@ -118,7 +114,6 @@ const CancelarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdemS
 
 	}, []);
 
-
 	React.useEffect(() => {
 
 		if (dataOrdemServicoChoice && dataOrdemServicoChoice.hasOwnProperty('mensagem')) {
@@ -127,9 +122,6 @@ const CancelarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdemS
 		}
 
 	}, [])
-
-	console.log('----------------------------- data pais ----------------------------------')
-	console.log(dataToFormOrdemServico())
 
 	if (error) {
 		Swal.fire({
@@ -159,18 +151,11 @@ const CancelarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdemS
 							errors.motivo_cancel_id = "Obrigatório"
 						}
 
-
 						return errors;
 					}
 				}
 
 				onSubmit={async (values, { setSubmitting }) => {
-					/*setTimeout(() => {
-						alert(JSON.stringify(values, null, 2));
-						setSubmitting(false);
-					  }, 400);*/
-					//alert('aqui')
-
 					await sendData({ ...values });
 				}}
 			>

@@ -41,11 +41,6 @@ const Cancelar = ({ idOrdemServico, setIdOrdemServico, callback, atualizarOrdemS
 
 	}, [idOrdemServico])
 
-	/*
-		atualizarOrdemServico && 
-				<Cancelar setCarregandoDadosOrdemServico={null} atualizarOrdemServico={setCancelarOrdemServico} idOrdemServico={clientChoice} setDataOrdemServico={null} setShowModalCriarOrdemServico={setShowModalCancelarOrdemServico} />
-	*/
-	//<Pesquisar idOrdemServico={idOrdemServico} setDataOrdemServico={setDataOrdemServico} setCarregandoDadosOrdemServico={setCarregando} />
 	return (
 		<>
 			{!dataOrdemServico &&
