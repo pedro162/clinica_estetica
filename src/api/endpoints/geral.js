@@ -2262,7 +2262,7 @@ export const ORDEM_SERVICO_CANCEL_POST = (id, data, token) => {
     };
 
     return {
-        url: BASE_URL + '/api/ordem/servico/cancelar/' + id,
+        url: BASE_URL + '/api/v1/work-orders/' + id+'/cancel',
         options: myInit
     }
 }
@@ -2536,7 +2536,7 @@ export const RCA_ONE_GET = (id, token) => {
     };
 
     return {
-        url: BASE_URL + '/api/rca/info/' + id,
+        url: BASE_URL + '/api/v1/sellers/' + id,
         options: myInit
     }
 
@@ -2559,7 +2559,7 @@ export const RCA_SAVE_POST = (data, token) => {
     };
 
     return {
-        url: BASE_URL + '/api/rca/store',
+        url: BASE_URL + '/api/v1/sellers',
         options: myInit
     }
 
@@ -2582,7 +2582,7 @@ export const RCA_UPDATE_POST = (id, data, token) => {
     };
 
     return {
-        url: BASE_URL + '/api/rca/update/' + id,
+        url: BASE_URL + '/api/v1/sellers/' + id,
         options: myInit
     }
 
@@ -3224,7 +3224,7 @@ export const MOTIVOS_CANCEL_OS_ALL_POST = (data, token) => {
     };
 
     return {
-        url: BASE_URL + '/api/motivo/cancelamento/ordem/servico/json',
+        url: BASE_URL + '/api/v1/work-order-canceling-motives-search',
         options: myInit
     }
 
@@ -3246,7 +3246,7 @@ export const MOTIVOS_CANCEL_OS_ONE_GET = (id, token) => {
     };
 
     return {
-        url: BASE_URL + '/api/motivo/cancelamento/ordem/servico/info/' + id,
+        url: BASE_URL + '/api/v1/work-order-canceling-motives/' + id,
         options: myInit
     }
 
@@ -3269,7 +3269,7 @@ export const MOTIVOS_CANCEL_OS_SAVE_POST = (data, token) => {
     };
 
     return {
-        url: BASE_URL + '/api/motivo/cancelamento/ordem/servico/store',
+        url: BASE_URL + '/api/v1/work-order-canceling-motives',
         options: myInit
     }
 
@@ -3292,7 +3292,7 @@ export const MOTIVOS_CANCEL_OS_UPDATE_POST = (id, data, token) => {
     };
 
     return {
-        url: BASE_URL + '/api/motivo/cancelamento/ordem/servico/update/' + id,
+        url: BASE_URL + '/api/v1/work-order-canceling-motives/' + id,
         options: myInit
     }
 
@@ -3314,7 +3314,7 @@ export const MOTIVOS_CANCEL_OS_DELETE_POST = (id, token) => {
     };
 
     return {
-        url: BASE_URL + '/api/motivo/cancelamento/ordem/servico/destroy/' + id,
+        url: BASE_URL + '/api/v1/work-order-canceling-motives/' + id,
         options: myInit
     }
 
@@ -3863,7 +3863,7 @@ export const CONTAS_RECEBER_ITEM_ESTORNAR_POST = (id, data, token) => {
     };
 
     return {
-        url: BASE_URL + '/api/receber/item/estornar/' + id,
+        url: BASE_URL + '/api/receber/item/' + id + '/estornar',
         options: myInit
     }
 

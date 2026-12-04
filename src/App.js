@@ -9,7 +9,8 @@ import {
   PlanoPagamento,
   OperadorFinanceiro,
   CartaoCreditoBandeira,
-  Vendedor
+  Vendedor,
+  OSMotivoCancelamento
 } from './View/index.js'
 import { Router, Route, Switch } from 'react-router'
 import { history } from './history.js'
@@ -185,6 +186,11 @@ function App() {
                 <ProtectedRoute
                   path="/ordem/servico/painel"
                   component={OrdemServico}
+                />
+
+                <ProtectedRoute
+                  path="/configuracoes/os-motivos-cancelamento"
+                  component={OSMotivoCancelamento}
                 />
 
                 <ProtectedRoute
