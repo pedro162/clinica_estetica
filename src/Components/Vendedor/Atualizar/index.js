@@ -76,19 +76,8 @@ const Atualizar = ({ idVendedor, setIdVendedor, callback, atualizarVendedor, set
 
 	}, [idVendedor])
 
-
 	const validarAtualizacao = (data) => {
 		let erros = [];
-
-		let { vrLiquido, vrPago, status, id } = data;
-		vrLiquido = Number(vrLiquido)
-		vrPago = Number(vrPago)
-		let difAberto = vrLiquido - vrPago
-		let difAbertoAbs = Math.abs(difAberto);
-
-		if (!(String(status) == 'aberto')) {
-
-		}
 
 		return erros;
 	}
@@ -138,7 +127,7 @@ const Atualizar = ({ idVendedor, setIdVendedor, callback, atualizarVendedor, set
 	return (
 		<>
 			{!dataVendedor &&
-				<Modal noBtnCancelar={true} noBtnConcluir={true} handleConcluir={() => null} title={'Atualizar vendedor'} size="xs" propsConcluir={{}} labelConcluir={''} dialogClassName={''} aria-labelledby={'aria-labelledby'} labelCanelar="" show={true} showHide={() => { setShowModalVendedor(); }}>
+				<Modal noBtnCancelar={true} noBtnConcluir={true} handleConcluir={() => null} title={'Atualizar Vendedor'} size="xs" propsConcluir={{}} labelConcluir={''} dialogClassName={''} aria-labelledby={'aria-labelledby'} labelCanelar="" show={true} showHide={() => { setShowModalVendedor(); }}>
 					<Load />
 				</Modal>
 			}
@@ -147,7 +136,7 @@ const Atualizar = ({ idVendedor, setIdVendedor, callback, atualizarVendedor, set
 				<Modal
 					handleConcluir={() => { handleConclude(); }}
 					children={<FormModal />}
-					title={'Atualizar vendedor'}
+					title={'Atualizar Vendedor'}
 					size="lg"
 					dialogClassName={''}
 					aria-labelledby={'aria-labelledby'}
