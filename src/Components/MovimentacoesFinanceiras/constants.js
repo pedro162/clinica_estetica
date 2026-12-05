@@ -10,6 +10,8 @@ export const TIPOS_MOVIMENTACAO = [
 export const REFERENCIAS = {
     conta_recebers: 'Contas a receber',
     conta_receber_items: 'Parcela / baixa de contas a receber',
+    conta_pagars: 'Contas a pagar',
+    conta_pagar_items: 'Pagamento de contas a pagar',
 };
 
 const withPlaceholder = (list, placeholder = 'Todos') => [{ label: placeholder, value: '' }, ...list];

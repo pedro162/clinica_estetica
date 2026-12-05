@@ -2,7 +2,7 @@ import {
     faCalendarAlt, faCalendarDay, faListUl, faNotesMedical, faUsers, faUser, faFolderOpen, faLayerGroup,
     faSpa, faFileAlt, faUserMd, faAward, faClock, faWallet, faHandHoldingUsd, faReceipt, faExchangeAlt,
     faCashRegister, faCreditCard, faCalendarCheck, faUniversity, faIdCard, faCog, faSlidersH, faBuilding,
-    faToggleOn, faClipboardList, faUserTie, faBan, faGlobeAmericas, faMap, faCity, faPlus,
+    faToggleOn, faClipboardList, faUserTie, faBan, faGlobeAmericas, faMap, faCity, faPlus, faFileInvoiceDollar, faMoneyCheckAlt,
 } from '@fortawesome/free-solid-svg-icons';
 
 /**
@@ -51,7 +51,9 @@ export const INTERNAL_MENU = [
         items: [
             { label: 'Contas a receber', to: '/financeiro/contas_receber', icon: faHandHoldingUsd },
             { label: 'Parcelas e baixas', to: '/financeiro/contas_receber/item', icon: faReceipt },
-            { label: 'Movimentações', to: '/financeiro/movimentacoes/painel', icon: faExchangeAlt },
+            { label: 'Contas a pagar', to: '/financeiro/contas_pagar', icon: faFileInvoiceDollar, divider: true },
+            { label: 'Pagamentos', to: '/financeiro/contas_pagar/item', icon: faMoneyCheckAlt },
+            { label: 'Movimentações', to: '/financeiro/movimentacoes/painel', icon: faExchangeAlt, divider: true },
             { label: 'Caixas', to: '/financeiro/caixa', icon: faCashRegister },
             { label: 'Formas de pagamento', to: '/financeiro/formas-pagamento', icon: faCreditCard, divider: true },
             { label: 'Planos de pagamento', to: '/financeiro/planos-pagamento', icon: faCalendarCheck },
