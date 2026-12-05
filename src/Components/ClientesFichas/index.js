@@ -37,6 +37,8 @@ const ClientesFichas = ({ ignoreTableActions, callBakSelectedItem, defaultFilter
     const list = useCrudList({ fetchAll: CLIENTES_FICHAS_ENDPOINTS.all, perPage: RECORD_NUMBER_PER_REQUEST });
     const filtersState = useCrudFilters({ list, emptyFilters: EMPTY_FILTERS, labels: LABELS, defaultFilters });
 
+    const embedded = Boolean(callBakSelectedItem || defaultFilters);
+
     useErrorAlert(list.error);
 
     return (
@@ -49,7 +51,7 @@ const ClientesFichas = ({ ignoreTableActions, callBakSelectedItem, defaultFilter
             mobileSearchPlaceholder="Pesquisar cliente..."
             onCadastrar={() => setCadastrar(true)}
             cadastrarLabel="Nova ficha"
-            hideHeader={Boolean(callBakSelectedItem)}
+            hideHeader={embedded}
         >
             <Include
                 list={list}
@@ -57,7 +59,13 @@ const ClientesFichas = ({ ignoreTableActions, callBakSelectedItem, defaultFilter
                 onSelect={callBakSelectedItem ? (row) => callBakSelectedItem(row.id) : undefined}
             />
 
-            {cadastrar && <Cadastrar onClose={() => setCadastrar(false)} onSaved={list.reload} />}
+            {cadastrar && (
+                <Cadastrar
+                    initialValues={defaultFilters?.pessoa_id ? { pessoa_id: defaultFilters.pessoa_id } : undefined}
+                    onClose={() => setCadastrar(false)}
+                    onSaved={list.reload}
+                />
+            )}
         </CrudPage>
     );
 };

@@ -7,7 +7,7 @@ import CadastrarConsulta from '../Consulta/Cadastrar/index.js';
 import CadastrarFicha from '../ClientesFichas/Cadastrar/index.js';
 import SendWhatsApp from '../CanaisNotificacao/WhatsApp/index.js';
 import SendEmail from '../CanaisNotificacao/Email/index.js';
-import Ficha from './Ficha/index.js';
+import FichasDoCliente from './FichasDoCliente.js';
 import { formatDocumento, sexoLabel } from './constants.js';
 import { UserContex } from '../../Context/UserContex.js';
 import Atualizar from './Atualizar/index.js';
@@ -75,9 +75,7 @@ const Include = ({ list, ignoreTableActions, onSelect }) => {
             {action?.type === 'nova_ficha' && (
                 <CadastrarFicha initialValues={{ pessoa_id: action.id }} onClose={close} />
             )}
-            {action?.type === 'ficha' && (
-                <Ficha idCliente={action.id} setIdcliente={close} setFicha={close} callback={close} />
-            )}
+            {action?.type === 'ficha' && <FichasDoCliente cliente={action.row} onClose={close} />}
             {action?.type === 'whatsapp' && (
                 <SendWhatsApp noUseModal={false} idPessoa={action.id} setIdPessoa={close} callback={close} />
             )}
