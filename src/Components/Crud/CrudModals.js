@@ -26,6 +26,7 @@ export const CrudFormModal = ({
     onClose,
     onSaved,
     size = 'lg',
+    submitLabel = 'Salvar',
 }) => {
     const formRef = React.useRef();
     const [saving, setSaving] = React.useState(false);
@@ -56,7 +57,7 @@ export const CrudFormModal = ({
             handleConcluir={() => formRef.current && formRef.current.submitForm()}
             labelCanelar="Fechar"
             propsConcluir={{ disabled: saving || isLoading }}
-            labelConcluir={<><FontAwesomeIcon icon={faCheck} /> {saving ? 'Salvando...' : 'Salvar'}</>}
+            labelConcluir={<><FontAwesomeIcon icon={faCheck} /> {saving ? 'Salvando...' : submitLabel}</>}
         >
             {isLoading
                 ? <Load />

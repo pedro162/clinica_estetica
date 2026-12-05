@@ -13,6 +13,8 @@ export const CONSULTA_ENDPOINTS = {
         destroy: (id) => '/api/atendimento/destroy/' + id,
         destroyMethod: 'GET',
     }),
-    /** Atenção: a rota existe, mas o método `cancelar` ainda não foi implementado no AtendimentoController da API. */
+    /** Cancela (ds_cancelamento obrigatório) e libera o horário do profissional. */
     cancel: (id, data, token) => buildRequest('PUT', '/api/atendimento/cancelar/' + id, { data, token }),
+    /** Conclui o atendimento (status "finalizado") com os valores cobrados: vr_atendimento, vr_desconto, vr_acrescimo, ds_conclusao. */
+    finish: (id, data, token) => buildRequest('PUT', '/api/atendimento/finalizar/' + id, { data, token }),
 };

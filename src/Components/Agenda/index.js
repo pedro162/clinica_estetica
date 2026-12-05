@@ -9,6 +9,10 @@ import { PROFISSIONAIS_ENDPOINTS } from '../Profissionais/Routes/index.js';
 import CadastrarAtendimento from '../Consulta/Cadastrar/index.js';
 import AtualizarAtendimento from '../Consulta/Atualizar/index.js';
 import CancelarAtendimento from '../Consulta/Cancelar/index.js';
+import ConcluirAtendimento from '../Consulta/Concluir/index.js';
+import GerarCobranca from '../Consulta/GerarCobranca/index.js';
+import EmitirAtestado from '../Atestados/EmitirDoAtendimento.js';
+import { valorTotalAtendimento } from '../Consulta/constants.js';
 import useAgendaEvents from './useAgendaEvents.js';
 import {
     today, addDays, addMonths, startOfWeek, toISODate, formatMonthYear, formatShort, formatDayLong,
@@ -49,7 +53,9 @@ const periodOf = (view, cursor) => {
  * Agenda da clínica: calendário de atendimentos (mês, semana, dia e lista).
  *
  *  - Clique num horário vazio (semana/dia) ou no "+" do dia (mês) para agendar.
- *  - Clique num atendimento para ver os detalhes, editar ou cancelar.
+ *  - Clique num atendimento para ver os detalhes, editar, cancelar ou concluir.
+ *  - Ao concluir, é possível gerar o contas a receber para o cliente pagar
+ *    (e, já finalizado, consultar/receber a cobrança e emitir o recibo).
  *  - `defaultFilters` permite abrir a agenda de um cliente ou profissional:
  *      <Agenda defaultFilters={{ profissional_id }} />  /  <Agenda defaultFilters={{ pessoa_id }} />
  */
@@ -63,7 +69,7 @@ const Agenda = ({ defaultFilters, initialView }) => {
     const [cursor, setCursor] = React.useState(today);
     const [filters, setFilters] = React.useState(() => ({ profissional_id: '', status: '', ...(defaultFilters || {}) }));
     const [search, setSearch] = React.useState('');
-    const [action, setAction] = React.useState(null); // { type, event?, values? }
+    const [action, setAction] = React.useState(null); // { type, event?, values?, atendimento?, valor? }
 
     const { events, loading, error, reload } = useAgendaEvents(filters);
     const professionals = useOptionsList(PROFISSIONAIS_ENDPOINTS.all);
@@ -179,11 +185,32 @@ const Agenda = ({ defaultFilters, initialView }) => {
                     onClose={close}
                     onEdit={(event) => setAction({ type: 'editar', event })}
                     onCancel={(event) => setAction({ type: 'cancelar', event })}
+                    onFinish={(event) => setAction({ type: 'concluir', event })}
+                    onCharge={(event) => setAction({ type: 'cobranca', atendimento: event.raw })}
+                    onCertificate={(event) => setAction({ type: 'atestado', atendimento: event.raw })}
                 />
             )}
             {action?.type === 'criar' && <CadastrarAtendimento initialValues={action.values} onClose={close} onSaved={afterSave} />}
             {action?.type === 'editar' && <AtualizarAtendimento id={action.event.id} onClose={close} onSaved={afterSave} />}
             {action?.type === 'cancelar' && <CancelarAtendimento id={action.event.id} onClose={close} onSaved={afterSave} />}
+            {action?.type === 'concluir' && (
+                <ConcluirAtendimento
+                    id={action.event.id}
+                    // Se a cobrança for aberta em seguida, o fechamento do modal não deve apagá-la.
+                    onClose={() => setAction((prev) => (prev?.type === 'concluir' ? null : prev))}
+                    onSaved={({ record, gerarCobranca, values }) => {
+                        reload();
+                        if (!gerarCobranca) return;
+                        setAction({
+                            type: 'cobranca',
+                            atendimento: { ...action.event.raw, ...record, ...values, status: 'finalizado' },
+                            valor: valorTotalAtendimento(values),
+                        });
+                    }}
+                />
+            )}
+            {action?.type === 'cobranca' && <GerarCobranca atendimento={action.atendimento} valor={action.valor} onClose={close} />}
+            {action?.type === 'atestado' && <EmitirAtestado atendimento={action.atendimento} onClose={close} />}
         </>
     );
 };

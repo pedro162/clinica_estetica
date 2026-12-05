@@ -10,6 +10,7 @@ import Visualizar from './Visualizar/index.js';
 import Baixar from './Baixar/index.js';
 import Estornar from './Estornar/index.js';
 import Excluir from './Excluir/index.js';
+import Recibo from '../ContasPagar/Recibo/index.js';
 
 const COLUMNS = [
     { label: 'Código', key: 'id', mobile: false },
@@ -31,7 +32,7 @@ const COLUMNS = [
  */
 const Include = ({ list, ignoreTableActions, onSelect }) => {
     const { dataUser } = React.useContext(UserContex);
-    const [action, setAction] = React.useState(null); // { type, id }
+    const [action, setAction] = React.useState(null); // { type, id, contaPagarId? }
 
     const canEdit = dataUser?.type !== 'external';
     const close = () => setAction(null);
@@ -41,6 +42,7 @@ const Include = ({ list, ignoreTableActions, onSelect }) => {
         canEdit && row.status === 'pago' && { label: 'Estornar', acao: () => setAction({ type: 'estornar', id: row.id }) },
         canEdit && ['aberto', 'pago'].includes(row.status) && { label: 'Editar', acao: () => setAction({ type: 'editar', id: row.id }) },
         { label: 'Visualizar', acao: () => setAction({ type: 'visualizar', id: row.id }) },
+        row.status === 'pago' && Number(row.vrPago) > 0 && { label: 'Recibo', acao: () => setAction({ type: 'recibo', id: row.id, contaPagarId: row.conta_pagar_id }) },
         { label: 'Movimentações', acao: () => setAction({ type: 'movimentacoes', id: row.id }) },
         canEdit && row.status === 'aberto' && { label: 'Excluir', acao: () => setAction({ type: 'excluir', id: row.id }) },
     ].filter(Boolean);
@@ -60,6 +62,7 @@ const Include = ({ list, ignoreTableActions, onSelect }) => {
             {action?.type === 'visualizar' && <Visualizar id={action.id} onClose={close} />}
             {action?.type === 'baixar' && <Baixar id={action.id} onClose={close} onSaved={list.reload} />}
             {action?.type === 'estornar' && <Estornar id={action.id} onClose={close} onSaved={list.reload} />}
+            {action?.type === 'recibo' && <Recibo contaPagarId={action.contaPagarId} itemId={action.id} onClose={close} />}
             {action?.type === 'excluir' && <Excluir id={action.id} onClose={close} onDeleted={list.reload} />}
             {action?.type === 'movimentacoes' && (
                 <Modal show={true} size="xl" title={`Movimentações do pagamento nº ${action.id}`} showHide={close} noBtnConcluir={true} labelCanelar="Fechar">

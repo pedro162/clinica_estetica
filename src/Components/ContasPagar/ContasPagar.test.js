@@ -9,6 +9,8 @@ import {
 } from './constants.js';
 import { validate, toPayload } from './FormContasPagar/index.js';
 import { makeValidate } from './Baixar/index.js';
+import ReciboDocumento from './Recibo/ReciboDocumento.js';
+import { renderDocumentHtml } from '../Documento/index.js';
 
 jest.mock('sweetalert2', () => ({
     __esModule: true,
@@ -67,6 +69,9 @@ const mockApi = (overrides = {}) => {
 
         if (key.includes('/api/pagar/json')) return respond(200, paginated([VENCIDA, PAGA_PARCIAL]));
         if (key.includes('/api/pagar/info/5')) return respond(200, { success: true, data: { ...VENCIDA, vrAberto: undefined, pessoa: { name: 'Fornecedor Alfa' } } });
+        if (key.includes('/api/pagar/item/json')) {
+            return respond(200, { success: true, data: [{ id: 51, conta_pagar_id: 5, status: 'pago', vrPago: '107.000', dtBaixa: '2026-12-05 10:00:00', forma_pagamento: { name: 'Pix' } }] });
+        }
         if (key.includes('/api/caixa/json')) return respond(200, paginated([{ id: 3, name: 'Caixa principal', status_bloqueio: 'liberado' }]));
         if (key.includes('/api/forma_pagamento/json')) return respond(200, paginated([{ id: 1, name: 'Boleto' }, { id: 4, name: 'Pix' }]));
         if (key.includes('/api/forma_pagamento/info/1')) {
@@ -179,6 +184,7 @@ test('lista destaca a conta vencida e oferece apenas as ações permitidas', asy
     fireEvent.click((await screen.findAllByText('Compra de insumos'))[0]);
     expect(await screen.findByText('Pagar (baixar)')).toBeTruthy();
     expect(screen.getByText('Pagamentos (estornar)')).toBeTruthy();
+    expect(screen.getByText('Recibo de pagamento')).toBeTruthy();
     expect(screen.queryByText('Editar')).toBeNull();
     expect(screen.queryByText('Excluir')).toBeNull();
 });
@@ -210,6 +216,36 @@ test('paga a conta pelo caixa escolhido enviando o valor final', async () => {
 
     await waitFor(() => expect(Swal.fire).toHaveBeenCalledWith(expect.objectContaining({ icon: 'success', text: 'Pagamento registrado com sucesso' })));
     await waitFor(() => expect(calls('/api/pagar/json')).toHaveLength(2));
+
+    // Em seguida abre o recibo para o beneficiário assinar.
+    expect(await screen.findByText(/Recibo de pagamento · conta a pagar nº 5/)).toBeTruthy();
+    await waitFor(() => expect(calls('/api/pagar/item/json')).toHaveLength(1));
+    await waitFor(() => expect(document.querySelector('iframe[title^="Recibo de pagamento"]')).toBeTruthy());
+    expect(document.querySelector('iframe[title^="Recibo de pagamento"]').getAttribute('srcdoc')).toContain('Fornecedor Alfa');
+});
+
+test('recibo do contas a pagar: beneficiário recebe da clínica e assina', () => {
+    const conta = {
+        id: 5,
+        descricao: 'Aluguel de dezembro',
+        categoria: 'aluguel',
+        vrLiquido: '300.000',
+        vrPago: '100.000',
+        dtVencimento: '2026-12-10',
+        pessoa: { name: 'Fornecedor Alfa', documento: '12345678000190' },
+        filial: { pessoa: { name: 'Clínica Matriz', documento: '11222333000181' } },
+    };
+    const pagamentos = [{ id: 51, status: 'pago', vrPago: '100.000', dtBaixa: '2026-12-05', forma_pagamento: { name: 'Pix' } }];
+
+    const html = renderDocumentHtml(<ReciboDocumento conta={conta} pagamentos={pagamentos} />);
+
+    expect(html).toContain('Fornecedor Alfa');
+    expect(html).toContain('12.345.678/0001-90');
+    expect(html).toMatch(/declara que recebeu de <strong>Clínica Matriz<\/strong>/);
+    expect(html).toContain('cem reais');
+    expect(html).toContain('Aluguel de dezembro (conta a pagar nº 5, Aluguel)');
+    expect(html).toContain('Saldo em aberto');
+    expect(html).toContain('Nome legível de quem assinou');
 });
 
 test('exclui conta sem pagamentos com DELETE e mostra o erro de regra da API', async () => {

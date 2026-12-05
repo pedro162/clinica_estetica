@@ -2,7 +2,7 @@ import {
     faCalendarAlt, faCalendarDay, faListUl, faNotesMedical, faUsers, faUser, faFolderOpen, faLayerGroup,
     faSpa, faFileAlt, faUserMd, faAward, faClock, faWallet, faHandHoldingUsd, faReceipt, faExchangeAlt,
     faCashRegister, faCreditCard, faCalendarCheck, faUniversity, faIdCard, faCog, faSlidersH, faBuilding,
-    faToggleOn, faClipboardList, faUserTie, faBan, faGlobeAmericas, faMap, faCity, faPlus, faFileInvoiceDollar, faMoneyCheckAlt,
+    faToggleOn, faClipboardList, faUserTie, faBan, faGlobeAmericas, faMap, faCity, faPlus, faFileInvoiceDollar, faMoneyCheckAlt, faFileMedical,
 } from '@fortawesome/free-solid-svg-icons';
 
 /**
@@ -25,6 +25,7 @@ export const INTERNAL_MENU = [
         items: [
             { label: 'Clientes', to: '/clientes/painel', icon: faUser },
             { label: 'Fichas', to: '/fichas/index', icon: faFolderOpen },
+            { label: 'Atestados', to: '/atestados/index', icon: faFileMedical },
             { label: 'Grupos', to: '/grupos/painel', icon: faLayerGroup },
         ],
     },
