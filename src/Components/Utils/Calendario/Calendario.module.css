@@ -1,5 +1,5 @@
 .container_calendar{
-	background: #FFF;
+	background: var(--sb-surface);
 }
 .titulo, .ano{
 	/*margin-top: 20px;*/
@@ -68,10 +68,10 @@
 }
 
 .table thead{
-	background-color: var(--sb-primary);
+	background-color: var(--sb-primary-fill);
 	font-weight: 600;
 	text-transform: uppercase;
-	border-bottom: 2px solid #FFF;
+	border-bottom: 2px solid var(--sb-surface);
 	color: #FFF; 
 
 }
@@ -90,12 +90,12 @@
 }
 
 .table tbody td:hover{
-	background-color: rgba(var(--sb-primary-rgb), 0.85);
+	background-color: var(--sb-primary-fill);
 	color: #f9f9f9;
 }
 
 .table table .dia_atual{
-	background: var(--sb-primary-600);
+	background: var(--sb-primary-fill-hover);
 	color: #f9f9f9;
 }
 
@@ -121,11 +121,11 @@
 	display: block;
 	position: absolute;
 	border-radius: 50%;
-	background-color: rgba(var(--sb-primary-rgb), 0.85);;
+	background-color: var(--sb-primary-fill);;
 }
 
 .event:hover::after{
-	background-color: #f9f9f9;
+	background-color: var(--sb-surface-2);
 }
 
 .ano{

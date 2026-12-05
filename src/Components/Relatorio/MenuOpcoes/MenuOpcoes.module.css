@@ -16,7 +16,7 @@
     transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
 }
 
-.item:hover { background: var(--sb-primary-50); border-color: #E3D2DB; }
+.item:hover { background: var(--sb-primary-50); border-color: var(--sb-border-hover); }
 .item:active { transform: scale(0.99); }
 .item:focus-visible { outline: none; box-shadow: 0 0 0 0.2rem rgba(var(--sb-primary-rgb), 0.2); }
 
@@ -33,9 +33,9 @@
 }
 
 .label { flex: 1; }
-.chevron { color: #C2B6BE; font-size: 0.75rem; }
+.chevron { color: var(--sb-faint); font-size: 0.75rem; }
 
 .success .icon { background: var(--sb-success-100); color: var(--sb-success); }
 .danger .icon { background: var(--sb-danger-100); color: var(--sb-danger); }
-.danger .label { color: #9A3245; }
-.danger:hover { background: var(--sb-danger-100); border-color: #F2CBD2; }
+.danger .label { color: var(--sb-danger-ink); }
+.danger:hover { background: var(--sb-danger-100); border-color: var(--sb-danger-border); }

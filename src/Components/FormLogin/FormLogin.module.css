@@ -3,11 +3,11 @@
 .addon,
 .toggle {
     background: var(--sb-surface-2) !important;
-    border-color: #E2D8DD !important;
+    border-color: var(--sb-border-strong) !important;
     color: var(--sb-muted) !important;
 }
 
-.toggle { border: 1px solid #E2D8DD !important; border-left: 0 !important; text-decoration: none; }
+.toggle { border: 1px solid var(--sb-border-strong) !important; border-left: 0 !important; text-decoration: none; }
 .toggle:hover { color: var(--sb-primary) !important; }
 
 .input { height: 46px; border-left: 0 !important; }

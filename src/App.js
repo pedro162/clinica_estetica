@@ -12,6 +12,7 @@ import {
 import { Router, Route, Switch } from 'react-router'
 import { history } from './history.js'
 import { UserStorange } from './Context/UserContex.js'
+import { ThemeProvider } from './theme/ThemeContext.js'
 import Header from './Components/Header/index.js'
 import { Container } from 'react-bootstrap';
 
@@ -77,6 +78,7 @@ const PROTECTED_ROUTES = [
 function App() {
 
   return (
+    <ThemeProvider>
     <div className="app-shell">
       <Router history={history}>
         <UserStorange>
@@ -97,6 +99,7 @@ function App() {
         </UserStorange>
       </Router>
     </div>
+    </ThemeProvider>
   );
 }
 

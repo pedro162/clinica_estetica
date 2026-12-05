@@ -706,7 +706,7 @@ const Include = ({ dataEstado, loadingData, callBack, setMostarFiltros, nadaEnco
     return (
         <>
             <Row>
-                <Col xs="12" sm="12" md="12" className={'mobile_card_report py-4'} style={{ backgroundColor: '#FFF', }}>
+                <Col xs="12" sm="12" md="12" className={'mobile_card_report py-4'} style={{ backgroundColor: 'var(--sb-surface)', }}>
 
 
 

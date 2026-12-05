@@ -6,6 +6,16 @@
     <link rel="alternate icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#8C4B6E" />
+    <script>
+      /* Aplica o tema salvo (claro/escuro/automático) antes de pintar a tela. Ver src/theme/ThemeContext.js */
+      (function () {
+        try {
+          var pref = localStorage.getItem('sb-theme') || 'auto';
+          var dark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
     <meta
       name="description"
       content="Stúdio Beleza — gestão de clínica de estética"

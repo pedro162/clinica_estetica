@@ -21,7 +21,7 @@
     transition: border-color .15s ease, box-shadow .15s ease, transform .12s ease;
 }
 
-.tile:hover { border-color: #E3D2DB; box-shadow: var(--sb-shadow); transform: translateY(-1px); }
+.tile:hover { border-color: var(--sb-border-hover); box-shadow: var(--sb-shadow); transform: translateY(-1px); }
 
 .icon {
     width: 42px;
@@ -39,4 +39,4 @@
 .text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .label { font-weight: 600; color: var(--sb-ink); font-size: 0.925rem; }
 .description { color: var(--sb-muted); font-size: 0.78rem; }
-.chevron { color: #C2B6BE; font-size: 0.75rem; }
+.chevron { color: var(--sb-faint); font-size: 0.75rem; }

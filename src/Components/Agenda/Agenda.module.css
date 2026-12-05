@@ -14,9 +14,9 @@
 
 /* ---------- Tons por situação ---------- */
 .tone_primary { --tone: var(--sb-primary); --tone-bg: var(--sb-primary-100); --tone-ink: var(--sb-primary-700); }
-.tone_warning { --tone: var(--sb-warning); --tone-bg: var(--sb-warning-100); --tone-ink: #7A5214; }
-.tone_success { --tone: var(--sb-success); --tone-bg: var(--sb-success-100); --tone-ink: #1F6B52; }
-.tone_muted   { --tone: #A99FAD; --tone-bg: #F3EFF1; --tone-ink: var(--sb-muted); }
+.tone_warning { --tone: var(--sb-warning); --tone-bg: var(--sb-warning-100); --tone-ink: var(--sb-warning-ink); }
+.tone_success { --tone: var(--sb-success); --tone-bg: var(--sb-success-100); --tone-ink: var(--sb-success-ink); }
+.tone_muted   { --tone: var(--sb-placeholder); --tone-bg: var(--sb-neutral-100); --tone-ink: var(--sb-muted); }
 
 /* ---------- Barra de ferramentas ---------- */
 .toolbar { padding: 0.9rem 1.1rem 0.75rem; border-bottom: 1px solid var(--sb-border); }
@@ -50,7 +50,7 @@
     display: inline-flex;
     padding: 3px;
     border-radius: 10px;
-    background: #F3EEF1;
+    background: var(--sb-neutral-100);
     gap: 2px;
 }
 
@@ -74,7 +74,7 @@
     gap: 0.5rem;
     min-width: 240px;
     flex: 0 1 300px;
-    border: 1px solid #E2D8DD;
+    border: 1px solid var(--sb-border-strong);
     border-radius: var(--sb-radius-sm);
     padding: 0 0.7rem;
     height: 34px;
@@ -117,8 +117,8 @@
 }
 .monthCell:nth-child(7n) { border-right: 0; }
 .monthCell:hover { background: var(--sb-primary-50); }
-.monthCell.outside { background: #FCFBFB; }
-.monthCell.outside .dayNumber { color: #C2B8C6; }
+.monthCell.outside { background: var(--sb-surface-2); }
+.monthCell.outside .dayNumber { color: var(--sb-faint); }
 
 .monthCellHead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.3rem; }
 
@@ -133,7 +133,7 @@
     font-weight: 600;
     color: var(--sb-ink);
 }
-.isToday .dayNumber { background: var(--sb-primary); color: #fff; }
+.isToday .dayNumber { background: var(--sb-primary-fill); color: var(--sb-on-primary); }
 
 .addButton {
     border: 0;
@@ -206,7 +206,7 @@
     color: var(--sb-ink);
 }
 .timeHeaderDay.isToday .weekdayName { color: var(--sb-primary); }
-.timeHeaderDay.isToday .weekdayNumber { background: var(--sb-primary); color: #fff; }
+.timeHeaderDay.isToday .weekdayNumber { background: var(--sb-primary-fill); color: var(--sb-on-primary); }
 
 .timeScroll { max-height: calc(100vh - 330px); min-height: 420px; overflow-y: scroll; }
 
@@ -228,7 +228,7 @@
     background-image: linear-gradient(to bottom, var(--sb-border) 1px, transparent 1px);
     cursor: copy;
 }
-.dayColToday { background-color: #FDF9FB; }
+.dayColToday { background-color: var(--sb-today-bg); }
 
 .timeEvent {
     position: absolute;
@@ -295,7 +295,7 @@
 .listToday { color: var(--sb-primary); }
 
 .listCount {
-    background: #F3EEF1;
+    background: var(--sb-neutral-100);
     color: var(--sb-muted);
     border-radius: 999px;
     padding: 0 0.5rem;
@@ -315,7 +315,7 @@
     text-align: left;
     transition: border-color .12s ease, box-shadow .12s ease;
 }
-.listItem:hover { border-color: #E3D2DB; box-shadow: var(--sb-shadow-sm); }
+.listItem:hover { border-color: var(--sb-border-hover); box-shadow: var(--sb-shadow-sm); }
 
 .listBar { width: 4px; align-self: stretch; border-radius: 4px; background: var(--tone); }
 .listTime { display: flex; flex-direction: column; min-width: 52px; }
@@ -324,7 +324,7 @@
 .listMain { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .listTitle { font-weight: 600; color: var(--sb-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .listMeta { font-size: 0.8rem; color: var(--sb-muted); }
-.listChevron { color: #C2B6BE; font-size: 0.75rem; }
+.listChevron { color: var(--sb-faint); font-size: 0.75rem; }
 
 /* ---------- Modal do atendimento ---------- */
 .eventSummary {

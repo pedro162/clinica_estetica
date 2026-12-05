@@ -143,7 +143,7 @@ const Details = ({ dataOrdemServicoChoice, carregando, error }) => {
                 <Col xs="12" sm="12" md="12" className={'mobile_card_report'} >
                     <Row className="my-3">
                         <Col xs="12">
-                            <div className={`${estilos['card-detalhes']} p-4 rounded-4 shadow-sm border bg-white`} >
+                            <div className={`${estilos['card-detalhes']} p-4 rounded-4 shadow-sm border`} >
                                 <h5 className="fw-bold mb-3 text-primary">Ordem #{dataFormatDetails?.id}</h5>
 
                                 <div className="mb-3">

@@ -1,5 +1,6 @@
 import React from 'react';
 import FormLogin from '../FormLogin/index.js';
+import ThemeSwitcher from '../../theme/ThemeSwitcher.js';
 import Brand from '../Header/Brand.js';
 import { BRAND } from '../../theme/brand.js';
 import { UserContex } from '../../Context/UserContex.js';
@@ -18,6 +19,7 @@ const Login = () => {
             </aside>
 
             <main className={estilos.formSide}>
+                <ThemeSwitcher compact className={estilos.themeSwitcher} />
                 <div className={estilos.formBox}>
                     <div className={estilos.mobileBrand}><Brand size="lg" /></div>
                     <h1 className={estilos.title}>Boas-vindas</h1>

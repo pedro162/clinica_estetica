@@ -1,7 +1,7 @@
 /* ---------- Barra superior ---------- */
 .navbar {
     min-height: var(--sb-header-height);
-    background: rgba(255, 255, 255, 0.92);
+    background: var(--sb-header-bg);
     backdrop-filter: saturate(160%) blur(10px);
     border-bottom: 1px solid var(--sb-border);
     box-shadow: var(--sb-shadow-sm);
@@ -66,8 +66,8 @@
     font-size: 0.8rem;
     font-weight: 700;
     color: #fff;
-    background: linear-gradient(135deg, var(--sb-primary), var(--sb-accent));
-    box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--sb-primary-100);
+    background: linear-gradient(135deg, var(--sb-primary-fill), #C2A06B);
+    box-shadow: 0 0 0 2px var(--sb-surface), 0 0 0 3px var(--sb-primary-100);
 }
 
 .userName { max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -93,8 +93,8 @@
     font-weight: 700;
     font-size: 1.15rem;
     color: #fff;
-    background: linear-gradient(135deg, var(--sb-primary) 0%, #A86A86 55%, var(--sb-accent) 100%);
-    box-shadow: 0 4px 12px rgba(var(--sb-primary-rgb), 0.3);
+    background: linear-gradient(135deg, var(--sb-primary-fill) 0%, #A86A86 55%, #C2A06B 100%);
+    box-shadow: 0 4px 12px rgba(140, 75, 110, 0.3);
 }
 
 .brandText { display: inline-flex; flex-direction: column; line-height: 1.05; }
@@ -107,3 +107,7 @@
 
 .brandLight { color: #fff; }
 .brandLight .brandTagline { color: rgba(255, 255, 255, 0.8); }
+
+/* Seletor de tema no menu do usuário */
+.themeLabel { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.35rem 0.75rem 0.25rem; }
+.themeSwitcher { padding: 0 0.5rem 0.35rem; min-width: 260px; }

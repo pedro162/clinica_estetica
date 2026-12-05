@@ -84,8 +84,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: var(--sb-primary);
-    color: #fff;
+    background: var(--sb-primary-fill);
+    color: var(--sb-on-primary);
 }
 
 .badge {
@@ -98,12 +98,12 @@
 
 .badgeYes {
     composes: badge;
-    background: #e6f7ee;
-    color: #0f7a3d;
+    background: var(--sb-success-100);
+    color: var(--sb-success-ink);
 }
 
 .badgeNo {
     composes: badge;
-    background: #f1f3f5;
-    color: #6c757d;
+    background: var(--sb-neutral-100);
+    color: var(--sb-muted);
 }

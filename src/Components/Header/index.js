@@ -5,6 +5,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSignOutAlt, faThLarge } from '@fortawesome/free-solid-svg-icons';
 import { UserContex } from '../../Context/UserContex.js';
 import Brand from './Brand.js';
+import ThemeSwitcher from '../../theme/ThemeSwitcher.js';
 import { INTERNAL_MENU, EXTERNAL_MENU } from './menu.js';
 import estilos from './Header.module.css';
 
@@ -76,6 +77,9 @@ const Header = () => {
                         >
                             {dataUser?.email && <NavDropdown.ItemText className={estilos.userEmail}>{dataUser.email}</NavDropdown.ItemText>}
                             {dataUser?.email && <NavDropdown.Divider />}
+                            <NavDropdown.Header className={estilos.themeLabel}>Tema</NavDropdown.Header>
+                            <div className={estilos.themeSwitcher}><ThemeSwitcher /></div>
+                            <NavDropdown.Divider />
                             <NavDropdown.Item onClick={() => { close(); userLogout(); }}>
                                 <FontAwesomeIcon icon={faSignOutAlt} fixedWidth className={estilos.itemIcon} /> Sair
                             </NavDropdown.Item>

@@ -126,7 +126,7 @@ const CadastrarExternoSimples = ({idConsulta, setIdConsulta, callback, atualizar
                 setMostarFiltros={()=>null}
                 mostarFiltros={false}
             />
-            <Row className={'mobile_card_report pb-4'}  style={{backgroundColor:'#FFF', minHeight:'100vh'}}>
+            <Row className={'mobile_card_report pb-4'}  style={{backgroundColor: 'var(--sb-surface)', minHeight:'100vh'}}>
                 
                  <Col  xs="12" sm="12" md={12}>
 				    <FormConsultaExterno noUseModal={true} dataProfissionalDiasExprediente={dataProfissionalDiasExprediente} dataProfissionalHorarios={dataProfissionalHorarios} dataProfissionais={dataProfissionais} dataEspecializacoes={dataEspecializacoes} dataGrupo={dataGrupo} setIdConsulta={setIdConsulta} idConsulta={idConsulta} carregando={false} dataConsultaChoice={dataConsulta} setAtualizarConsulta={setAtualizarConsulta} atualizarConsulta={atualizarConsulta} showModalCriarConsulta={showModalAtualizarConsulta} setShowModalCriarConsulta={()=>{setShowModalAtualizarConsulta();setCadastrarConsulta()}} callback={loadConsultas} />

@@ -64,7 +64,7 @@ const CrudList = ({ columns, getActions, mobileTitle, list, ignoreTableActions, 
 
     return (
         <Row>
-            <Col xs="12" className={'mobile_card_report py-3'} style={{ backgroundColor: '#FFF' }}>
+            <Col xs="12" className={'mobile_card_report py-3'} style={{ backgroundColor: 'var(--sb-surface)' }}>
                 <ListMobile
                     rowsTableArr={mobileRows}
                     loading={loading}
