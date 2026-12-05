@@ -615,7 +615,7 @@ const OrdemServico = (props)=>{
                                 />
                             </Col>
 
-                            <Col  xs="12" sm="12" md="12" className={'mobile_card_report pt-4'}  style={{backgroundColor:'#FFF'}}>
+                            <Col  xs="12" sm="12" md="12" className={'mobile_card_report pt-4'}  style={{backgroundColor: 'var(--sb-surface)'}}>
                                 <Row className={''} >
                                     <Col className={'mx-2'}  >
                                        <Row style={{borderRadius:'24px 24px 24px 24px', border:'1px solid #000'}}>
@@ -693,7 +693,7 @@ const OrdemServico = (props)=>{
                     )
                 }
 
-                <Col style={{backgroundColor:'#FFF'}} className={'pt-3 mobile_card_report'}>
+                <Col style={{backgroundColor: 'var(--sb-surface)'}} className={'pt-3 mobile_card_report'}>
                     <Row>
                         <Col><span style={{fontWeight:'bolder'}} >Resultado</span></Col>
                     </Row>

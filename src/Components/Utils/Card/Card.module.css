@@ -1,18 +1,24 @@
-.headerCard, .headerFooter{
-	height: 50px !important;
-}
-.headerFooter{
-	background-color: #FFF !important;
-	display: flex;
-	justify-content: flex-end;
-	align-items: center;
-	align-content: center;
+.card { overflow: hidden; }
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 52px;
+    padding: 0.6rem 1.1rem;
 }
 
-.bodyCard{
-    overflow: auto !important;
-}
+.title { flex: 1; min-width: 0; }
 
-.card{
-	border: #DADFE3 solid 1px !important;
+.headerActions { display: flex; gap: 0.4rem; flex-shrink: 0; }
+
+.body { overflow: auto; padding: 1.1rem; }
+
+.footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.1rem;
 }

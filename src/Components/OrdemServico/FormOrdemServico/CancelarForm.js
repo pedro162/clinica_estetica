@@ -17,6 +17,7 @@ import Swal from 'sweetalert2'
 
 
 import { TOKEN_POST, CLIENT_ID, CLIENT_SECRET, ORDEM_SERVICO_CANCEL_POST, MOTIVOS_CANCEL_OS_ALL_POST } from '../../../api/endpoints/geral.js'
+import useErrorAlert from '../../../Hooks/useErrorAlert.js';
 
 
 const CancelarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdemServico, idOrdemServico, showModalCriarOrdemServico, setShowModalCriarOrdemServico, callback, cancelarOrdemServico, setCancelarOrdemServico, carregando }) => {
@@ -50,7 +51,7 @@ const CancelarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdemS
 				title: "",
 				text: 'Registrado com sucesso',
 				footer: '',//'<a href="#">Why do I have this issue?</a>'
-				confirmButtonColor: "#07B201",
+				confirmButtonColor: "#8C4B6E",
 			});
 		}
 	}
@@ -123,16 +124,7 @@ const CancelarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdemS
 
 	}, [])
 
-	if (error) {
-		Swal.fire({
-			icon: "error",
-			title: "Oops...",
-			text: error,
-			footer: '',//'<a href="#">Why do I have this issue?</a>'
-			confirmButtonColor: "#07B201",
-			//width:'20rem',
-		});
-	}
+	useErrorAlert(error);
 
 
 	return (

@@ -1,216 +1,59 @@
-import React from 'react';
-import {Formik, ErrorMessage, Field} from 'formik';
-import FormControlInput from '../../FormControl/index.js'
-import FormControlSelect from '../../FormControl/Select.js'
-import {Col, Row} from 'react-bootstrap';
-import Button from '../../FormControl/Button.js';
-import estilos from './FormEspecialidade.module.css'
-import Modal from '../../Utils/Modal/index.js'
-import useFetch from '../../../Hooks/useFetch.js';
-import {UserContex} from '../../../Context/UserContex.js'
-import Load from '../../Utils/Load/index.js'
-import {TOKEN_POST, CLIENT_ID,CLIENT_SECRET, ESPECIALIDADE_SAVE_POST, ESPECIALIDADE_UPDATE_POST, ESPECIALIDADE_ONE_GET} from '../../../api/endpoints/geral.js'
-import Atualizar from '../Atualizar/index.js'
-import Swal from 'sweetalert2'
+import React, { forwardRef, useImperativeHandle } from 'react';
+import { Formik } from 'formik';
+import { Row } from 'react-bootstrap';
+import { FormField, useCrudSubmit } from '../../Crud/index.js';
+import { ESPECIALIDADE_ENDPOINTS } from '../Routes/index.js';
 
-const FormEspecialidade = ({dataEspecialidadeChoice, setIdEspecialidade, idEspecialidade, showModalCriarEspecialidade, setShowModalCriarEspecialidade, callback, atualizarCadastro, setAtualizarCadastro, carregando})=>{
-    
-    const [carregandoDadosChoice, setCarregandoDadosChoice] = React.useState(false)
-	const {data, error, request, loading} = useFetch();
-	const fetchToEspecialidade = useFetch();
+const toInitialValues = (record) => ({
+    name: record?.name ?? '',
+});
 
-	const {getToken, dataUser} = React.useContext(UserContex);
-	const userLogar =  ()=>{
-        console.log('Aqui............')//
-    }
+const isBlank = (value) => String(value ?? '').trim() === '';
 
-    const sendData = async ({
-    		name
-		})=>{
+/** Regras alinhadas com a validação da API. */
+const validate = (values) => {
+    const errors = {};
 
-    	const data = {
-    		'name':name
-    	}
+    ['name'].forEach((field) => {
+        if (isBlank(values[field])) errors[field] = 'Obrigatório';
+    });
 
-        if(atualizarCadastro == true){
-            const {url, options} = ESPECIALIDADE_UPDATE_POST(idEspecialidade, data, getToken());
+    if (!errors.name && String(values.name).trim().length < 2) errors.name = 'Informe pelo menos 2 caracteres';
 
+    return errors;
+};
 
-            const {response, json} = await request(url, options);
-            console.log('Save clients here')
-            console.log(json)
-            if(json){
-                console.log('Response Save clients here')
-                console.log(json)
-                
-                callback();
-                setShowModalCriarEspecialidade();
-                setAtualizarCadastro(false);
-                setIdEspecialidade(null);
+const FormEspecialidade = forwardRef(({ id, record, setCarregando, onSuccess }, ref) => {
+    const formikRef = React.useRef();
+    const { submit } = useCrudSubmit({
+        save: ESPECIALIDADE_ENDPOINTS.save,
+        update: ESPECIALIDADE_ENDPOINTS.update,
+        id,
+        setCarregando,
+        onSuccess,
+    });
 
-                Swal.fire({
-                  icon: "success",
-                  title: "",
-                  text: 'Registrado com sucesso',
-                  footer: '',//'<a href="#">Why do I have this issue?</a>'
-                  confirmButtonColor: "#07B201",
-                });
+    useImperativeHandle(ref, () => ({
+        submitForm: () => formikRef.current && formikRef.current.handleSubmit(),
+    }));
 
-            }
-
-        }else{
-
-
-        	const {url, options} = ESPECIALIDADE_SAVE_POST(data, getToken());
-
-
-            const {response, json} = await request(url, options);
-            console.log('Save clients here')
-            console.log(json)
-            if(json){
-                console.log('Response Save clients here')
-            	console.log(json)
-            	
-            	callback();
-            	setShowModalCriarEspecialidade();
-                setAtualizarCadastro(false);
-
-                Swal.fire({
-                  icon: "success",
-                  title: "",
-                  text: 'Registrado com sucesso',
-                  footer: '',//'<a href="#">Why do I have this issue?</a>'
-                  confirmButtonColor: "#07B201",
-                });
-            }
-
-        }
-
-    }
-
-
-    const dataToFormEspecialidade = ()=>{
-    	let obj = {name:''}
-    	if(dataEspecialidadeChoice && dataEspecialidadeChoice.hasOwnProperty('mensagem')){
-    		let data = dataEspecialidadeChoice.mensagem;
-           
-    		if(data.hasOwnProperty('name')){
-                obj.name = data.name;
-    		}
-
-    	}
-    	
-    	//console.log(obj)
-    	return obj;
-    }
-
-    if(error){
-        Swal.fire({
-            icon: "error",
-            title: "Oops...",
-            text: error,
-            footer: '',//'<a href="#">Why do I have this issue?</a>'
-            confirmButtonColor: "#07B201",
-            //width:'20rem',
-        });
-    }
-    
-
-	return(
-
-		<>
-			 <Formik 
-
-                initialValues={{... dataToFormEspecialidade()}}
-                validate={
-                    values=>{
-
-                        const errors = {}
-
-                        if(!values.name){
-                            errors.name="Obrigatório"
-                        }
-                        return errors;
-                    }
-                }
-
-                onSubmit={async (values, {setSubmitting})=>{
-                    
-                    await sendData({...values});
-
-                }}
-            >
-                {
-                    (
-                        {
-                            values,
-                            errors,
-                            touched,
-                            handleChange,
-                            handleBlur,
-                            handleSubmit,
-                            isSubmitting
-                        }
-                    )=>(
-
-                        <Modal  handleConcluir={()=>{handleSubmit(); }}  title={ (atualizarCadastro == true ? 'Atualizar' : 'Cadastrar')+' especialidade'} size="lg" propsConcluir={{'disabled':loading}} labelConcluir={loading ? 'Salvando...' : 'Concluir'} dialogClassName={''} aria-labelledby={'aria-labelledby'} labelCanelar="Fechar" show={showModalCriarEspecialidade} showHide={()=>{setShowModalCriarEspecialidade();setAtualizarCadastro(false);setIdEspecialidade(null);}}>
-                                {
-                                    carregando && carregando==true
-                                    ?
-                                        (<Load/>)
-                                    :
-                                        (                 
-	                        <form onSubmit={()=>handleSubmit()}>
-	                            <Row className="my-3">
-	                        		<Col xs="12" sm="12" md="12">
-	                        			<span className="label_title_grup_forms">Dados básicos</span>
-	                        		</Col>
-	                        	</Row>
-	                        	<Row className="mb-1">
-	                        		<Col xs="12" sm="12" md="12">
-	                        			 <Field
-				                                data={
-				                                    {
-				                                        hasLabel:true,
-				                                        contentLabel:'Nome *',
-				                                        atributsFormLabel:{
-
-				                                        },
-				                                        atributsFormControl:{
-				                                            type:'text',
-				                                            name:'name',
-				                                            placeholder:'fulano de tal',
-				                                            id:'name',
-				                                            onChange:handleChange,
-				                                            onBlur:handleBlur,
-				                                            value:values.name,
-				                                            className:`${estilos.input}`,
-				                                            size:"sm"
-				                                        },
-				                                        atributsContainer:{
-				                                            className:''
-				                                        }
-				                                    }
-				                                }
-				                               
-				                                component={FormControlInput}
-				                            ></Field>
-				                            <ErrorMessage className="alerta_error_form_label" name="name" component="div" />
-                                        </Col>
-
-                                        
-	                        	</Row>
-	                        </form>
-                            )
-                            
-                            }       
-
-                        </Modal>
-                    )
-                }
-            </Formik>
-		</>
-	)
-}
+    return (
+        <Formik
+            innerRef={formikRef}
+            initialValues={toInitialValues(record)}
+            enableReinitialize={true}
+            validate={validate}
+            onSubmit={(values) => submit(values)}
+        >
+            {({ handleSubmit }) => (
+                <form onSubmit={handleSubmit} id="FormEspecialidade" noValidate>
+                    <Row>
+                        <FormField name="name" label="Nome" required autoFocus maxLength={255} md={12} />
+                    </Row>
+                </form>
+            )}
+        </Formik>
+    );
+});
 
 export default FormEspecialidade;

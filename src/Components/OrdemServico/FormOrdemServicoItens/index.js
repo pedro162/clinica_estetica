@@ -11,7 +11,6 @@ import { UserContex } from '../../../Context/UserContex.js'
 import Required from '../../FormControl/Required.js';
 import Load from '../../Utils/Load/index.js'
 import AlertaDismissible from '../../Utils/Alerta/AlertaDismissible.js'
-import OrdemServicoItens from '../../OrdemServicoItens/index.js'
 import TableForm from '../../Relatorio/TableForm/index.js';
 import ListMobile from '../../Relatorio/ListMobile/index.js';
 import { FORMAT_CALC_COD, FORMAT_MONEY } from '../../../functions/index.js'
@@ -962,6 +961,8 @@ const FormOrdemServicoItens = ({ dataOrdemServicoChoice, setDataOrdemServicoGlob
 	}
 
 	const gerarListMobileRelatorio = () => {
+		let data = [];
+		let dataRegistro = dataItens
 
 		if (dataRegistro?.mensagem) {
 			dataRegistro = dataRegistro?.mensagem;
@@ -1065,6 +1066,7 @@ const FormOrdemServicoItens = ({ dataOrdemServicoChoice, setDataOrdemServicoGlob
 
 	const gerarTitleCobTable = () => {
 		let tableTitle = [
+			{
 				label: 'Código',
 				props: {}
 			},

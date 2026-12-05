@@ -1,0 +1,109 @@
+.detailsCard {
+    background-color: var(--sb-surface-2);
+    border: 1px solid var(--sb-border);
+    border-radius: var(--sb-radius);
+    padding: 1.25rem 1.5rem 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.detailsTitle {
+    font-family: var(--sb-font-display);
+    font-size: 1.5rem;
+    color: var(--sb-ink);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--sb-border);
+}
+
+.detailsLabel {
+    color: var(--sb-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.15rem;
+}
+
+.detailsValue {
+    color: var(--sb-ink);
+    font-size: 0.95rem;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+.formSection {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sb-primary);
+    margin: 0.75rem 0 1rem;
+}
+
+.formSection::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sb-border);
+}
+
+.mobileSearch {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--sb-border);
+    border-radius: 999px;
+    padding: 0 0.5rem 0 1.1rem;
+    background: var(--sb-surface);
+    box-shadow: var(--sb-shadow-sm);
+}
+
+.mobileSearch:focus-within {
+    border-color: rgba(var(--sb-primary-rgb), 0.5);
+    box-shadow: 0 0 0 0.2rem rgba(var(--sb-primary-rgb), 0.12);
+}
+
+.mobileSearch input {
+    border: none;
+    outline: 0;
+    box-shadow: none !important;
+    height: 46px;
+    flex: 1;
+    background: transparent;
+    color: var(--sb-ink);
+}
+
+.mobileSearch button {
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sb-primary-fill);
+    color: var(--sb-on-primary);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.2em 0.6em;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badgeYes {
+    composes: badge;
+    background: var(--sb-success-100);
+    color: var(--sb-success-ink);
+}
+
+.badgeNo {
+    composes: badge;
+    background: var(--sb-neutral-100);
+    color: var(--sb-muted);
+}

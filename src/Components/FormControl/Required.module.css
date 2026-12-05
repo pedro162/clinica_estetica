@@ -1,31 +1,33 @@
 .no_suggestions {
-    color: #999;
-    padding: 0.5rem;
-  }
-  
-  .suggestions {
-    border: 1px solid #999;
-    border-top-width: 0;
+    color: var(--sb-muted);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+}
+
+.suggestions {
+    position: relative;
+    z-index: 5;
+    background: var(--sb-surface);
+    border: 1px solid var(--sb-border);
+    border-radius: var(--sb-radius-sm);
+    box-shadow: var(--sb-shadow);
     list-style: none;
-    margin-top: 0;
-    max-height: 143px;
+    margin-top: 0.25rem;
+    max-height: 200px;
     overflow-y: auto;
-    padding-left: 0;
-    width: calc(300px + 1rem);
-  }
-  
-  .suggestions li {
-    padding: 0.5rem;
-  }
-  
-  .suggestion_active,
-  .suggestions li:hover {
-    background-color: #008f68;
-    color: #fae042;
+    padding: 0.25rem;
+    width: 100%;
+}
+
+.suggestions li {
+    padding: 0.45rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+}
+
+.suggestion_active,
+.suggestions li:hover {
+    background-color: var(--sb-primary-50);
+    color: var(--sb-primary-700);
     cursor: pointer;
-    font-weight: 700;
-  }
-  
-  .suggestions li:not(:last-of-type) {
-    border-bottom: 1px solid #999;
-  }
+}

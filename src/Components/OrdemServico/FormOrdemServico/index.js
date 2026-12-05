@@ -22,6 +22,7 @@ import { TOKEN_POST, CLIENT_ID, CLIENT_SECRET, SERVICO_SAVE_POST, SERVICO_ALL_PO
 import Vendedor from '../../Vendedor/index.js';
 import Clientes from '../../Clientes/index.js';
 import Filial from '../../Filial/index.js';
+import useErrorAlert from '../../../Hooks/useErrorAlert.js';
 
 
 const FormOrdemServico = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdemServico, idOrdemServico, showModalCriarOrdemServico, setShowModalCriarOrdemServico, callback, atualizarOrdemServico, setAtualizarOrdemServico, carregando }) => {
@@ -71,7 +72,7 @@ const FormOrdemServico = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOr
 				title: "",
 				text: 'Registrado com sucesso',
 				footer: '',
-				confirmButtonColor: "#07B201",
+				confirmButtonColor: "#8C4B6E",
 			});
 		}
 	}
@@ -92,7 +93,7 @@ const FormOrdemServico = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOr
 	const dataToFormOrdemServico = () => {
 		let obj = {
 			filial_id: '', vrTotal: '',
-			status: '', observacao: '', dsArquivo: '', pessoa_id: '', pessoa_name: '', pessoa_rca_id: '', filial_id: '', filial_name: '', user_id: '', user_update_id: '', active: '', deleted_at: '', created_at: '', updated_at: '', vr_final: '', vr_desconto: '', pct_acrescimo: '', vr_acrescimo: '', profissional_id: '', pct_desconto: ''
+			status: '', observacao: '', dsArquivo: '', pessoa_id: '', pessoa_name: '', pessoa_rca_id: '', filial_name: '', user_id: '', user_update_id: '', active: '', deleted_at: '', created_at: '', updated_at: '', vr_final: '', vr_desconto: '', pct_acrescimo: '', vr_acrescimo: '', profissional_id: '', pct_desconto: ''
 		}
 
 		let data = dataOrdemServicoChoice;
@@ -221,16 +222,7 @@ const FormOrdemServico = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOr
 	}, []);
 
 
-	if (error) {
-		Swal.fire({
-			icon: "error",
-			title: "Oops...",
-			text: error,
-			footer: '',
-			confirmButtonColor: "#07B201",
-			//width:'20rem',
-		});
-	}
+	useErrorAlert(error);
 
 	return (
 

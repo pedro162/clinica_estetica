@@ -23,8 +23,6 @@ import ContasReceber from '../ContasReceber/index.js'
 import Finalizar from './Finalizar/index.js'
 import Visualizar from './Visualizar/index.js'
 import { FORMAT_CALC_COD, FORMAT_MONEY } from '../../functions/index.js'
-import { Button } from 'bootstrap';
-import reactDom from 'react-dom';
 
 const Include = ({ dataEstado, loadingData, callBack, setMostarFiltros, nadaEncontrado, idOrdemCriada, nextPage, setNextPage, usePagination, setUsePagination, totalPageCount, setTotalPageCount, ...props }) => {
     const { data, error, request, loading } = useFetch();
@@ -47,6 +45,8 @@ const Include = ({ dataEstado, loadingData, callBack, setMostarFiltros, nadaEnco
     const [defaultFiltersCobReceber, setDefaultFiltersCobReceber] = React.useState({})
     const [isScrollAtBottom, setIsScrollAtBottom] = React.useState(false)
     const [nrPageAtual, setNrPageAtual] = React.useState(null)
+    const [qtdItemsTo, setQtdItemsTo] = React.useState(null)
+    const [qtdItemsTotal, setQtdItemsTotal] = React.useState(null)
     const { getToken } = React.useContext(UserContex);
     const divRef = React.useRef(null)
 
@@ -56,22 +56,9 @@ const Include = ({ dataEstado, loadingData, callBack, setMostarFiltros, nadaEnco
         }
     }
 
-    const handleTotalItems = () => {
-        if (Number(estado?.data?.to > 0)) {
-            setQtdItemsTo(estado?.data?.to)
-        }
-
-        if (Number(estado?.data?.to > 0)) {
-            setQtdItemsTo(estado?.data?.to)
-        }
-
-        if (Number(estado?.data?.total > 0)) {
-            setQtdItemsTotal(estado?.data?.total)
-        }
-
-        if (Number(estado?.data?.total > 0)) {
-            setQtdItemsTotal(estado?.data?.total)
-        }
+    const handleTotalItems = (paginator) => {
+        setQtdItemsTo(Number(paginator?.to) > 0 ? paginator.to : null)
+        setQtdItemsTotal(Number(paginator?.total) > 0 ? paginator.total : null)
     }
 
     const nextPageRout = () => {
@@ -701,6 +688,7 @@ const Include = ({ dataEstado, loadingData, callBack, setMostarFiltros, nadaEnco
         setOrdemServico(dataEstado?.data)
         setNrPageAtual(dataEstado?.data?.data?.current_page)
         handleTotalPages();
+        handleTotalItems(dataEstado?.data?.data);
         /*if(dataEstado?.mensagem?.data){
             setOrdemServico([...estado, ...dataEstado?.mensagem?.data])
         }else{
@@ -718,7 +706,7 @@ const Include = ({ dataEstado, loadingData, callBack, setMostarFiltros, nadaEnco
     return (
         <>
             <Row>
-                <Col xs="12" sm="12" md="12" className={'mobile_card_report py-4'} style={{ backgroundColor: '#FFF', }}>
+                <Col xs="12" sm="12" md="12" className={'mobile_card_report py-4'} style={{ backgroundColor: 'var(--sb-surface)', }}>
 
 
 
@@ -740,6 +728,8 @@ const Include = ({ dataEstado, loadingData, callBack, setMostarFiltros, nadaEnco
                         nrPageAtual={nrPageAtual}
                         lastPageRout={lastPageRout}
                         totalPageCount={totalPageCount}
+                        qtdItemsTo={qtdItemsTo}
+                        qtdItemsTotal={qtdItemsTotal}
                     />
 
                 </Col>
@@ -762,6 +752,8 @@ const Include = ({ dataEstado, loadingData, callBack, setMostarFiltros, nadaEnco
                         nrPageAtual={nrPageAtual}
                         lastPageRout={lastPageRout}
                         totalPageCount={totalPageCount}
+                        qtdItemsTo={qtdItemsTo}
+                        qtdItemsTotal={qtdItemsTotal}
 
 
                     />

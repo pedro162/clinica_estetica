@@ -1,133 +1,73 @@
+/* ==========================================================================
+   Estilos globais e classes legadas usadas pelos componentes.
+   Cores, fontes e componentes do Bootstrap: src/theme/theme.css
+   ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@1,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap');
+*, *::before, *::after { box-sizing: border-box; }
 
-*{
-    box-sizing:border-box !important;
-    letter-spacing: 0.07em;
+body {
+    margin: 0;
+    padding-top: var(--sb-header-height);
 }
 
-body{
-    padding-top: 4rem;
-    margin:0px;
-    color: #333;
-    --type-first:Helvetica, Arial, sans-serif;
-    --type-second: 'Spectral', Georgea;
-    --type-thirt: 'Dancing Script', cursive;
-    font-family: var(--type-first);
-    background-color: #FFF;/*DDD*/
-    
-}
+h1, h2, h3, h4, h5, h6, p { margin: 0; }
 
-* ::-webkit-scrollbar{
-	width: 18px;
-}
+ul, li { list-style: none; padding: 0; margin: 0; }
 
-* ::-webkit-scrollbar-thumb{
-	background: #74D4F2;
-	border-left: 4px solid #faf6ed;
-	border-right: 4px solid #faf6ed;
-}
+img { display: block; max-width: 100%; }
 
-* ::-webkit-scrollbar-track{
-	background: #f1faed;
-}
+a { text-decoration: none; color: inherit; }
 
-.back_container{
-    background: #FFF;
-    padding: 20px 50px !important;
-    margin-top: 20px !important
-}
-
-h1, h2,h3,h4,h5,h6,p{
-    margin: 0px;
-}
-
-ul,li{
-    list-style: none;
-    padding: 0px;
-    margin: 0px;
-}
-
-img{
-    display: block;
-    max-width: 100%;
-}
-
-button, input{
-    display: block;
-    font-size: 1rem;
-    font-family: var(--type-first);
-    color: #333;
-}
-
-a{
-    text-decoration: none;
-    color: #333;
-}
-
-.container{
-    /* max-width: 50rem; */
-    padding: 0px 1rem;
+/* ---------- Layout ---------- */
+.app-main {
+    max-width: 1440px;
     margin: 0 auto;
+    padding: 1.5rem 1.5rem 3rem;
 }
 
-.mainContainer{
-    margin-top: 2rem;
+@media (max-width: 767.98px) {
+    .app-main { padding: 1rem 0.75rem 5rem; }
 }
-.cardFilter{
+
+.container { padding: 0 1rem; margin: 0 auto; }
+.mainContainer { margin-top: 2rem; }
+
+.back_container {
+    background: var(--sb-surface);
+    border: 1px solid var(--sb-border);
+    border-radius: var(--sb-radius);
+    padding: 20px 50px !important;
+    margin-top: 20px !important;
+}
+
+/* Card padrão das listagens/filtros */
+.cardFilter {
     height: auto !important;
-    box-shadow: 0 2px 5px #CCC;
-    margin-bottom: 20px !important;
+    margin-bottom: 1.25rem !important;
 }
 
-.botao_success{
-    background: #74D4F2 !important;
-    color: #FFF !important;
+/* Alterna tabela (desktop) x cards (mobile) */
+.mobile_card_report { display: block; }
+.default_card_report { display: none; }
+
+@media (min-width: 1024px) {
+    .mobile_card_report { display: none; }
+    .default_card_report { display: block; }
 }
 
-.botao_success:focus,
-.botao_success:focus-visible {
-  outline: none !important;
-  box-shadow: 0 0 0 3px rgba(116, 212, 242, 0.5) !important;
-}
-
-.botao_success:hover{
-    background: #36BFEA !important;
-}
-
-.alerta_error_form{
-    border: 1px solid red !important;
-}
-
-.alerta_error_form_label{
-    color: red !important;
-    font-size: 12px !important;
-}
-
-.label_title_grup_forms{
-    font-size: 12pt !important;
+/* Títulos de grupos dentro dos formulários legados */
+.label_title_grup_forms {
+    font-size: 0.75rem !important;
     text-transform: uppercase !important;
-    color: #1A1A1A !important;
-    font-weight: bolder !important;
-
+    letter-spacing: 0.06em;
+    color: var(--sb-primary) !important;
+    font-weight: 700 !important;
 }
 
-.label_title_modal{
-    font-size: 18pt !important;
-    text-transform: uppercase !important;
-    color: #FFF !important;
-    font-weight: bolder !important;
-
-}
-
-.header_modal{
-    background-color: #36BFEA !important;
-
-}
-.modal-90w{
-    min-width: 90%;
-}
+/* Modal (classes aplicadas pelo componente Utils/Modal) */
+.label_title_modal { color: var(--sb-ink) !important; }
+.header_modal { background-color: var(--sb-surface) !important; }
+.modal-90w { min-width: 90%; }
 
 @media only screen and (max-width: 768px) {
     .modal-os-fullscreen-mobile {
@@ -144,176 +84,141 @@ a{
         flex-direction: column;
     }
 
-    .modal-os-fullscreen-mobile .modal-header {
-        padding: 0.75rem 1rem;
-    }
-
-    .modal-os-fullscreen-mobile .modal-title {
-        font-size: 1.1rem;
-        line-height: 1.2;
-    }
-
-    .modal-os-fullscreen-mobile .modal-body {
-        padding: 0.75rem 1rem;
-        flex: 1 1 auto;
-        overflow-y: auto;
-    }
-
-    .modal-os-fullscreen-mobile .modal-footer {
-        padding: 0.5rem 0.75rem;
-        margin-top: auto;
-        background: #fff;
-        border-top: 1px solid #e9ecef;
-    }
+    .modal-os-fullscreen-mobile .modal-header { padding: 0.75rem 1rem; }
+    .modal-os-fullscreen-mobile .modal-title { font-size: 1.2rem; line-height: 1.2; }
+    .modal-os-fullscreen-mobile .modal-body { padding: 0.75rem 1rem; flex: 1 1 auto; overflow-y: auto; }
+    .modal-os-fullscreen-mobile .modal-footer { padding: 0.5rem 0.75rem; margin-top: auto; }
 }
 
-.main_class{
-    /*width: 100% !important;
-    padding: 0px !important;
-    margin: 0px !important;*/
-
+/* ---------- Cabeçalho de página ---------- */
+.sb-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
 }
 
-.container_mobile{
-   /* padding: 0px !important;
-    margin:0px !important;*/
+.sb-page-title {
+    font-family: var(--sb-font-display);
+    font-size: 2.1rem;
+    font-weight: 600;
+    color: var(--sb-ink);
+    line-height: 1.1;
 }
 
-.mobile_card_report{
-    
-    /* Small devices (portrait tablets and large phones, 600px and up) */
-    @media only screen and (max-width: 600px) {
-        display: block;
-    }
+.sb-page-actions { display: flex; gap: 0.5rem; }
 
-    /* Medium devices (landscape tablets, 768px and up) */
-    @media only screen and (max-width: 768px) {
-        display: block;
-    }
-
-    /* Medium devices (landscape tablets, 768px and up) */
-    @media only screen and (max-width: 800px) {
-        display: block;
-    }
-
-    /* Extra large devices (large laptops and desktops, 1200px and up) 1200px*/
-    @media only screen and (min-width: 1024px) {
-        display: none;
-    }
+@media (max-width: 767.98px) {
+    .sb-page-title { font-size: 1.7rem; }
 }
 
-.default_card_report{
+/* ---------- Badges de situação ---------- */
+.sb-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.2em 0.65em;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+.sb-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.sb-badge-success { background: var(--sb-success-100); color: var(--sb-success-ink); }
+.sb-badge-warning { background: var(--sb-warning-100); color: var(--sb-warning-ink); }
+.sb-badge-danger  { background: var(--sb-danger-100);  color: var(--sb-danger-ink); }
+.sb-badge-info    { background: var(--sb-info-100);    color: var(--sb-info-ink); }
+.sb-badge-primary { background: var(--sb-primary-100); color: var(--sb-primary-700); }
+.sb-badge-muted   { background: var(--sb-neutral-100);               color: var(--sb-muted); }
 
+.sb-modal-menu { max-width: 400px; }
 
-    @media only screen and (min-width: 50px) {
-        display: none;
-    }
+/* ---------- Listagens: cards do mobile ---------- */
+.sb-list { padding-top: 0.25rem; }
 
+.sb-list-item {
+    margin: 0 0 0.6rem !important;
+    padding: 0.85rem 0.6rem;
+    background: var(--sb-surface);
+    border: 1px solid var(--sb-border);
+    border-radius: var(--sb-radius);
+    box-shadow: var(--sb-shadow-sm);
+    cursor: pointer;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.sb-list-item:active { border-color: var(--sb-border-hover); box-shadow: var(--sb-shadow); }
 
-    @media only screen and (min-width: 100px) {
-        display: none;
-    }
-
-    @media only screen and (min-width: 200px) {
-        display: none;
-    }
-
-    @media only screen and (min-width: 300px) {
-        display: none;
-    }
-
-    @media only screen and (min-width: 400px) {
-        display: none;
-    }
-
-    @media only screen and (min-width: 500px) {
-        display: none;
-    }
-
-    /* Small devices (portrait tablets and large phones, 600px and up) */
-    @media only screen and (min-width: 600px) {
-        display: none;
-    }
-
-    /* Medium devices (landscape tablets, 768px and up) */
-    @media only screen and (min-width: 768px) {
-        display: none;
-    }
-    
-
-    /* Medium devices (landscape tablets, 768px and up) */
-    @media only screen and (max-width: 800px) {
-        display: none;
-    }
-
-    /* Extra large devices (large laptops and desktops, 1200px and up) */
-    @media only screen and (min-width: 1024px) {
-        display: block;
-    }
-
-    /* Extra large devices (large laptops and desktops, 1200px and up) */
-    @media only screen and (min-width: 1200px) {
-        display: block;
-    }
+.sb-list-icon-col { display: flex; align-items: flex-start; justify-content: center; }
+.sb-list-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sb-primary-100);
+    color: var(--sb-primary);
+    font-size: 1.05rem;
 }
 
+.sb-list-title { font-weight: 600; font-size: 0.95rem; color: var(--sb-ink); }
+.sb-list-label { color: var(--sb-muted); font-size: 0.78rem; }
+.sb-list-value { color: var(--sb-text); font-size: 0.85rem; }
 
-@media only screen and (max-width: 50px) {
-  .container_mobile{
-        /*padding: 0px !important;
-        margin:0px !important;*/
+/* ---------- Estado vazio e paginação ---------- */
+.sb-empty {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 2.5rem 1rem !important;
+    color: var(--sb-muted);
+    font-size: 0.85rem;
+    text-align: center;
+    cursor: default;
+}
+td.sb-empty { display: table-cell !important; }
+td.sb-empty span { display: block; }
+.sb-empty-title { font-family: var(--sb-font-display); font-size: 1.35rem; color: var(--sb-ink); }
 
-    }
+.sb-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+}
+.sb-pagination-info { color: var(--sb-muted); font-size: 0.8rem; }
+
+/* ---------- Títulos de card com contador ---------- */
+.sb-card-title { display: inline-flex; align-items: center; gap: 0.5rem; }
+.sb-count {
+    background: var(--sb-primary-100);
+    color: var(--sb-primary-700);
+    border-radius: 999px;
+    padding: 0.05rem 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
 }
 
-
-@media only screen and (max-width: 100px) {
-    .container_mobile{
-        padding: 0px !important;
-
-    }
+/* ---------- Filtros ativos (chips) ---------- */
+.sb-chips { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; margin-left: 0.5rem; vertical-align: middle; }
+.sb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid var(--sb-border-hover);
+    background: var(--sb-primary-50);
+    color: var(--sb-primary-700);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
 }
-
-@media only screen and (max-width: 200px) {
-    .container_mobile{
-        /*padding: 0px !important;
-        margin:0px !important;*/
-
-    }
-}
-
-@media only screen and (max-width: 300px) {
-    .container_mobile{
-        /*padding: 0px !important;
-        margin:0px !important;*/
-
-    }
-}
-
-@media only screen and (max-width: 400px) {
-    .container_mobile{
-        /*padding: 0px !important;
-        margin:0px !important;*/
-
-    }
-}
-
-@media only screen and (max-width: 500px) {
-    .container_mobile{
-        /*padding: 0px !important;
-        margin:0px !important;*/
-
-    }
-}
-
-/* Small devices (portrait tablets and large phones, 600px and up) */
-@media only screen and (max-width: 600px) {
-    .container_mobile{
-        /*padding: 0px !important;
-        margin:0px !important;*/
-
-    }
-}
-
-
-/*-------------------------------------------------------------------*/
+.sb-chip:hover { background: var(--sb-primary-100); }
+.sb-chip svg { font-size: 0.7rem; opacity: 0.7; }

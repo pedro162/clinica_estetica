@@ -1,55 +1,14 @@
 import React from 'react';
-import useFetch from '../../../Hooks/useFetch.js';
-import { TOKEN_POST, CLIENT_ID, CLIENT_SECRET, CLIENTES_ONE_GET, ESTADO_ALL_POST } from '../../../api/endpoints/geral.js'
-import { UserContex } from '../../../Context/UserContex.js'
-import FormCidade from '../FormCidade/index.js'
-import Pesquisar from '../Pesquisar/index.js'
-import Modal from '../../Utils/Modal/index.js'
-import Load from '../../Utils/Load/index.js'
+import { CrudFormModal } from '../../Crud/index.js';
+import FormCidade from '../FormCidade/index.js';
 
-const Cadastrar = ({ idCidade, setIdCidade, callback, atualizarCadastro, setAtualizarCadastro, cadastrarCidade, setCadastrarCidade }) => {
-
-
-	const [showModalAtualizarCidade, setShowModalAtualizarCidade] = React.useState(false)
-	const [carregando, setCarregando] = React.useState(false)
-	const [dataCidade, setDataCidade] = React.useState(null)
-	const [dataEstado, setDataEstado] = React.useState(null)
-	const { getToken, dataUser } = React.useContext(UserContex);
-
-	const { data, error, request, loading } = useFetch();
-	React.useEffect(() => {
-
-		const getEstado = async () => {
-			const { url, options } = ESTADO_ALL_POST({}, getToken());
-
-			const { response, json } = await request(url, options);
-
-			if (json) {
-				setDataEstado(json)
-				setShowModalAtualizarCidade(true)
-			} else {
-				setDataEstado(null)
-			}
-		}
-		if (cadastrarCidade == true) {
-			getEstado();
-		}
-
-
-	}, [cadastrarCidade])
-
-	return (
-		<>
-			{!dataEstado &&
-				<Modal noBtnCancelar={true} noBtnConcluir={true} handleConcluir={() => null} title={'Cadastrar Cidade'} size="xs" propsConcluir={{}} labelConcluir={''} dialogClassName={''} aria-labelledby={'aria-labelledby'} labelCanelar="" show={setShowModalAtualizarCidade} showHide={() => { setShowModalAtualizarCidade(); }}>
-					<Load />
-				</Modal>
-			}
-			{dataEstado &&
-				<FormCidade dataEstado={dataEstado} setIdCidade={setIdCidade} idCidade={idCidade} carregando={false} dataCidadeChoice={dataCidade} setAtualizarCadastro={setAtualizarCadastro} atualizarCadastro={atualizarCadastro} showModalCriarCidade={showModalAtualizarCidade} setShowModalCriarCidade={() => { setShowModalAtualizarCidade(); setCadastrarCidade() }} callback={callback} />
-			}
-		</>
-	)
-}
+const Cadastrar = ({ onClose, onSaved }) => (
+    <CrudFormModal
+        title="Cadastrar cidade"
+        form={FormCidade}
+        onClose={onClose}
+        onSaved={onSaved}
+    />
+);
 
 export default Cadastrar;

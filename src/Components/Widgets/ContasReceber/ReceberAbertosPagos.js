@@ -40,7 +40,7 @@ const ReceberAbertosPagos = (props)=>{
 
     return(
         <>
-            <Card className={'mb-5'} title={'Faturamento por Mês'} propsHeader={{className: estilos.titulo_card}} noFooter={true} >
+            <Card className={'h-100'} title={'Faturamento por Mês'} propsHeader={{className: estilos.titulo_card}} noFooter={true} >
                 <Row>
                     <Col style={{display:'flex', flexDirection:'column', alignItems:'center'}} >
                         {<PieChart widthChart={300} heightChart={300} titleChart={'Faturamento por mês'} chartData={[]} />}

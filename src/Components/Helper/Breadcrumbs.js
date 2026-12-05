@@ -8,7 +8,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 const Breadcrumbs = ({setMostarFiltros, buttonFiltroMobile, mostarFiltros, ...props})=>{
 	const itensArr  = props.items ? props.items: []
 	return(
-		<Row fluid expand="lg" className={estilos.containerCumbs}>
+		<Row className={estilos.containerCumbs}>
 			{
 
 				buttonFiltroMobile ? (

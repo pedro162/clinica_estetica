@@ -3307,7 +3307,7 @@ export const MOTIVOS_CANCEL_OS_DELETE_POST = (id, token) => {
     myHeaders.append("Authorization", 'Bearer ' + token);
 
     var myInit = {
-        method: 'GET',
+        method: 'DELETE',
         headers: myHeaders,
         mode: 'cors',
         cache: 'no-store',

@@ -60,7 +60,7 @@ const FaturamentoPorMes = (props)=>{
         props:{
           type:'monotone',
           dataKey: '2023',
-          stroke: '#8884d8',
+          stroke: '#9B3F78',
 
         }
 
@@ -69,7 +69,7 @@ const FaturamentoPorMes = (props)=>{
         props:{
           type:'monotone',
           dataKey: '2024',
-          stroke: '#82ca9d',
+          stroke: '#00968A',
 
         }
 
@@ -157,7 +157,7 @@ const FaturamentoPorMes = (props)=>{
 
     const montaDataMesAno = (dadosRequest)=>{
 
-      let coresFiliais = {1:'#8884d8',2:'#82ca9d',3:'#82ca9d',4:'#82ca9d',}
+      let coresFiliais = {1:'#9B3F78',2:'#00968A',3:'#00968A',4:'#00968A',}
       let dataLinhasChart = [
       
       ]
@@ -173,7 +173,7 @@ const FaturamentoPorMes = (props)=>{
           let dataKeyAtual = dataKey[idFilial];
 
           if(!corAtual){
-            corAtual = '#8884d8';
+            corAtual = '#9B3F78';
           }
 
 
@@ -251,7 +251,7 @@ const FaturamentoPorMes = (props)=>{
 
     return(
         <>
-           <Card className={'mb-5'} title={'Faturamento por Mês'} propsHeader={{className: estilos.titulo_card}} noFooter={true} >
+           <Card className={'h-100'} title={'Faturamento por Mês'} propsHeader={{className: estilos.titulo_card}} noFooter={true} >
               { loading && <Load/>}
 
            		{!loading && nadaEncontrado && <>Ops... <br/>Nada encontrado!</>}

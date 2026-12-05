@@ -1,6 +1,9 @@
-.titulo_card{
-	background-color: #36BFEA;
-	color: #FFF;
-	font-weight: bolder !important;
-	height: 40px;
+.titulo_card {
+	background: var(--sb-surface);
+}
+
+.titulo_card :global(.card-title) {
+	font-family: var(--sb-font-display);
+	font-size: 1.3rem;
+	color: var(--sb-ink);
 }
