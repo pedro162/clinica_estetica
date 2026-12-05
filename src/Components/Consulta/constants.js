@@ -34,3 +34,25 @@ export const statusAtendimentoLabel = labelOf(STATUS_ATENDIMENTO);
 
 /** Atendimentos encerrados não podem mais ser editados nem cancelados. */
 export const isAtendimentoEncerrado = (status) => ['cancelado', 'finalizado'].includes(status);
+
+/** Pode ser concluído: ainda não foi finalizado nem cancelado. */
+export const podeConcluirAtendimento = (status) => !isAtendimentoEncerrado(status);
+
+const toNumber = (value) => {
+    const number = Number(String(value ?? '').replace(',', '.'));
+    return Number.isFinite(number) ? number : 0;
+};
+
+/** Valor a cobrar do atendimento = valor + acréscimo - desconto (nunca negativo). */
+export const valorTotalAtendimento = ({ vr_atendimento, vr_desconto, vr_acrescimo } = {}) => Math.max(
+    0,
+    Math.round((toNumber(vr_atendimento) + toNumber(vr_acrescimo) - toNumber(vr_desconto) + Number.EPSILON) * 100) / 100
+);
+
+/** Descrição padrão da cobrança gerada a partir do atendimento. */
+export const descricaoCobrancaAtendimento = (atendimento) => {
+    const data = String(atendimento?.dt_inicio ?? '').slice(0, 10).split('-').reverse().join('/');
+    const tipo = labelOf(TIPOS_ATENDIMENTO)(atendimento?.tipo ?? 'consulta');
+    const profissional = atendimento?.name_profissional ?? atendimento?.profissional?.pessoa?.name;
+    return [`${tipo} - atendimento nº ${atendimento?.id}`, data, profissional].filter(Boolean).join(' - ').slice(0, 255);
+};

@@ -5,6 +5,7 @@ import { yesNo } from '../../functions/apiData.js';
 import { UserContex } from '../../Context/UserContex.js';
 import Atualizar from './Atualizar/index.js';
 import Visualizar from './Visualizar/index.js';
+import Imprimir from './Imprimir/index.js';
 
 const COLUMNS = [
     { label: 'Código', key: 'id', mobile: false },
@@ -31,6 +32,7 @@ const Include = ({ list, ignoreTableActions, onSelect }) => {
     const getActions = (row) => [
         canEdit && { label: 'Editar', acao: () => setAction({ type: 'editar', id: row.id }) },
         { label: 'Visualizar', acao: () => setAction({ type: 'visualizar', id: row.id }) },
+        { label: 'Imprimir / baixar PDF', acao: () => setAction({ type: 'imprimir', id: row.id }) },
     ].filter(Boolean);
 
     return (
@@ -45,8 +47,14 @@ const Include = ({ list, ignoreTableActions, onSelect }) => {
             />
 
             {action?.type === 'editar' && <Atualizar id={action.id} onClose={close} onSaved={list.reload} />}
-            
-            {action?.type === 'visualizar' && <Visualizar id={action.id} onClose={close} />}
+            {action?.type === 'visualizar' && (
+                <Visualizar
+                    id={action.id}
+                    onClose={close}
+                    onEdit={canEdit ? (id) => setAction({ type: 'editar', id }) : undefined}
+                />
+            )}
+            {action?.type === 'imprimir' && <Imprimir id={action.id} onClose={close} />}
         </>
     );
 };

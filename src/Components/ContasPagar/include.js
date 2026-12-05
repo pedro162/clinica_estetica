@@ -11,6 +11,7 @@ import Atualizar from './Atualizar/index.js';
 import Visualizar from './Visualizar/index.js';
 import Baixar from './Baixar/index.js';
 import Excluir from './Excluir/index.js';
+import Recibo from './Recibo/index.js';
 
 /** Conta aberta e vencida aparece como "Vencida" para chamar atenção na lista. */
 const Situacao = ({ row }) => (estaVencida(row)
@@ -45,6 +46,7 @@ const Include = ({ list, ignoreTableActions, onSelect }) => {
         canEdit && podeBaixar(row) && { label: 'Pagar (baixar)', acao: () => setAction({ type: 'baixar', id: row.id }) },
         canEdit && podeEditar(row) && { label: 'Editar', acao: () => setAction({ type: 'editar', id: row.id }) },
         { label: 'Visualizar', acao: () => setAction({ type: 'visualizar', id: row.id }) },
+        temPagamento(row) && { label: 'Recibo de pagamento', acao: () => setAction({ type: 'recibo', id: row.id }) },
         {
             label: temPagamento(row) ? 'Pagamentos (estornar)' : 'Pagamentos',
             acao: () => setAction({ type: 'pagamentos', id: row.id, row }),
@@ -65,7 +67,18 @@ const Include = ({ list, ignoreTableActions, onSelect }) => {
 
             {action?.type === 'editar' && <Atualizar id={action.id} onClose={close} onSaved={list.reload} />}
             {action?.type === 'visualizar' && <Visualizar id={action.id} onClose={close} />}
-            {action?.type === 'baixar' && <Baixar id={action.id} onClose={close} onSaved={list.reload} />}
+            {action?.type === 'baixar' && (
+                <Baixar
+                    id={action.id}
+                    // Após o pagamento o recibo abre em seguida (o fechamento do modal não deve apagá-lo).
+                    onClose={() => setAction((prev) => (prev?.type === 'baixar' ? null : prev))}
+                    onSaved={() => {
+                        list.reload();
+                        setAction({ type: 'recibo', id: action.id });
+                    }}
+                />
+            )}
+            {action?.type === 'recibo' && <Recibo contaPagarId={action.id} onClose={close} />}
             {action?.type === 'excluir' && <Excluir id={action.id} onClose={close} onDeleted={list.reload} />}
             {action?.type === 'pagamentos' && (
                 <Modal

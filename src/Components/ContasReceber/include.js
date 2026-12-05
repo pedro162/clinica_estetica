@@ -8,6 +8,7 @@ import { statusContaReceberLabel, saldoAberto, podeBaixar, temRecebimento } from
 import Atualizar from './Atualizar/index.js';
 import Visualizar from './Visualizar/index.js';
 import Baixar from './Baixar/index.js';
+import Recibo from './Recibo/index.js';
 
 const COLUMNS = [
     { label: 'Código', key: 'id', mobile: false },
@@ -37,6 +38,7 @@ const Include = ({ list, ignoreTableActions, onSelect }) => {
         canEdit && podeBaixar(row) && { label: 'Receber (baixar)', acao: () => setAction({ type: 'baixar', id: row.id }) },
         canEdit && row.status === 'aberto' && Number(row.vrPago) <= 0 && { label: 'Editar', acao: () => setAction({ type: 'editar', id: row.id }) },
         { label: 'Visualizar', acao: () => setAction({ type: 'visualizar', id: row.id }) },
+        temRecebimento(row) && { label: 'Recibo de pagamento', acao: () => setAction({ type: 'recibo', id: row.id }) },
         {
             label: temRecebimento(row) ? 'Parcelas e baixas (estornar)' : 'Parcelas e baixas',
             acao: () => setAction({ type: 'parcelas', id: row.id, row }),
@@ -56,7 +58,18 @@ const Include = ({ list, ignoreTableActions, onSelect }) => {
 
             {action?.type === 'editar' && <Atualizar id={action.id} onClose={close} onSaved={list.reload} />}
             {action?.type === 'visualizar' && <Visualizar id={action.id} onClose={close} />}
-            {action?.type === 'baixar' && <Baixar id={action.id} onClose={close} onSaved={list.reload} />}
+            {action?.type === 'baixar' && (
+                <Baixar
+                    id={action.id}
+                    // Após a baixa o recibo abre em seguida (o fechamento do modal não deve apagá-lo).
+                    onClose={() => setAction((prev) => (prev?.type === 'baixar' ? null : prev))}
+                    onSaved={() => {
+                        list.reload();
+                        setAction({ type: 'recibo', id: action.id });
+                    }}
+                />
+            )}
+            {action?.type === 'recibo' && <Recibo contaReceberId={action.id} onClose={close} />}
             {action?.type === 'parcelas' && (
                 <Modal
                     show={true}

@@ -13,7 +13,7 @@ import { toNumber } from '../constants.js';
 const isBlank = (value) => String(value ?? '').trim() === '';
 const toDateInput = (value) => (value ? String(value).slice(0, 10) : '');
 
-const toInitialValues = (record) => ({
+const toInitialValues = (record, initialValues = {}) => ({
     filial_id: record?.filial_id ?? '',
     pessoa_id: record?.pessoa_id ?? '',
     vrLiquido: record?.vrLiquido ?? '',
@@ -23,6 +23,10 @@ const toInitialValues = (record) => ({
     dtVencimento: toDateInput(record?.dtVencimento),
     documento: record?.documento ?? '',
     descricao: record?.descricao ?? '',
+    // Origem do lançamento (ex.: 'atendimentos' + id). Vazios não são enviados (toPayload).
+    referencia: '',
+    referencia_id: '',
+    ...initialValues,
 });
 
 /** Regras de negócio do lançamento (a API aceita tudo como "sometimes"). */
@@ -108,7 +112,11 @@ const PagamentoFields = () => {
     );
 };
 
-const FormContasReceber = forwardRef(({ id, record, setCarregando, onSuccess }, ref) => {
+/**
+ * `initialValues` pré-preenche o cadastro (ex.: cobrança gerada a partir de um atendimento)
+ * e `displayValues` traz os nomes exibidos nos campos de busca: { pessoa, filial }.
+ */
+const FormContasReceber = forwardRef(({ id, record, setCarregando, onSuccess, initialValues, displayValues = {} }, ref) => {
     const formikRef = React.useRef();
     const { submit } = useCrudSubmit({
         save: CONTAS_RECEBER_ENDPOINTS.save,
@@ -125,7 +133,7 @@ const FormContasReceber = forwardRef(({ id, record, setCarregando, onSuccess }, 
     return (
         <Formik
             innerRef={formikRef}
-            initialValues={toInitialValues(record)}
+            initialValues={toInitialValues(record, initialValues)}
             enableReinitialize={true}
             validate={validate}
             onSubmit={(values) => submit(toPayload(values, id))}
@@ -137,7 +145,7 @@ const FormContasReceber = forwardRef(({ id, record, setCarregando, onSuccess }, 
                             name="pessoa_id"
                             label="Cliente"
                             required
-                            displayValue={record?.pessoa?.name ?? record?.name}
+                            displayValue={record?.pessoa?.name ?? record?.name ?? displayValues.pessoa}
                             fetchOptions={CLIENTES_ALL_POST}
                             searchComponent={Clientes}
                             modalTitle="Escolha o cliente"
@@ -146,7 +154,7 @@ const FormContasReceber = forwardRef(({ id, record, setCarregando, onSuccess }, 
                             name="filial_id"
                             label="Filial"
                             required
-                            displayValue={record?.name_filial ?? record?.filial?.name}
+                            displayValue={record?.name_filial ?? record?.filial?.name ?? displayValues.filial}
                             fetchOptions={FILIAIS_ALL_POST}
                             searchComponent={Filial}
                             modalTitle="Escolha a filial"
