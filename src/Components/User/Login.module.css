@@ -1,193 +1,68 @@
-
-.container_login{
-    display: block;
-    min-height: 100vh;
-    width: 100% !important;
-    margin-top:-4rem !important;
-    background: url('../../Assets/login/bg_login.png');
-    background-size: cover;
+/* Tela cheia, acima do layout padrão */
+.page {
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(380px, 1fr);
+    background: var(--sb-surface);
+    overflow-y: auto;
 }
 
-
-.container_form{
-    /*margin-right: 175px;*/
-    max-width: 40rem !important;
-    align-items: center !important;
-    margin: auto !important;
-    margin-left: 40% !important;
+/* ---------- Lado da imagem ---------- */
+.visual {
+    position: relative;
+    background: url('../../Assets/login/bg_login.png') left center / cover no-repeat;
+    display: flex;
+    align-items: flex-end;
+    padding: 3rem;
 }
 
-.container_title_form{
-    margin-top: 11rem !important;
-    margin-bottom: 40px !important;
-}
-.title_form_login{
-    font-family: var(--type-thirt);
-    text-align: center !important;
-    font-size: 80px !important;
-}
-
-
-
-/* Medium devices (landscape tablets, 768px and up) */
-
-@media only screen and (max-width: 100px) {
-
-    .container_form{
-        /*margin-right: 175px;*/
-        max-width: 90rem !important;
-        align-items: center !important;
-        margin: auto !important;
-        margin-left: 0% !important;
-    }
-
-
-    .container_title_form{
-        margin-top: 0.5rem !important;
-        margin-bottom: 40px !important;
-    }
-
-    .title_form_login{
-        font-family: var(--type-thirt);
-        text-align: center !important;
-        font-size: 50px !important;
-    }
-
-
-
+.visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(95, 47, 74, 0) 35%, rgba(95, 47, 74, 0.82) 100%),
+        linear-gradient(90deg, rgba(140, 75, 110, 0.10), rgba(194, 160, 107, 0.18));
 }
 
-@media only screen and (max-width: 50px) {
-     .container_form{
-        /*margin-right: 175px;*/
-        max-width: 90rem !important;
-        align-items: center !important;
-        margin: auto !important;
-        margin-left: 0% !important;
-    }
+.visualContent { position: relative; max-width: 460px; }
 
-
-    .container_title_form{
-        margin-top: 0.5rem !important;
-        margin-bottom: 40px !important;
-    }
-
-    .title_form_login{
-        font-family: var(--type-thirt);
-        text-align: center !important;
-        font-size: 50px !important;
-    }
+.quote {
+    margin-top: 1.25rem;
+    color: rgba(255, 255, 255, 0.92);
+    font-family: var(--sb-font-display);
+    font-size: 1.6rem;
+    line-height: 1.3;
+    font-style: italic;
 }
 
-
-
-@media only screen and (max-width: 200px) {
-    .container_form{
-        /*margin-right: 175px;*/
-        max-width: 90rem !important;
-        align-items: center !important;
-        margin: auto !important;
-        margin-left: 0% !important;
-    }
-
-
-    .container_title_form{
-        margin-top: 0.5rem !important;
-        margin-bottom: 40px !important;
-    }
-
-    .title_form_login{
-        font-family: var(--type-thirt);
-        text-align: center !important;
-        font-size: 50px !important;
-    }
+/* ---------- Lado do formulário ---------- */
+.formSide {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem;
+    background:
+        radial-gradient(circle at 100% 0%, var(--sb-primary-50), transparent 45%),
+        var(--sb-surface);
 }
 
-@media only screen and (max-width: 300px) {
-    .container_form{
-        /*margin-right: 175px;*/
-        max-width: 90rem !important;
-        align-items: center !important;
-        margin: auto !important;
-        margin-left: 0% !important;
-    }
+.formBox { width: 100%; max-width: 380px; }
 
+.mobileBrand { display: none; margin-bottom: 2rem; }
 
-    .container_title_form{
-        margin-top: 0.5rem !important;
-        margin-bottom: 40px !important;
-    }
+.title { font-family: var(--sb-font-display); font-size: 2.3rem; color: var(--sb-ink); }
+.subtitle { color: var(--sb-muted); margin: 0.35rem 0 2rem; }
+.footer { margin-top: 2.5rem; color: var(--sb-placeholder); font-size: 0.78rem; text-align: center; }
 
-    .title_form_login{
-        font-family: var(--type-thirt);
-        text-align: center !important;
-        font-size: 50px !important;
-    }
+@media (max-width: 900px) {
+    .page { grid-template-columns: 1fr; }
+    .visual { display: none; }
+    .mobileBrand { display: block; }
+    .formSide { align-items: flex-start; padding-top: 4rem; }
 }
 
-@media only screen and (max-width: 400px) {
-    .container_form{
-        /*margin-right: 175px;*/
-        max-width: 90rem !important;
-        align-items: center !important;
-        margin: auto !important;
-        margin-left: 0% !important;
-    }
-
-
-    .container_title_form{
-        margin-top: 0.5rem !important;
-        margin-bottom: 40px !important;
-    }
-
-    .title_form_login{
-        font-family: var(--type-thirt);
-        text-align: center !important;
-        font-size: 50px !important;
-    }
-}
-
-@media only screen and (max-width: 500px) {
-    .container_form{
-        /*margin-right: 175px;*/
-        max-width: 90rem !important;
-        align-items: center !important;
-        margin: auto !important;
-        margin-left: 0% !important;
-    }
-
-
-    .container_title_form{
-        margin-top: 0.5rem !important;
-        margin-bottom: 40px !important;
-    }
-
-    .title_form_login{
-        font-family: var(--type-thirt);
-        text-align: center !important;
-        font-size: 50px !important;
-    }
-}
-
-/* Small devices (portrait tablets and large phones, 600px and up) */
-@media only screen and (max-width: 600px) {
-    .container_form{
-        /*margin-right: 175px;*/
-        max-width: 90rem !important;
-        align-items: center !important;
-        margin: auto !important;
-        margin-left: 0% !important;
-    }
-
-
-    .container_title_form{
-        margin-top: 0.5rem !important;
-        margin-bottom: 40px !important;
-    }
-
-    .title_form_login{
-        font-family: var(--type-thirt);
-        text-align: center !important;
-        font-size: 50px !important;
-    }
-}
+.themeSwitcher { position: absolute; top: 1rem; right: 1rem; }

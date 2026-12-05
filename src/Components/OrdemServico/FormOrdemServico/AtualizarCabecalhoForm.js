@@ -17,6 +17,7 @@ import Swal from 'sweetalert2'
 
 
 import { TOKEN_POST, CLIENT_ID, CLIENT_SECRET, ORDEM_SERVICO_UPDATE_POST, MOTIVOS_CANCEL_OS_ALL_POST } from '../../../api/endpoints/geral.js'
+import useErrorAlert from '../../../Hooks/useErrorAlert.js';
 
 
 const AtualizarCabecalhoForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdemServico, idOrdemServico, showModalCriarOrdemServico, setShowModalCriarOrdemServico, callback, cancelarOrdemServico, setAtualizarCabecalhoOrdemServico, carregando }) => {
@@ -51,7 +52,7 @@ const AtualizarCabecalhoForm = ({ dataOrdemServicoChoice, setDataOrdemServico, s
 				title: "",
 				text: 'Registrado com sucesso',
 				footer: '',
-				confirmButtonColor: "#07B201",
+				confirmButtonColor: "#8C4B6E",
 			});
 		}
 	}
@@ -112,16 +113,7 @@ const AtualizarCabecalhoForm = ({ dataOrdemServicoChoice, setDataOrdemServico, s
 
 	}, [])
 
-	if (error) {
-		Swal.fire({
-			icon: "error",
-			title: "Oops...",
-			text: error,
-			footer: '',
-			confirmButtonColor: "#07B201",
-			//width:'20rem',
-		});
-	}
+	useErrorAlert(error);
 
 	return (
 
@@ -161,7 +153,7 @@ const AtualizarCabecalhoForm = ({ dataOrdemServicoChoice, setDataOrdemServico, s
 						}
 					) => (
 
-						<Modal handleConcluir={() => { handleSubmit(); }} title={'Atualizar ordem de servico'} size="xs" dialogClassName={null} propsConcluir={{ 'disabled': loading }} labelConcluir={loading ? 'Salvando...' : 'Concluir'} aria-labelledby={'aria-labelledby'} labelCanelar="Fechar" show={showModalCriarOrdemServico} showHide={() => { setShowModalCriarOrdemServico(); setAtualizarCabecalhoOrdemServico(false); setIdOrdemServico(null); }}>
+						<Modal handleConcluir={() => { handleSubmit(); }} title={'Atualizar ordem de servico'} size="xs" dialogClassName={'modal-os-fullscreen-mobile'} propsConcluir={{ 'disabled': loading }} labelConcluir={loading ? 'Salvando...' : 'Concluir'} aria-labelledby={'aria-labelledby'} labelCanelar="Fechar" show={showModalCriarOrdemServico} showHide={() => { setShowModalCriarOrdemServico(); setAtualizarCabecalhoOrdemServico(false); setIdOrdemServico(null); }}>
 							{
 
 								carregando && carregando == true

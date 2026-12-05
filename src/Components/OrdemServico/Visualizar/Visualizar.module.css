@@ -1,0 +1,14 @@
+.card-detalhes {
+    background-color: var(--sb-surface-2);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.card-detalhes h5 {
+    color: var(--sb-primary);
+}
+
+.card-detalhes strong {
+    color: var(--sb-muted);
+}

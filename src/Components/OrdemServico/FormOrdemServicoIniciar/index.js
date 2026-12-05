@@ -18,6 +18,7 @@ import Profissionais from '../../Profissionais/index.js';
 import Filial from '../../Filial/index.js';
 import Clientes from '../../Clientes/index.js';
 import Vendedor from '../../Vendedor/index.js';
+import useErrorAlert from '../../../Hooks/useErrorAlert.js';
 
 
 const FormOrdemServicoIniciar = ({ dataOrdemServicoChoice, setIdOrdemServico, idOrdemServico, showModalCriarOrdemServico, setShowModalCriarOrdemServico, callback, atualizarOrdemServico, setAtualizarOrdemServico, carregando }) => {
@@ -60,7 +61,7 @@ const FormOrdemServicoIniciar = ({ dataOrdemServicoChoice, setIdOrdemServico, id
 				title: "",
 				text: 'Registrado com sucesso',
 				footer: '',
-				confirmButtonColor: "#07B201",
+				confirmButtonColor: "#8C4B6E",
 			});
 		}
 	}
@@ -140,15 +141,7 @@ const FormOrdemServicoIniciar = ({ dataOrdemServicoChoice, setIdOrdemServico, id
 
 	}, []);
 
-	if (error) {
-		Swal.fire({
-			icon: "error",
-			title: "Oops...",
-			text: error,
-			footer: '',
-			confirmButtonColor: "#07B201",
-		});
-	}
+	useErrorAlert(error);
 
 	const validationSchema = Yup.object({
 		rca_id: Yup.string().required('Vendedor é obrigatório'),
@@ -207,7 +200,7 @@ const FormOrdemServicoIniciar = ({ dataOrdemServicoChoice, setIdOrdemServico, id
 						}
 					) => (
 
-						<Modal handleConcluir={() => { handleSubmit(); }} title={(atualizarOrdemServico == true ? 'Atualizar' : 'Iniciar') + ' Ordem de Servico'} size="lg" propsConcluir={{ 'disabled': loading }} labelConcluir={loading ? 'Salvando...' : 'Concluir'} dialogClassName={''} aria-labelledby={'aria-labelledby'} labelCanelar="Fechar" show={showModalCriarOrdemServico} showHide={() => { setShowModalCriarOrdemServico(); setAtualizarOrdemServico(false); setIdOrdemServico(null); }}>
+						<Modal handleConcluir={() => { handleSubmit(); }} title={(atualizarOrdemServico == true ? 'Atualizar' : 'Iniciar') + ' Ordem de Servico'} size="lg" propsConcluir={{ 'disabled': loading }} labelConcluir={loading ? 'Salvando...' : 'Concluir'} dialogClassName={'modal-os-fullscreen-mobile'} aria-labelledby={'aria-labelledby'} labelCanelar="Fechar" show={showModalCriarOrdemServico} showHide={() => { setShowModalCriarOrdemServico(); setAtualizarOrdemServico(false); setIdOrdemServico(null); }}>
 							{
 								carregando && carregando == true
 									?

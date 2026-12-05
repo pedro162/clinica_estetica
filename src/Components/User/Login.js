@@ -1,37 +1,35 @@
 import React from 'react';
-import FormLogin from '../FormLogin/index.js'
-import { Container, Col, Row } from 'react-bootstrap';
-import estilos from './Login.module.css'
-import './Login.css';
-import {UserContex} from '../../Context/UserContex.js'
+import FormLogin from '../FormLogin/index.js';
+import ThemeSwitcher from '../../theme/ThemeSwitcher.js';
+import Brand from '../Header/Brand.js';
+import { BRAND } from '../../theme/brand.js';
+import { UserContex } from '../../Context/UserContex.js';
+import estilos from './Login.module.css';
 
-const Login = (props)=>{
+const Login = () => {
+    const { userLogin, error, loading } = React.useContext(UserContex);
 
-    const {userLogin, error, data, loading} = React.useContext(UserContex);
-    
-    const logar= (user, password)=>{
-        userLogin(user, password)
-    }
+    return (
+        <div className={estilos.page}>
+            <aside className={estilos.visual}>
+                <div className={estilos.visualContent}>
+                    <Brand variant="light" size="lg" showTagline />
+                    <p className={estilos.quote}>Cuidado, beleza e organização em um só lugar.</p>
+                </div>
+            </aside>
 
-    return(
-        <Container fluid className={[estilos.container_login]}  >
-            <Row>
-                <Col className={[estilos.container_form]}>
-                    <Row className={[estilos.container_title_form]}>
-                        <Col>
-                            <h1 className={[estilos.title_form_login]}>
-                                Stúdio beleza
-                            </h1>
-                        </Col>
-                    </Row>
-                    <Row>
-                        <FormLogin logar={logar} loading={loading} data={data} error={error} />
-                    </Row>
-                </Col>
-            </Row>
-
-        </Container>
-    )
-}
+            <main className={estilos.formSide}>
+                <ThemeSwitcher compact className={estilos.themeSwitcher} />
+                <div className={estilos.formBox}>
+                    <div className={estilos.mobileBrand}><Brand size="lg" /></div>
+                    <h1 className={estilos.title}>Boas-vindas</h1>
+                    <p className={estilos.subtitle}>Acesse sua conta para continuar.</p>
+                    <FormLogin logar={userLogin} loading={loading} error={error} />
+                    <p className={estilos.footer}>© {new Date().getFullYear()} {BRAND.name}</p>
+                </div>
+            </main>
+        </div>
+    );
+};
 
 export default Login;

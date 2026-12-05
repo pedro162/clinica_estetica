@@ -1,26 +1,20 @@
 import React from 'react';
-import { useHistory, Route } from 'react-router';
-import {UserContex} from '../../Context/UserContex.js';
-import Login from '../User/Login.js'
+import { Route, Redirect } from 'react-router';
+import { UserContex } from '../../Context/UserContex.js';
 
-const ProtectedRoute = (props)=>{
-    const history = useHistory();
-    const {isAuthenticated, getUser} = React.useContext(UserContex)
-   
-    if(isAuthenticated() === true){
-         //---Carrego o usuario -----------------
-        //getUser()
+/**
+ * Rota que exige usuário autenticado.
+ * Usa <Redirect> em vez de history.push durante o render
+ * (efeito colateral no render gerava avisos e navegações duplicadas).
+ */
+const ProtectedRoute = (props) => {
+    const { isAuthenticated } = React.useContext(UserContex)
 
-        return <Route
-            {...props}
-        />
-    }else if(isAuthenticated() === false){
-       history.push('/usuario/login')
-       return null;
-    }else{
-        history.push('/usuario/login')
-        return null;
+    if (isAuthenticated() === true) {
+        return <Route {...props} />
     }
+
+    return <Redirect to="/usuario/login" />
 }
 
 export default ProtectedRoute;

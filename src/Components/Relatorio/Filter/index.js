@@ -1,5 +1,5 @@
 import React from 'react';
-import {Col, Row, Button } from 'react-bootstrap';
+import {Col, Row } from 'react-bootstrap';
 import Card from '../../Utils/Card/index.js'
 import {Formik, ErrorMessage, Field} from 'formik';
 import FormControlInput from '../../FormControl/index'
@@ -8,7 +8,7 @@ import Radio from '../../FormControl/Radio.js'
 import FormControlSelect from '../../FormControl/Select.js'
 
 import estilos from './Filter.module.css';
-import { faHome, faSearch, faTimes } from "@fortawesome/free-solid-svg-icons";
+import { faFilter, faTimes } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const Filter = ({filtersArr, actionsArr, botoesHeader, mostarFiltros,setMostarFiltros, activeFilters ,... props})=>{
@@ -24,7 +24,7 @@ const Filter = ({filtersArr, actionsArr, botoesHeader, mostarFiltros,setMostarFi
 		if(activeFilters){
 			for( let prop in activeFilters){
 				let {label, value,resetFilter} = activeFilters[prop]
-				componentArr.push(<Button style={{fontSize:'14px', borderRadius:'8%', padding:'2px 8px', marginRight:'5px'}} className="btn btn-sm mx-2 btn-secondary" key={value+'_'+label} onClick={resetFilter} ><FontAwesomeIcon icon={faTimes} /> {label}: {value}</Button>)
+				componentArr.push(<button type="button" className="sb-chip" key={value+'_'+label} onClick={resetFilter} title="Remover filtro">{label}: {value} <FontAwesomeIcon icon={faTimes} /></button>)
 			}
 		}
 
@@ -34,11 +34,7 @@ const Filter = ({filtersArr, actionsArr, botoesHeader, mostarFiltros,setMostarFi
 	return(
 			<>
 				<Card
-					title={<span style={{width:'100%'}}  ><b onClick={()=>setMostarFiltros(!mostarFiltros)}  >Filtros: </b><span style={{width:'300px', overflow:'auto'}}  >
-						{buildActiveFilter().length > 0 ? buildActiveFilter().map((item, index, arr)=>{
-							return(item)
-						}):(null)}
-					</span></span>}
+					title={<span><span role="button" onClick={()=>setMostarFiltros(!mostarFiltros)}><FontAwesomeIcon icon={faFilter} className="me-2 text-primary" />Filtros</span><span className="sb-chips">{buildActiveFilter()}</span></span>}
 					propsCard={{className:'cardFilter'}}
 					acoesBottomCard={acoesBottomCard}
 					noBody={!mostarFiltros}
@@ -73,10 +69,10 @@ const Filter = ({filtersArr, actionsArr, botoesHeader, mostarFiltros,setMostarFi
 										case 'text':
 										case 'email':
 										case 'number':
-											return (<Col {...atributsContainer} ><FormControlInput key={index} data={dados} /></Col>)
+											return (<Col key={index} {...atributsContainer} ><FormControlInput key={index} data={dados} /></Col>)
 										break;
 										case 'select':
-											return (<Col {...atributsContainer} ><FormControlSelect key={index} data={dados} /></Col>)
+											return (<Col key={index} {...atributsContainer} ><FormControlSelect key={index} data={dados} /></Col>)
 										break;
 										case 'radio':
 
@@ -84,7 +80,7 @@ const Filter = ({filtersArr, actionsArr, botoesHeader, mostarFiltros,setMostarFi
 											if(
 												Array.isArray(options) && options.length > 0
 											){
-												return(<Col {...atributsContainer}>
+												return(<Col key={index} {...atributsContainer}>
 													<Row>
 														{
 															options.map((itemOption, indexOption, arrOption)=>{
@@ -95,7 +91,7 @@ const Filter = ({filtersArr, actionsArr, botoesHeader, mostarFiltros,setMostarFi
 														 		let atributsFormControlOption 	= itemOption.hasOwnProperty('atributsFormControl') 		? itemOption.atributsFormControl: {}
 
 														 		let setValueRadio 				= atributsFormControlOption.hasOwnProperty('onChange') 	? atributsFormControlOption.onChange : null; 
-														 		return (<Col xs="12" sm="12" md="6"><Radio setValue={setValueRadio} key={indexOption} hasLabel={hasLabelOption}  propsLabel={atributsFormLabelOption} label={contentLabelOption} {...atributsFormControlOption} /></Col>)
+														 		return (<Col key={indexOption} xs="12" sm="12" md="6"><Radio setValue={setValueRadio} hasLabel={hasLabelOption}  propsLabel={atributsFormLabelOption} label={contentLabelOption} {...atributsFormControlOption} /></Col>)
 
 															})
 														}
@@ -111,10 +107,10 @@ const Filter = ({filtersArr, actionsArr, botoesHeader, mostarFiltros,setMostarFi
 											let propsLabel 	= atributsFormLabel;
 											let setValue 	= atributsFormControl.hasOwnProperty('onChange') ? atributsFormControl.onChange : null; 
 
-											return(<Col {...atributsContainer}><Checkbox setValue={setValue} propsLabel={propsLabel} hasLabel={hasLabel} label={label} {...atributsFormControl} /></Col>)
+											return(<Col key={index} {...atributsContainer}><Checkbox setValue={setValue} propsLabel={propsLabel} hasLabel={hasLabel} label={label} {...atributsFormControl} /></Col>)
 										break;
 										default:
-											return (<Col {...atributsContainer}><FormControlInput key={index} data={dados} /></Col>)
+											return (<Col key={index} {...atributsContainer}><FormControlInput key={index} data={dados} /></Col>)
 										break;
 
 									}								

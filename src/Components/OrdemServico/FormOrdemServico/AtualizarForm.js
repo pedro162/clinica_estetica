@@ -17,6 +17,7 @@ import Swal from 'sweetalert2'
 
 
 import { TOKEN_POST, CLIENT_ID, CLIENT_SECRET, SERVICO_SAVE_POST, SERVICO_ALL_POST, ORDEM_SERVICO_FINALIZAR_POST, CLIENTES_ALL_POST, PROFISSIONAIS_ALL_POST } from '../../../api/endpoints/geral.js'
+import useErrorAlert from '../../../Hooks/useErrorAlert.js';
 
 
 const AtualizarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdemServico, idOrdemServico, showModalCriarOrdemServico, setShowModalCriarOrdemServico, callback, atualizarOrdemServico, setAtualizarOrdemServico, carregando }) => {
@@ -64,7 +65,7 @@ const AtualizarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdem
 				title: "",
 				text: 'Registrado com sucesso',
 				footer: '',//'<a href="#">Why do I have this issue?</a>'
-				confirmButtonColor: "#07B201",
+				confirmButtonColor: "#8C4B6E",
 			});
 		}
 	}
@@ -77,7 +78,6 @@ const AtualizarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdem
 		if (json) {
 			setDataFiliais(json)
 		} else {
-
 			setDataFiliais([]);
 		}
 	}
@@ -85,11 +85,28 @@ const AtualizarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdem
 	const dataToFormOrdemServico = () => {
 		let obj = {
 			filial_id: '', vrTotal: '',
-			status: '', observacao: '', dsArquivo: '', pessoa_id: '', pessoa_rca_id: '', filial_id: '', user_id: '', user_update_id: '', active: '', deleted_at: '', created_at: '', updated_at: '', vr_final: '', vr_desconto: '', pct_acrescimo: '', vr_acrescimo: '', profissional_id: '', pct_desconto: ''
+			status: '', observacao: '', dsArquivo: '', pessoa_id: '', pessoa_rca_id: '', user_id: '', user_update_id: '', active: '', deleted_at: '', created_at: '', updated_at: '', vr_final: '', vr_desconto: '', pct_acrescimo: '', vr_acrescimo: '', profissional_id: '', pct_desconto: ''
 		}
 
-		if (dataOrdemServicoChoice && dataOrdemServicoChoice.hasOwnProperty('mensagem')) {
-			let data = dataOrdemServicoChoice.mensagem;
+		let data = dataOrdemServicoChoice
+
+		if (data?.mensagem) {
+			data = data?.mensagem;
+		}
+
+		if (data?.registro) {
+			data = data?.registro;
+		}
+
+		if (data?.data) {
+			data = data?.data;
+		}
+
+		if (data?.data) {
+			data = data?.data;
+		}
+
+		if (data && data.hasOwnProperty('id')) {
 
 			if (data.hasOwnProperty('filial_id')) {
 				obj.filial_id = data.filial_id;
@@ -177,16 +194,7 @@ const AtualizarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdem
 
 	}, []);
 
-	if (error) {
-		Swal.fire({
-			icon: "error",
-			title: "Oops...",
-			text: error,
-			footer: '',
-			confirmButtonColor: "#07B201",
-			//width:'20rem',
-		});
-	}
+	useErrorAlert(error);
 
 	return (
 
@@ -237,7 +245,7 @@ const AtualizarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdem
 						}
 					) => (
 
-						<Modal handleConcluir={() => { handleSubmit(); }} title={(atualizarOrdemServico == true ? 'Atualizar' : 'Cadastrar') + ' Ordem de Servico'} size="lg" propsConcluir={{ 'disabled': loading }} labelConcluir={loading ? 'Salvando...' : 'Concluir'} dialogClassName={'modal-90w'} aria-labelledby={'aria-labelledby'} labelCanelar="Fechar" show={showModalCriarOrdemServico} showHide={() => { setShowModalCriarOrdemServico(); setAtualizarOrdemServico(false); setIdOrdemServico(null); }}>
+						<Modal handleConcluir={() => { handleSubmit(); }} title={(atualizarOrdemServico == true ? 'Atualizar' : 'Cadastrar') + ' Ordem de Servico'} size="lg" propsConcluir={{ 'disabled': loading }} labelConcluir={loading ? 'Salvando...' : 'Concluir'} dialogClassName={'modal-90w modal-os-fullscreen-mobile'} aria-labelledby={'aria-labelledby'} labelCanelar="Fechar" show={showModalCriarOrdemServico} showHide={() => { setShowModalCriarOrdemServico(); setAtualizarOrdemServico(false); setIdOrdemServico(null); }}>
 							{
 
 								carregando && carregando == true

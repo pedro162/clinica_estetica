@@ -1,12 +1,12 @@
 .container_calendar{
-	background: #FFF;
+	background: var(--sb-surface);
 }
 .titulo, .ano{
 	/*margin-top: 20px;*/
 	font-size: 32px;
 	text-transform: uppercase;
 	font-weight: bolder;
-	color: #36BFEA;
+	color: var(--sb-primary);
 }
 .header *{
 	text-align: center;
@@ -20,29 +20,29 @@
 	width: 32px;
 	line-height: 32px;
 	margin-top: -16px;
-	border: 2px solid #cbd2d2;
+	border: 2px solid var(--sb-border);
 	border-radius: 50%;
-	color: #cbd2d2;
+	color: var(--sb-border);
 	font-size: 16px;
 	font-weight: bold;*/
 }
 
 .btn_ant{
 	
-	/*background: #36BFEA !important;*/
+	/*background: var(--sb-primary) !important;*/
 	color: #FFF !important;
 	font-weight: bold !important;
 }
 
 .btn_pro{
 	
-	/*background: #36BFEA !important;*/
+	/*background: var(--sb-primary) !important;*/
 	color: #FFF !important;
 	font-weight: bold !important;
 }
 
 .btn-ant:hover, .btn-pro:hover{
-	background-color: #cbd2d2;
+	background-color: var(--sb-border);
 	color: #f9f9f9;
 }
 
@@ -59,25 +59,25 @@
 .table table{
 
 	width: 100% !important;
-	box-shadow: 4px 4px 4px #DDD;
+	box-shadow: var(--sb-shadow-sm);
 }
 
 .table_horario table{
 	width: 100% !important;
-	box-shadow: 4px 4px 4px #DDD;
+	box-shadow: var(--sb-shadow-sm);
 }
 
 .table thead{
-	background-color: #36BFEA;
+	background-color: var(--sb-primary-fill);
 	font-weight: 600;
 	text-transform: uppercase;
-	border-bottom: 2px solid #FFF;
+	border-bottom: 2px solid var(--sb-surface);
 	color: #FFF; 
 
 }
 
 .table td{
-	border: 1px solid #cbd2d2;
+	border: 1px solid var(--sb-border);
 	height: 80.4px;
 	text-align: center;
 	width: 60.4px;
@@ -85,22 +85,22 @@
 
 .table tbody td{
 	cursor: pointer;
-	color: #36BFEA;
+	color: var(--sb-primary);
 	font-weight: bold;
 }
 
 .table tbody td:hover{
-	background-color: rgba(0, 173, 223, 0.8);
+	background-color: var(--sb-primary-fill);
 	color: #f9f9f9;
 }
 
 .table table .dia_atual{
-	background: #00addf;
+	background: var(--sb-primary-fill-hover);
 	color: #f9f9f9;
 }
 
 .table .mes_anterior, .table .proximo_mes{
-	color: #cbd2d2;
+	color: var(--sb-border);
 } 
 
 .table .mes_anterior::hover, .table .proximo_mes::hover{
@@ -121,11 +121,11 @@
 	display: block;
 	position: absolute;
 	border-radius: 50%;
-	background-color: rgba(0, 173, 223, 0.8);;
+	background-color: var(--sb-primary-fill);;
 }
 
 .event:hover::after{
-	background-color: #f9f9f9;
+	background-color: var(--sb-surface-2);
 }
 
 .ano{
@@ -142,7 +142,7 @@
 
 @media only screen and (max-width: 600px) {
      .table td{
-		border: 1px solid #cbd2d2;
+		border: 1px solid var(--sb-border);
 		height: 40.4px;
 		text-align: center;
 		width: 60.4px;
@@ -153,7 +153,7 @@
 		font-size: 18px;
 		text-transform: uppercase;
 		font-weight: bolder;
-		color: #36BFEA;
+		color: var(--sb-primary);
 	}
 
 

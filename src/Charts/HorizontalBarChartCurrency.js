@@ -47,7 +47,7 @@ const HorizontalBarChartCurrency = ({widthChart, heightChart, dataChart,titleCha
 	  const { x, y, payload } = props;
 	  return (
 	    <g transform={`translate(${x},${y})`}>
-	      <text x={0} y={0} dy={16} textAnchor="end" fill="#666">
+	      <text x={0} y={0} dy={16} textAnchor="end" style={{ fill: "var(--sb-muted)" }}>
 	        {currencyFormatter(payload.value)}
 	      </text>
 	    </g>
