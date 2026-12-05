@@ -10,16 +10,21 @@ import ContasPagarItem from '../../ContasPagarItem/index.js';
 import { MOVIMENTACOES_ENDPOINTS } from '../Routes/index.js';
 import { referenciaLabel } from '../constants.js';
 
-/** Lançamentos que podem originar uma movimentação: tabela -> como exibir. */
-const ORIGENS = {
+/**
+ * Lançamentos que podem originar uma movimentação: tabela -> como exibir.
+ * São funções (e não objetos no topo do módulo) por causa do import circular
+ * ContasReceber -> ContasReceberItem -> MovimentacoesFinanceiras -> Origem -> ContasReceber:
+ * os componentes só podem ser lidos na renderização, quando todos os módulos já carregaram.
+ */
+const getOrigens = () => ({
     conta_recebers: { title: 'Contas a receber', component: ContasReceber },
     conta_pagars: { title: 'Contas a pagar', component: ContasPagar },
-};
+});
 
-const SUB_ORIGENS = {
+const getSubOrigens = () => ({
     conta_receber_items: { title: 'Parcela / baixa', component: ContasReceberItem },
     conta_pagar_items: { title: 'Pagamento', component: ContasPagarItem },
-};
+});
 
 /**
  * Mostra o lançamento que originou a movimentação
@@ -35,8 +40,8 @@ const Origem = ({ id, onClose }) => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [error]);
 
-    const origem = record?.referencia_id ? ORIGENS[record.referencia] : null;
-    const subOrigem = record?.sub_referencia_id ? SUB_ORIGENS[record.sub_referencia] : null;
+    const origem = record?.referencia_id ? getOrigens()[record.referencia] : null;
+    const subOrigem = record?.sub_referencia_id ? getSubOrigens()[record.sub_referencia] : null;
     const OrigemComponent = origem?.component;
     const SubOrigemComponent = subOrigem?.component;
 
