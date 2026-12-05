@@ -3,7 +3,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import './theme/theme.css';
 import './App.css';
 import {
-  Home, NotFound, Login, ProtectedRoute, Clientes, Grupos, ContasReceber, Caixa, Filial, Parametro, Pais, Estado, Cidade, Agenda,
+  NotFound, Login, ProtectedRoute, Clientes, Grupos, ContasReceber, Caixa, Filial, Parametro, Pais, Estado, Cidade, Agenda, AgendaLista,
   CategoriaEvento, Especialidade, Profissionais, DiasExpedienteProfissional, Consulta, ConstrutorFicha, ConstrutorFichaGrupo, ConstrutorFichaItem, Servico,
   OrdemServico, ClientesFichas, MovimentacoesFinanceiras, PainelHome, CadastrarExternoSimples, SendMessageWhatsApp, SendEmail,
   Configuracoes, ContasReceberItem, FormaPagamento, PlanoPagamento, OperadorFinanceiro, CartaoCreditoBandeira, Vendedor,
@@ -26,8 +26,8 @@ const PROTECTED_ROUTES = [
   { path: '/home/painel', component: PainelHome },
 
   // Agenda
-  { path: '/agenda/painel', component: Agenda },
-  { path: '/agenda/calendario', component: Home },
+  { path: '/agenda/calendario', component: Agenda },
+  { path: '/agenda/painel', component: AgendaLista },
   { path: '/categoria/eventos/painel', component: CategoriaEvento },
 
   // Profissionais

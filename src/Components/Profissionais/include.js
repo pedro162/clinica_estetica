@@ -1,7 +1,7 @@
 import React from 'react';
 import { CrudList } from '../Crud/index.js';
 import Modal from '../Utils/Modal/index.js';
-import Home from '../Home/index.js';
+import Agenda from '../Agenda/index.js';
 import { UserContex } from '../../Context/UserContex.js';
 import Atualizar from './Atualizar/index.js';
 import Visualizar from './Visualizar/index.js';
@@ -47,7 +47,7 @@ const Include = ({ list, ignoreTableActions, onSelect }) => {
             {action?.type === 'visualizar' && <Visualizar id={action.id} onClose={close} />}
             {action?.type === 'agenda' && (
                 <Modal show={true} size="xl" title={`Agenda de ${action.row.name_pessoa}`} showHide={close} noBtnConcluir={true} labelCanelar="Fechar">
-                    <Home defaultFilters={{ ...action.row, referencia_id: action.id, referencia: 'profissionals' }} />
+                    <Agenda defaultFilters={{ profissional_id: action.id }} />
                 </Modal>
             )}
         </>

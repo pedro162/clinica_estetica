@@ -1,8 +1,6 @@
-import Home from '../Components/Home/index.js'
 import NotFound from '../Components/NotFound/index.js'
 import Login from '../Components/User/Login.js'
 import ProtectedRoute from '../Components/Helper/ProtectedRoute.js'
-import PainelInicial from '../Components/PainelInicial/index.js'
 import Clientes from '../Components/Clientes/index.js'
 import Grupos from '../Components/Grupos/index.js'
 import ContasReceber from '../Components/ContasReceber/index.js'
@@ -12,7 +10,7 @@ import Estado from '../Components/Estado/index.js'
 import Cidade from '../Components/Cidade/index.js'
 import Filial from '../Components/Filial/index.js'
 import Parametro from '../Components/Parametro/index.js'
-import Agenda from '../Components/Agenda/index.js'
+import Agenda, { AgendaLista } from '../Components/Agenda/index.js'
 import CategoriaEvento from '../Components/CategoriaEvento/index.js'
 import Especialidade from '../Components/EspecialidadeProfissional/index.js'
 import Profissionais from '../Components/Profissionais/index.js'
@@ -42,8 +40,8 @@ import Vendedor from '../Components/Vendedor/index.js'
 import OSMotivoCancelamento from '../Components/OSMotivoCancelamento/index.js'
 
 export {
-     Home, NotFound, Login, ProtectedRoute, PainelInicial, Clientes, Grupos, ContasReceber, Caixa, Filial, Parametro, Pais,
-     Estado, Cidade, Agenda, CategoriaEvento, Especialidade, Profissionais, DiasExpedienteProfissional, Consulta, ConstrutorFicha, ConstrutorFichaGrupo,
+     NotFound, Login, ProtectedRoute, Clientes, Grupos, ContasReceber, Caixa, Filial, Parametro, Pais,
+     Estado, Cidade, Agenda, AgendaLista, CategoriaEvento, Especialidade, Profissionais, DiasExpedienteProfissional, Consulta, ConstrutorFicha, ConstrutorFichaGrupo,
      ConstrutorFichaItem, Servico, OrdemServico, ClientesFichas, MovimentacoesFinanceiras, MenuBotoes, CadastrarCliente, Widgets, PainelHome, CadastrarExternoSimples,
      SendMessageWhatsApp, SendEmail, Configuracoes, ContasReceberItem, FormaPagamento, PlanoPagamento, OperadorFinanceiro, CartaoCreditoBandeira, Vendedor, OSMotivoCancelamento
 }

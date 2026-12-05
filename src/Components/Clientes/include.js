@@ -1,7 +1,7 @@
 import React from 'react';
 import { CrudList } from '../Crud/index.js';
 import Modal from '../Utils/Modal/index.js';
-import Home from '../Home/index.js';
+import Agenda from '../Agenda/index.js';
 import Consulta from '../Consulta/index.js';
 import CadastrarConsulta from '../Consulta/Cadastrar/index.js';
 import CadastrarFicha from '../ClientesFichas/Cadastrar/index.js';
@@ -69,7 +69,7 @@ const Include = ({ list, ignoreTableActions, onSelect }) => {
             )}
             {action?.type === 'agenda' && (
                 <Modal show={true} size="xl" title="Calendário da agenda" showHide={close} noBtnConcluir={true} labelCanelar="Fechar">
-                    <Home defaultFilters={{ pessoa_id: action.id }} />
+                    <Agenda defaultFilters={{ pessoa_id: action.id }} />
                 </Modal>
             )}
             {action?.type === 'nova_ficha' && (
