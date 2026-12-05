@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
     faCalendarAlt, faUser, faCashRegister, faHandHoldingUsd, faNotesMedical, faFolderOpen, faExchangeAlt,
-    faFileAlt, faUserMd, faSpa, faCog, faPlus,
+    faFileAlt, faUserMd, faSpa, faCog, faPlus, faFileInvoiceDollar,
 } from '@fortawesome/free-solid-svg-icons';
 import { UserContex } from '../../Context/UserContex.js';
 import estilos from './MenuBotoes.module.css';
@@ -16,6 +16,7 @@ const INTERNAL_SHORTCUTS = [
     { label: 'Ordens de serviço', icon: faFileAlt, url: '/ordem/servico/painel' },
     { label: 'Serviços', icon: faSpa, url: '/servico/painel' },
     { label: 'Contas a receber', icon: faHandHoldingUsd, url: '/financeiro/contas_receber' },
+    { label: 'Contas a pagar', icon: faFileInvoiceDollar, url: '/financeiro/contas_pagar' },
     { label: 'Caixas', icon: faCashRegister, url: '/financeiro/caixa' },
     { label: 'Movimentações', icon: faExchangeAlt, url: '/financeiro/movimentacoes/painel' },
     { label: 'Profissionais', icon: faUserMd, url: '/profissionais/painel' },

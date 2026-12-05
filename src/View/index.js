@@ -32,6 +32,9 @@ import SendMessageWhatsApp from '../Components/CanaisNotificacao/WhatsApp/index.
 import SendEmail from '../Components/CanaisNotificacao/Email/index.js'
 import Configuracoes from '../Components/Configuracoes/index.js'
 import ContasReceberItem from '../Components/ContasReceberItem/index.js'
+import ContasPagar from '../Components/ContasPagar/index.js'
+import ContasPagarItem from '../Components/ContasPagarItem/index.js'
+import Atestados from '../Components/Atestados/index.js'
 import FormaPagamento from '../Components/FormaPagamento/index.js'
 import PlanoPagamento from '../Components/PlanoPagamento/index.js'
 import OperadorFinanceiro from '../Components/OperadorFinanceiro/index.js'
@@ -43,5 +46,5 @@ export {
      NotFound, Login, ProtectedRoute, Clientes, Grupos, ContasReceber, Caixa, Filial, Parametro, Pais,
      Estado, Cidade, Agenda, AgendaLista, CategoriaEvento, Especialidade, Profissionais, DiasExpedienteProfissional, Consulta, ConstrutorFicha, ConstrutorFichaGrupo,
      ConstrutorFichaItem, Servico, OrdemServico, ClientesFichas, MovimentacoesFinanceiras, MenuBotoes, CadastrarCliente, Widgets, PainelHome, CadastrarExternoSimples,
-     SendMessageWhatsApp, SendEmail, Configuracoes, ContasReceberItem, FormaPagamento, PlanoPagamento, OperadorFinanceiro, CartaoCreditoBandeira, Vendedor, OSMotivoCancelamento
+     SendMessageWhatsApp, SendEmail, Configuracoes, ContasReceberItem, ContasPagar, ContasPagarItem, Atestados, FormaPagamento, PlanoPagamento, OperadorFinanceiro, CartaoCreditoBandeira, Vendedor, OSMotivoCancelamento
 }

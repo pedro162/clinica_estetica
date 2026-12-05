@@ -84,9 +84,8 @@ const FormBaixarContasReceber = forwardRef(({ id, record, setCarregando, onSucce
                             <CaixaSelectField required md={6} />
                             <FormField
                                 name="vr_pago"
-                                label="Valor recebido (R$)"
-                                type="number"
-                                step="0.01"
+                                label="Valor recebido"
+                                type="money"
                                 min="0"
                                 required
                                 md={6}
@@ -96,10 +95,10 @@ const FormBaixarContasReceber = forwardRef(({ id, record, setCarregando, onSucce
 
                         <div className={estilosCrud.formSection}>Ajustes</div>
                         <Row>
-                            <FormField name="vr_juros" label="Juros (R$)" type="number" step="0.01" min="0" md={3} />
-                            <FormField name="vr_multa" label="Multa (R$)" type="number" step="0.01" min="0" md={3} />
-                            <FormField name="vr_acrescimo" label="Acréscimo (R$)" type="number" step="0.01" min="0" md={3} />
-                            <FormField name="vr_desconto" label="Desconto (R$)" type="number" step="0.01" min="0" md={3} />
+                            <FormField name="vr_juros" label="Juros" type="money" min="0" md={3} />
+                            <FormField name="vr_multa" label="Multa" type="money" min="0" md={3} />
+                            <FormField name="vr_acrescimo" label="Acréscimo" type="money" min="0" md={3} />
+                            <FormField name="vr_desconto" label="Desconto" type="money" min="0" md={3} />
                             <Col xs={12} md={6} className="mb-3">
                                 <Form.Label className="mb-1">Valor final da baixa</Form.Label>
                                 <Form.Control size="sm" readOnly value={FORMAT_MONEY(valorFinalBaixa(values))} className="fw-bold" />

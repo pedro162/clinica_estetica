@@ -13,7 +13,7 @@ import { toNumber } from '../constants.js';
 const isBlank = (value) => String(value ?? '').trim() === '';
 const toDateInput = (value) => (value ? String(value).slice(0, 10) : '');
 
-const toInitialValues = (record) => ({
+const toInitialValues = (record, initialValues = {}) => ({
     filial_id: record?.filial_id ?? '',
     pessoa_id: record?.pessoa_id ?? '',
     vrLiquido: record?.vrLiquido ?? '',
@@ -23,6 +23,10 @@ const toInitialValues = (record) => ({
     dtVencimento: toDateInput(record?.dtVencimento),
     documento: record?.documento ?? '',
     descricao: record?.descricao ?? '',
+    // Origem do lançamento (ex.: 'atendimentos' + id). Vazios não são enviados (toPayload).
+    referencia: '',
+    referencia_id: '',
+    ...initialValues,
 });
 
 /** Regras de negócio do lançamento (a API aceita tudo como "sometimes"). */
@@ -61,6 +65,10 @@ const PagamentoFields = () => {
     const planos = Array.isArray(forma?.plano_pagamento) ? forma.plano_pagamento : [];
     const operadores = Array.isArray(forma?.operador_financeiro) ? forma.operador_financeiro : [];
     const usaOperador = forma?.hasOperadorFinanceiro === 'yes' || operadores.length > 0;
+    const semPlanos = Boolean(values.forma_pagamento_id) && !loading && Boolean(forma) && planos.length === 0;
+    const placeholderPlano = !values.forma_pagamento_id ? 'Escolha a forma primeiro'
+        : loading ? 'Carregando planos...'
+            : semPlanos ? 'Nenhum plano vinculado' : 'Selecione...';
 
     const onChangeForma = (ev) => {
         setFieldValue('forma_pagamento_id', ev.target.value);
@@ -86,8 +94,9 @@ const PagamentoFields = () => {
                 type="select"
                 required
                 md={4}
-                options={toOptions(planos, { placeholder: values.forma_pagamento_id ? 'Selecione...' : 'Escolha a forma primeiro' })}
-                disabled={!values.forma_pagamento_id || loading}
+                options={toOptions(planos, { placeholder: placeholderPlano })}
+                disabled={!values.forma_pagamento_id || loading || semPlanos}
+                help={semPlanos ? 'Vincule um plano a esta forma em Financeiro › Formas de pagamento.' : undefined}
             />
             {usaOperador && (
                 <FormField
@@ -103,7 +112,11 @@ const PagamentoFields = () => {
     );
 };
 
-const FormContasReceber = forwardRef(({ id, record, setCarregando, onSuccess }, ref) => {
+/**
+ * `initialValues` pré-preenche o cadastro (ex.: cobrança gerada a partir de um atendimento)
+ * e `displayValues` traz os nomes exibidos nos campos de busca: { pessoa, filial }.
+ */
+const FormContasReceber = forwardRef(({ id, record, setCarregando, onSuccess, initialValues, displayValues = {} }, ref) => {
     const formikRef = React.useRef();
     const { submit } = useCrudSubmit({
         save: CONTAS_RECEBER_ENDPOINTS.save,
@@ -120,7 +133,7 @@ const FormContasReceber = forwardRef(({ id, record, setCarregando, onSuccess }, 
     return (
         <Formik
             innerRef={formikRef}
-            initialValues={toInitialValues(record)}
+            initialValues={toInitialValues(record, initialValues)}
             enableReinitialize={true}
             validate={validate}
             onSubmit={(values) => submit(toPayload(values, id))}
@@ -132,7 +145,7 @@ const FormContasReceber = forwardRef(({ id, record, setCarregando, onSuccess }, 
                             name="pessoa_id"
                             label="Cliente"
                             required
-                            displayValue={record?.pessoa?.name ?? record?.name}
+                            displayValue={record?.pessoa?.name ?? record?.name ?? displayValues.pessoa}
                             fetchOptions={CLIENTES_ALL_POST}
                             searchComponent={Clientes}
                             modalTitle="Escolha o cliente"
@@ -141,7 +154,7 @@ const FormContasReceber = forwardRef(({ id, record, setCarregando, onSuccess }, 
                             name="filial_id"
                             label="Filial"
                             required
-                            displayValue={record?.name_filial ?? record?.filial?.name}
+                            displayValue={record?.name_filial ?? record?.filial?.name ?? displayValues.filial}
                             fetchOptions={FILIAIS_ALL_POST}
                             searchComponent={Filial}
                             modalTitle="Escolha a filial"
@@ -150,7 +163,7 @@ const FormContasReceber = forwardRef(({ id, record, setCarregando, onSuccess }, 
 
                     <div className={estilosCrud.formSection}>Cobrança</div>
                     <Row>
-                        <FormField name="vrLiquido" label="Valor (R$)" type="number" step="0.01" min="0" required md={4} />
+                        <FormField name="vrLiquido" label="Valor" type="money" min="0" required md={4} />
                         <FormField name="dtVencimento" label="Vencimento" type="date" required md={4} />
                         <FormField name="documento" label="Documento" maxLength={255} md={4} />
                         <PagamentoFields />

@@ -6,7 +6,7 @@ import {
   NotFound, Login, ProtectedRoute, Clientes, Grupos, ContasReceber, Caixa, Filial, Parametro, Pais, Estado, Cidade, Agenda, AgendaLista,
   CategoriaEvento, Especialidade, Profissionais, DiasExpedienteProfissional, Consulta, ConstrutorFicha, ConstrutorFichaGrupo, ConstrutorFichaItem, Servico,
   OrdemServico, ClientesFichas, MovimentacoesFinanceiras, PainelHome, CadastrarExternoSimples, SendMessageWhatsApp, SendEmail,
-  Configuracoes, ContasReceberItem, FormaPagamento, PlanoPagamento, OperadorFinanceiro, CartaoCreditoBandeira, Vendedor,
+  Configuracoes, ContasReceberItem, ContasPagar, ContasPagarItem, Atestados, FormaPagamento, PlanoPagamento, OperadorFinanceiro, CartaoCreditoBandeira, Vendedor,
   OSMotivoCancelamento
 } from './View/index.js'
 import { Router, Route, Switch } from 'react-router'
@@ -42,10 +42,13 @@ const PROTECTED_ROUTES = [
   { path: '/consulta/index', component: Consulta },
   { path: '/consulta/criar', component: CadastrarExternoSimples },
   { path: '/fichas/index', component: ClientesFichas },
+  { path: '/atestados/index', component: Atestados },
 
   // Financeiro
   { path: '/financeiro/contas_receber', component: ContasReceber },
   { path: '/financeiro/contas_receber/item', component: ContasReceberItem },
+  { path: '/financeiro/contas_pagar', component: ContasPagar },
+  { path: '/financeiro/contas_pagar/item', component: ContasPagarItem },
   { path: '/financeiro/movimentacoes/painel', component: MovimentacoesFinanceiras },
   { path: '/financeiro/caixa', component: Caixa },
   { path: '/financeiro/formas-pagamento', component: FormaPagamento },

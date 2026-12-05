@@ -61,7 +61,7 @@ const FormServico = forwardRef(({ id, record, setCarregando, onSuccess }, ref) =
                 <form onSubmit={handleSubmit} id="FormServico" noValidate>
                     <Row>
                         <FormField name="name" label="Nome" required autoFocus maxLength={255} />
-                        <FormField name="vrServico" label="Valor (R$)" type="number" min={0} step="0.01" required md={3} />
+                        <FormField name="vrServico" label="Valor" type="money" min={0} required md={3} />
                         <FormField name="type" label="Tipo" type="select" options={TIPO_SERVICO_OPTIONS} md={3} />
                         <FormField name="unidade" label="Unidade" maxLength={255} help="Ex.: sessão, hora, mês" />
                         <FormField name="descricao" label="Descrição" type="textarea" maxLength={255} md={12} />

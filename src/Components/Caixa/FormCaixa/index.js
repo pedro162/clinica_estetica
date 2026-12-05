@@ -99,14 +99,13 @@ const FormCaixa = forwardRef(({ id, record, setCarregando, onSuccess }, ref) => 
 
                     <div className={estilosCrud.formSection}>Valores</div>
                     <Row>
-                        <FormField name="vrMin" label="Valor mínimo (R$)" type="number" min={0} step="0.01" md={4} />
-                        <FormField name="vrMax" label="Valor máximo (R$)" type="number" min={0} step="0.01" md={4} />
+                        <FormField name="vrMin" label="Valor mínimo" type="money" min={0} md={4} />
+                        <FormField name="vrMax" label="Valor máximo" type="money" min={0} md={4} />
                         <FormField
                             name="vrSaldo"
-                            label="Saldo inicial (R$)"
-                            type="number"
+                            label="Saldo inicial"
+                            type="money"
                             min={0}
-                            step="0.01"
                             md={4}
                             disabled={Boolean(id)}
                             help={id ? 'O saldo é atualizado pelas movimentações.' : undefined}

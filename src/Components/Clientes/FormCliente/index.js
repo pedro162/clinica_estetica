@@ -131,7 +131,7 @@ const FormCliente = forwardRef(({ id, record, setCarregando, onSuccess }, ref) =
                     <Row>
                         <FormField name="name" label="Nome" required autoFocus maxLength={255} />
                         <FormField name="name_opcional" label="Sobrenome / nome social" maxLength={255} />
-                        <FormField name="documento" label="CPF / CNPJ" required maxLength={18} md={3} />
+                        <FormField name="documento" label="CPF / CNPJ" type="cpfcnpj" required md={3} />
                         <FormField name="documento_complementar" label="RG" maxLength={255} md={3} />
                         <FormField name="nascimento_fundacao" label="Nascimento" type="date" md={3} />
                         <FormField name="sexo" label="Sexo" type="select" required options={SEXO_OPTIONS} md={3} />
@@ -147,14 +147,14 @@ const FormCliente = forwardRef(({ id, record, setCarregando, onSuccess }, ref) =
 
                     <div className={estilosCrud.formSection}>Contato</div>
                     <Row>
-                        <FormField name="celular" label="Celular" type="tel" required md={4} />
-                        <FormField name="telefone" label="Telefone fixo" type="tel" md={4} />
+                        <FormField name="celular" label="Celular" type="phone" required md={4} />
+                        <FormField name="telefone" label="Telefone fixo" type="phone" md={4} />
                         <FormField name="email" label="E-mail" type="email" md={4} />
                     </Row>
 
                     <div className={estilosCrud.formSection}>Endereço</div>
                     <Row>
-                        <FormField name="cep" label="CEP" required maxLength={9} md={3} />
+                        <FormField name="cep" label="CEP" type="cep" required md={3} />
                         <FormField name="logradouro" label="Logradouro" required maxLength={255} md={7} />
                         <FormField name="numero" label="Número" required maxLength={20} md={2} />
                         <FormField name="complemento" label="Complemento / ponto de referência" maxLength={255} />

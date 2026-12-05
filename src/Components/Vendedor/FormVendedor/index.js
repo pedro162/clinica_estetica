@@ -88,8 +88,8 @@ const FormVendedor = forwardRef(({ id, record, setCarregando, onSuccess }, ref) 
 					<div className={estilosCrud.formSection}>Metas</div>
 					<Row>
 						<FormField name="metaPositivacao" label="Meta de positivação" type="number" min={0} required md={4} />
-						<FormField name="metaFaturamento" label="Meta de faturamento" type="number" step="0.01" min={0} required md={4} />
-						<FormField name="metaMargem" label="Meta de margem (%)" type="number" step="0.01" min={0} required md={4} />
+						<FormField name="metaFaturamento" label="Meta de faturamento" type="money" min={0} required md={4} />
+						<FormField name="metaMargem" label="Meta de margem" type="percent" min={0} required md={4} />
 					</Row>
 
 					<div className={estilosCrud.formSection}>Acesso</div>
