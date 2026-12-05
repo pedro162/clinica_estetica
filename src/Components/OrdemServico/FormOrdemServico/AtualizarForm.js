@@ -17,6 +17,7 @@ import Swal from 'sweetalert2'
 
 
 import { TOKEN_POST, CLIENT_ID, CLIENT_SECRET, SERVICO_SAVE_POST, SERVICO_ALL_POST, ORDEM_SERVICO_FINALIZAR_POST, CLIENTES_ALL_POST, PROFISSIONAIS_ALL_POST } from '../../../api/endpoints/geral.js'
+import useErrorAlert from '../../../Hooks/useErrorAlert.js';
 
 
 const AtualizarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdemServico, idOrdemServico, showModalCriarOrdemServico, setShowModalCriarOrdemServico, callback, atualizarOrdemServico, setAtualizarOrdemServico, carregando }) => {
@@ -77,15 +78,14 @@ const AtualizarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdem
 		if (json) {
 			setDataFiliais(json)
 		} else {
-
-			dialogClassName = { 'modal-90w modal-os-fullscreen-mobile'}
+			setDataFiliais([]);
 		}
 	}
 
 	const dataToFormOrdemServico = () => {
 		let obj = {
 			filial_id: '', vrTotal: '',
-			status: '', observacao: '', dsArquivo: '', pessoa_id: '', pessoa_rca_id: '', filial_id: '', user_id: '', user_update_id: '', active: '', deleted_at: '', created_at: '', updated_at: '', vr_final: '', vr_desconto: '', pct_acrescimo: '', vr_acrescimo: '', profissional_id: '', pct_desconto: ''
+			status: '', observacao: '', dsArquivo: '', pessoa_id: '', pessoa_rca_id: '', user_id: '', user_update_id: '', active: '', deleted_at: '', created_at: '', updated_at: '', vr_final: '', vr_desconto: '', pct_acrescimo: '', vr_acrescimo: '', profissional_id: '', pct_desconto: ''
 		}
 
 		let data = dataOrdemServicoChoice
@@ -194,15 +194,7 @@ const AtualizarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdem
 
 	}, []);
 
-	if (error) {
-		Swal.fire({
-			icon: "error",
-			title: "Oops...",
-			text: error,
-			footer: '',
-			confirmButtonColor: "#07B201",
-		});
-	}
+	useErrorAlert(error);
 
 	return (
 

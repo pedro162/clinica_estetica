@@ -17,6 +17,7 @@ import Swal from 'sweetalert2'
 
 
 import { TOKEN_POST, CLIENT_ID, CLIENT_SECRET, ORDEM_SERVICO_UPDATE_POST, MOTIVOS_CANCEL_OS_ALL_POST } from '../../../api/endpoints/geral.js'
+import useErrorAlert from '../../../Hooks/useErrorAlert.js';
 
 
 const AtualizarCabecalhoForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdemServico, idOrdemServico, showModalCriarOrdemServico, setShowModalCriarOrdemServico, callback, cancelarOrdemServico, setAtualizarCabecalhoOrdemServico, carregando }) => {
@@ -112,16 +113,7 @@ const AtualizarCabecalhoForm = ({ dataOrdemServicoChoice, setDataOrdemServico, s
 
 	}, [])
 
-	if (error) {
-		Swal.fire({
-			icon: "error",
-			title: "Oops...",
-			text: error,
-			footer: '',
-			confirmButtonColor: "#07B201",
-			//width:'20rem',
-		});
-	}
+	useErrorAlert(error);
 
 	return (
 

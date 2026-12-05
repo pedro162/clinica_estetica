@@ -18,6 +18,7 @@ import { FORMAT_CALC_COD, FORMAT_MONEY } from '../../../functions/index.js'
 import Swal from 'sweetalert2'
 import { TOKEN_POST, CLIENT_ID, CLIENT_SECRET, SERVICO_SAVE_POST, SERVICO_ALL_POST, ORDEM_SERVICO_FINALIZAR_PROCEDIMENTO_POST, CLIENTES_ALL_POST, PROFISSIONAIS_ALL_POST } from '../../../api/endpoints/geral.js'
 import Details from '../Visualizar/details.js';
+import useErrorAlert from '../../../Hooks/useErrorAlert.js';
 
 const FinalizarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdemServico, idOrdemServico, showModalCriarOrdemServico, setShowModalCriarOrdemServico, callback, FinalizarOrdemServico, setFinalizarOrdemServico, carregando }) => {
 
@@ -70,7 +71,7 @@ const FinalizarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdem
 		let obj = {
 			id: '', filial_id: '', vrTotal: '',
 			status: '', observacao: '', dsArquivo: '', pessoa_id: '',
-			pessoa_rca_id: '', filial_id: '', user_id: '', user_update_id: '',
+			pessoa_rca_id: '', user_id: '', user_update_id: '',
 			active: '', deleted_at: '', created_at: '', updated_at: '', vr_final: '',
 			vr_desconto: '', pct_acrescimo: '', vr_acrescimo: '', profissional_id: '',
 			pct_desconto: '', pessoa: {}, rca: {}, profissional: {},
@@ -168,15 +169,7 @@ const FinalizarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdem
 		return obj;
 	}
 
-	if (error) {
-		Swal.fire({
-			icon: "error",
-			title: "Oops...",
-			text: error,
-			footer: '',
-			confirmButtonColor: "#07B201",
-		});
-	}
+	useErrorAlert(error);
 
 	const FormModal = () => {
 		return (
@@ -228,7 +221,7 @@ const FinalizarForm = ({ dataOrdemServicoChoice, setDataOrdemServico, setIdOrdem
 									(<Load />)
 									:
 									(
-										<FormModal />
+										FormModal()
 									)
 							}
 

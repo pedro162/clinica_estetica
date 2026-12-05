@@ -7,7 +7,6 @@ import ExternalHeader from './ExternalHeader.js'
 
 const Header = (props) => {
     const { isAuthenticated, userLogout, getUser, dataUser, loading } = React.useContext(UserContex)
-    console.log(isAuthenticated)
     if (!isAuthenticated()) {
         return <></>
 
@@ -78,16 +77,15 @@ const Header = (props) => {
                             <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/fichas/index" >Fichas</Link></NavDropdown.Item>
 
                         </NavDropdown>
-                        <NavDropdown title="Profissonais" id="collasible-nav-dropdown">
+                        <NavDropdown title="Profissionais" id="collasible-nav-dropdown">
                             <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/especialidades/painel" >Especialidades</Link></NavDropdown.Item>
                             <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/profissionais/painel" >Profissionais</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/categoria/eventos/painel" >Horários profissionais</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/categoria/eventos/painel" >Dias profissionais</Link></NavDropdown.Item>
+                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/profissionais/dias-expediente" >Dias de expediente</Link></NavDropdown.Item>
 
                         </NavDropdown>
                         <NavDropdown title="Agenda" id="collasible-nav-dropdown">
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/agenda/painel" >Lidata da agenda</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/agenda/calendario" >Calendario de agenda</Link></NavDropdown.Item>
+                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/agenda/painel" >Lista da agenda</Link></NavDropdown.Item>
+                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/agenda/calendario" >Calendário da agenda</Link></NavDropdown.Item>
 
                         </NavDropdown>
                         {/* <NavDropdown title="Fiscal" id="collasible-nav-dropdown">

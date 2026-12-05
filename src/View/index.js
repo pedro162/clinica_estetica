@@ -12,12 +12,11 @@ import Estado from '../Components/Estado/index.js'
 import Cidade from '../Components/Cidade/index.js'
 import Filial from '../Components/Filial/index.js'
 import Parametro from '../Components/Parametro/index.js'
-import User from '../Components/User/index.js'
 import Agenda from '../Components/Agenda/index.js'
-import AgendaEvento from '../Components/AgendaEvento/index.js'
 import CategoriaEvento from '../Components/CategoriaEvento/index.js'
 import Especialidade from '../Components/EspecialidadeProfissional/index.js'
 import Profissionais from '../Components/Profissionais/index.js'
+import DiasExpedienteProfissional from '../Components/DiasExpedienteProfissional/index.js'
 import Consulta from '../Components/Consulta/index.js'
 import ConstrutorFicha from '../Components/ConstrutorFicha/index.js'
 import ConstrutorFichaGrupo from '../Components/ConstrutorFichaGrupo/index.js'
@@ -30,7 +29,7 @@ import MenuBotoes from '../Components/MenuBotoes/index.js'
 import CadastrarCliente from '../Components/Clientes/Cadastrar/index.js'
 import Widgets from '../Components/Widgets/index.js'
 import PainelHome from '../Components/Home/Painel.js'
-import CadastrarExternoSimples from '../Components/Consulta/Cadastrar/CadastrarExternoSimples.js'
+import CadastrarExternoSimples from '../Components/Consulta/Externo/CadastrarExternoSimples.js'
 import SendMessageWhatsApp from '../Components/CanaisNotificacao/WhatsApp/index.js'
 import SendEmail from '../Components/CanaisNotificacao/Email/index.js'
 import Configuracoes from '../Components/Configuracoes/index.js'
@@ -43,8 +42,8 @@ import Vendedor from '../Components/Vendedor/index.js'
 import OSMotivoCancelamento from '../Components/OSMotivoCancelamento/index.js'
 
 export {
-     Home, NotFound, Login, ProtectedRoute, PainelInicial, Clientes, Grupos, ContasReceber, Caixa, Filial, Parametro, User, Pais,
-     Estado, Cidade, Agenda, AgendaEvento, CategoriaEvento, Especialidade, Profissionais, Consulta, ConstrutorFicha, ConstrutorFichaGrupo,
+     Home, NotFound, Login, ProtectedRoute, PainelInicial, Clientes, Grupos, ContasReceber, Caixa, Filial, Parametro, Pais,
+     Estado, Cidade, Agenda, CategoriaEvento, Especialidade, Profissionais, DiasExpedienteProfissional, Consulta, ConstrutorFicha, ConstrutorFichaGrupo,
      ConstrutorFichaItem, Servico, OrdemServico, ClientesFichas, MovimentacoesFinanceiras, MenuBotoes, CadastrarCliente, Widgets, PainelHome, CadastrarExternoSimples,
      SendMessageWhatsApp, SendEmail, Configuracoes, ContasReceberItem, FormaPagamento, PlanoPagamento, OperadorFinanceiro, CartaoCreditoBandeira, Vendedor, OSMotivoCancelamento
 }

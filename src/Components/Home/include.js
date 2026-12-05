@@ -355,7 +355,6 @@ const Include = ({dataEstado, loadingData, callBack, setMostarFiltros, tpViewCho
 
                         {
                             id:atual?.id,
-                            propsRow:{id:(atual.id)},
                             data_format:atual?.data_format,
                             hora:atual?.hora,
                             mainLabel:atual?.descricao,

@@ -4,6 +4,7 @@ import AlertaDismissible from '../../Utils/Alerta/AlertaDismissible.js'
 import { FORMAT_DATA_PT_BR, FORMAT_MONEY } from '../../../functions/index.js'
 import estilos from './Visualizar.module.css'
 import Swal from 'sweetalert2'
+import useErrorAlert from '../../../Hooks/useErrorAlert.js';
 
 const Details = ({ dataOrdemServicoChoice, carregando, error }) => {
 
@@ -120,15 +121,7 @@ const Details = ({ dataOrdemServicoChoice, carregando, error }) => {
 
     const dataFormatDetails = dataToDetails();
 
-    if (error) {
-        Swal.fire({
-            icon: "error",
-            title: "Oops...",
-            text: error,
-            footer: '',
-            confirmButtonColor: "#07B201",
-        });
-    }
+    useErrorAlert(error);
 
     return (
         <>

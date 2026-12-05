@@ -1,63 +1,54 @@
-import React from 'react';
-import useFetch from '../../../Hooks/useFetch.js';
-import {TOKEN_POST, CLIENT_ID,CLIENT_SECRET, CONSULTA_ONE_GET, GRUPOS_ALL_POST} from '../../../api/endpoints/geral.js'
-import {UserContex} from '../../../Context/UserContex.js'
-import FormCancelarConsulta from '../FormCancelarConsulta/index.js'
-import Pesquisar from '../Pesquisar/index.js'
-import Modal from '../../Utils/Modal/index.js'
-import Load from '../../Utils/Load/index.js'
-import {Col, Row} from 'react-bootstrap';
-import AlertaDismissible from '../../Utils/Alerta/AlertaDismissible'
+import React, { forwardRef, useImperativeHandle } from 'react';
+import { Formik } from 'formik';
+import { Row } from 'react-bootstrap';
+import { CrudFormModal, FormField, useCrudSubmit } from '../../Crud/index.js';
+import Details from '../Visualizar/details.js';
+import { CONSULTA_ENDPOINTS } from '../Routes/index.js';
 
-const Cancelar = ({idConsulta, setIdConsulta, callback, cancelarConsulta, setCancelarConsulta})=>{
+const FormCancelarConsulta = forwardRef(({ id, record, setCarregando, onSuccess }, ref) => {
+    const formikRef = React.useRef();
+    const { submit } = useCrudSubmit({
+        update: CONSULTA_ENDPOINTS.cancel,
+        id,
+        setCarregando,
+        onSuccess,
+        successMessage: 'Atendimento cancelado',
+    });
 
-    
-    const [showModalCancelarConsulta, setShowModalCancelarConsulta] = React.useState(false)
-    const [carregando, setCarregando] = React.useState(false)
-    const [dataConsulta, setDataConsulta] = React.useState(null)
-    const [dataGrupo, setDataGrupo] = React.useState(null)
-	const {getToken, dataUser} = React.useContext(UserContex);
+    useImperativeHandle(ref, () => ({
+        submitForm: () => formikRef.current && formikRef.current.handleSubmit(),
+    }));
 
-	const {data, error, request, loading} = useFetch();
-	React.useEffect(()=>{
-		
-		const getConsulta = async ()=>{
-			if(idConsulta > 0){
-				const {url, options} = CONSULTA_ONE_GET(idConsulta, getToken());
-				const {response, json} = await request(url, options);
-				if(json){
-					
-					setDataConsulta(json)
-					setShowModalCancelarConsulta(true)
-					 
-		        }else{
-		        	setDataConsulta([])
-		        }
-			}
-		}
+    return (
+        <>
+            <Details record={record} />
+            <Formik
+                innerRef={formikRef}
+                initialValues={{ ds_cancelamento: '' }}
+                validate={(values) => (String(values.ds_cancelamento).trim().length < 2 ? { ds_cancelamento: 'Informe o motivo do cancelamento' } : {})}
+                onSubmit={(values) => submit(values)}
+            >
+                {({ handleSubmit }) => (
+                    <form onSubmit={handleSubmit} id="FormCancelarConsulta" noValidate>
+                        <Row>
+                            <FormField name="ds_cancelamento" label="Motivo do cancelamento" type="textarea" required autoFocus md={12} />
+                        </Row>
+                    </form>
+                )}
+            </Formik>
+        </>
+    );
+});
 
-		getConsulta();
-		
-	}, [idConsulta])
-
-	/*
-		cancelarConsulta && 
-                <Cancelar setCarregandoDadosConsulta={null} cancelarConsulta={setCancelarConsulta} idConsulta={clientChoice} setDataConsulta={null} setShowModalCancelarConsulta={setShowModalCancelarConsulta} />
-	*/
-	//<Pesquisar idConsulta={idConsulta} setDataConsulta={setDataConsulta} setCarregandoDadosConsulta={setCarregando} />
-	return(
-		<>
-			{! dataConsulta &&
-				<Modal noBtnCancelar={true} noBtnConcluir={true} handleConcluir={()=>null}  title={'Cancelar Consulta'} size="xs" propsConcluir={{}} labelConcluir={''} dialogClassName={''} aria-labelledby={'aria-labelledby'} labelCanelar="" show={setShowModalCancelarConsulta} showHide={()=>{setShowModalCancelarConsulta();}}>
-					<Load/>
-				</Modal>
-			}
-
-			{dataConsulta && 
-				<FormCancelarConsulta setIdConsulta={setIdConsulta} idConsulta={idConsulta} carregando={false} dataConsultaChoice={dataConsulta} setCancelarConsulta={setCancelarConsulta} cancelarConsulta={cancelarConsulta} showModalCancelarConsulta={showModalCancelarConsulta} setShowModalCancelarConsulta={setShowModalCancelarConsulta} callback={callback} />
-			}
-		</>
-	)
-}
+const Cancelar = ({ id, onClose, onSaved }) => (
+    <CrudFormModal
+        title="Cancelar atendimento"
+        id={id}
+        fetchOne={CONSULTA_ENDPOINTS.one}
+        form={FormCancelarConsulta}
+        onClose={onClose}
+        onSaved={onSaved}
+    />
+);
 
 export default Cancelar;

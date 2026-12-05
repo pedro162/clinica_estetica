@@ -64,15 +64,6 @@ const ListMobile = ({children, titulosTableArr, ignoreTableActions, rowsTableArr
 			setSelecionaTodos(false)
 		}
 	}
-
-	React.useEffect(()=>{
-		console.log(selecionados)
-		console.log(selecionaTodos)
-	}, [selecionados, selecionaTodos])
-
-	const opt = [
-			{acao:()=>alert('Aqui'), label:'Editar', propsOption:{}, propsLabel:{}}
-	]
 	
 	let arraySum = {};
 
@@ -120,7 +111,7 @@ const ListMobile = ({children, titulosTableArr, ignoreTableActions, rowsTableArr
 
                                 return(
                                 	
-                                     <Col  key={id+index+arr.length}>
+                                     <Col  key={id > 0 ? id : 'row-'+index}>
 
                                      		<Row className={'pb-2 px-1'}  onClick={
 												()=>{
@@ -145,7 +136,7 @@ const ListMobile = ({children, titulosTableArr, ignoreTableActions, rowsTableArr
 														celBodyTableArr.map((itemCelArr, indexCelArr, arrCelArr)=>{
 
 															return(
-																	<div  key={indexCelArr+arrCelArr.length+itemCelArr.length} >
+																	<div  key={indexCelArr} >
 																		<Row>
 
 																			{

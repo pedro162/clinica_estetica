@@ -73,10 +73,10 @@ const Filter = ({filtersArr, actionsArr, botoesHeader, mostarFiltros,setMostarFi
 										case 'text':
 										case 'email':
 										case 'number':
-											return (<Col {...atributsContainer} ><FormControlInput key={index} data={dados} /></Col>)
+											return (<Col key={index} {...atributsContainer} ><FormControlInput key={index} data={dados} /></Col>)
 										break;
 										case 'select':
-											return (<Col {...atributsContainer} ><FormControlSelect key={index} data={dados} /></Col>)
+											return (<Col key={index} {...atributsContainer} ><FormControlSelect key={index} data={dados} /></Col>)
 										break;
 										case 'radio':
 
@@ -84,7 +84,7 @@ const Filter = ({filtersArr, actionsArr, botoesHeader, mostarFiltros,setMostarFi
 											if(
 												Array.isArray(options) && options.length > 0
 											){
-												return(<Col {...atributsContainer}>
+												return(<Col key={index} {...atributsContainer}>
 													<Row>
 														{
 															options.map((itemOption, indexOption, arrOption)=>{
@@ -95,7 +95,7 @@ const Filter = ({filtersArr, actionsArr, botoesHeader, mostarFiltros,setMostarFi
 														 		let atributsFormControlOption 	= itemOption.hasOwnProperty('atributsFormControl') 		? itemOption.atributsFormControl: {}
 
 														 		let setValueRadio 				= atributsFormControlOption.hasOwnProperty('onChange') 	? atributsFormControlOption.onChange : null; 
-														 		return (<Col xs="12" sm="12" md="6"><Radio setValue={setValueRadio} key={indexOption} hasLabel={hasLabelOption}  propsLabel={atributsFormLabelOption} label={contentLabelOption} {...atributsFormControlOption} /></Col>)
+														 		return (<Col key={indexOption} xs="12" sm="12" md="6"><Radio setValue={setValueRadio} hasLabel={hasLabelOption}  propsLabel={atributsFormLabelOption} label={contentLabelOption} {...atributsFormControlOption} /></Col>)
 
 															})
 														}
@@ -111,10 +111,10 @@ const Filter = ({filtersArr, actionsArr, botoesHeader, mostarFiltros,setMostarFi
 											let propsLabel 	= atributsFormLabel;
 											let setValue 	= atributsFormControl.hasOwnProperty('onChange') ? atributsFormControl.onChange : null; 
 
-											return(<Col {...atributsContainer}><Checkbox setValue={setValue} propsLabel={propsLabel} hasLabel={hasLabel} label={label} {...atributsFormControl} /></Col>)
+											return(<Col key={index} {...atributsContainer}><Checkbox setValue={setValue} propsLabel={propsLabel} hasLabel={hasLabel} label={label} {...atributsFormControl} /></Col>)
 										break;
 										default:
-											return (<Col {...atributsContainer}><FormControlInput key={index} data={dados} /></Col>)
+											return (<Col key={index} {...atributsContainer}><FormControlInput key={index} data={dados} /></Col>)
 										break;
 
 									}								

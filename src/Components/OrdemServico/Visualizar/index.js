@@ -9,6 +9,7 @@ import { Col, Row } from 'react-bootstrap';
 import Swal from 'sweetalert2'
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import useErrorAlert from '../../../Hooks/useErrorAlert.js';
 
 const Visualizar = ({ idOrdemServico, setIdOrdemServico, callback, atualizarOrdemServico, setVisualizarOrdemServico }) => {
 
@@ -96,15 +97,7 @@ const Visualizar = ({ idOrdemServico, setIdOrdemServico, callback, atualizarOrde
 		)
 	}
 
-	if (error) {
-		Swal.fire({
-			icon: "error",
-			title: "Oops...",
-			text: error,
-			footer: '',
-			confirmButtonColor: "#07B201",
-		});
-	}
+	useErrorAlert(error);
 
 	return (
 		<>
@@ -117,7 +110,7 @@ const Visualizar = ({ idOrdemServico, setIdOrdemServico, callback, atualizarOrde
 			{dataOrdemServico &&
 				<Modal
 					handleConcluir={() => { handleConclude(); }}
-					children={<FormModal />}
+					children={FormModal()}
 					title={'Visualizar OrdemServico'}
 					size="lg"
 					dialogClassName={'modal-90w modal-os-fullscreen-mobile'}

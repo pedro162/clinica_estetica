@@ -1,343 +1,76 @@
-import React from 'react';
-import { Formik, ErrorMessage, Field } from 'formik';
-import FormControlInput from '../../FormControl/index.js'
-import FormControlSelect from '../../FormControl/Select.js'
-import { Col, Row } from 'react-bootstrap';
-import Button from '../../FormControl/Button.js';
-import estilos from './FormCidade.module.css'
-import Modal from '../../Utils/Modal/index.js'
-import useFetch from '../../../Hooks/useFetch.js';
-import { UserContex } from '../../../Context/UserContex.js'
-import Load from '../../Utils/Load/index.js'
-import { TOKEN_POST, CLIENT_ID, CLIENT_SECRET, CIDADE_SAVE_POST, CIDADE_UPDATE_POST, CIDADE_ONE_GET } from '../../../api/endpoints/geral.js'
-import Atualizar from '../Atualizar/index.js'
-import Swal from 'sweetalert2'
+import React, { forwardRef, useImperativeHandle } from 'react';
+import { Formik } from 'formik';
+import { Row } from 'react-bootstrap';
+import { FormField, useCrudSubmit, useOptionsList } from '../../Crud/index.js';
+import { toOptions } from '../../../functions/apiData.js';
+import { ESTADO_ENDPOINTS } from '../../Estado/Routes/index.js';
+import { CIDADE_ENDPOINTS } from '../Routes/index.js';
 
-const FormCidade = ({ dataCidadeChoice, dataEstado, setIdCidade, idCidade, showModalCriarCidade, setShowModalCriarCidade, callback, atualizarCadastro, setAtualizarCadastro, carregando }) => {
+const toInitialValues = (record) => ({
+    nmCidade: record?.nmCidade ?? '',
+    cdCidade: record?.cdCidade ?? '',
+    sigla: record?.sigla ?? '',
+    estado_id: record?.estado_id ?? '',
+});
 
-    const { data, error, request, loading } = useFetch();
-    const { getToken, dataUser } = React.useContext(UserContex);
+const isBlank = (value) => String(value ?? '').trim() === '';
 
-    const sendData = async ({
-        nome,
-        cd_cidade,
-        sigla,
-        estado_id
-    }) => {
+/** Regras alinhadas com StoreCityRequest da API. */
+const validate = (values) => {
+    const errors = {};
 
-        const data = {
-            'nmCidade': nome,
-            'cdCidade': cd_cidade,
-            'sigla': sigla,
-            'estado_id': estado_id,
-            'idUser': 1,
-        }
+    ['nmCidade', 'cdCidade', 'estado_id'].forEach((field) => {
+        if (isBlank(values[field])) errors[field] = 'Obrigatório';
+    });
 
-        if (atualizarCadastro == true) {
-            const { url, options } = CIDADE_UPDATE_POST(idCidade, data, getToken());
-            const { response, json } = await request(url, options);
-            if (json) {
-                callback();
-                setShowModalCriarCidade();
-                setAtualizarCadastro(false);
-                setIdCidade(null);
+    if (!errors.nmCidade && String(values.nmCidade).trim().length < 2) errors.nmCidade = 'Informe pelo menos 2 caracteres';
+    if (!isBlank(values.sigla) && String(values.sigla).trim().length < 2) errors.sigla = 'Informe pelo menos 2 caracteres';
 
-                Swal.fire({
-                    icon: "success",
-                    title: "",
-                    text: 'Registrado com sucesso',
-                    footer: '',
-                    confirmButtonColor: "#07B201",
-                });
-            }
+    return errors;
+};
 
-        } else {
-            const { url, options } = CIDADE_SAVE_POST(data, getToken());
-            const { response, json } = await request(url, options);
+const FormCidade = forwardRef(({ id, record, setCarregando, onSuccess }, ref) => {
+    const formikRef = React.useRef();
+    const estados = useOptionsList(ESTADO_ENDPOINTS.all);
+    const { submit } = useCrudSubmit({
+        save: CIDADE_ENDPOINTS.save,
+        update: CIDADE_ENDPOINTS.update,
+        id,
+        setCarregando,
+        onSuccess,
+    });
 
-            callback();
-            setShowModalCriarCidade();
-            setAtualizarCadastro(false);
-            setIdCidade(null);
-
-            Swal.fire({
-                icon: "success",
-                title: "",
-                text: 'Registrado com sucesso',
-                footer: '',
-                confirmButtonColor: "#07B201",
-            });
-
-        }
-
-    }
-
-    const dataToFormCidade = () => {
-        let obj = { nome: '', cd_cidade: '', sigla: '', estado_id: '' }
-
-        let data = null;
-
-        if (dataCidadeChoice?.registro) {
-            data = dataCidadeChoice.registro;
-        }
-
-        if (dataCidadeChoice?.data) {
-            data = dataCidadeChoice.data;
-        }
-
-        if (data) {
-
-            if (data.hasOwnProperty('nmCidade')) {
-                obj.nome = data.nmCidade;
-            }
-
-            if (data.hasOwnProperty('cdCidade')) {
-                obj.cd_cidade = data.cdCidade;
-            }
-            if (data.hasOwnProperty('sigla')) {
-                obj.sigla = data.sigla;
-            }
-            if (data.hasOwnProperty('estado_id')) {
-                obj.estado_id = data.estado_id;
-            }
-
-        }
-
-        return obj;
-    }
-
-    const preparaCidadeToForm = () => {
-        let grupoFormat = [{ label: 'Selecione...', valor: '', props: { selected: 'selected', disabled: 'disabled' } }]
-        if (dataEstado && dataEstado.hasOwnProperty('mensagem')) {
-
-            if (Array.isArray(dataEstado.mensagem) && dataEstado.mensagem.length > 0) {
-                for (let i = 0; !(i == dataEstado.mensagem.length); i++) {
-                    let atual = dataEstado.mensagem[i];
-                    let name = atual.hasOwnProperty('nmEStado') ? atual.nmEStado : '';
-                    let id = atual.hasOwnProperty('id') ? atual.id : '';
-                    grupoFormat.push(
-                        { label: name, valor: id, props: {} }
-                    )
-                }
-
-            }
-
-        }
-
-        return grupoFormat;
-    }
-
-    if (error) {
-        Swal.fire({
-            icon: "error",
-            title: "Oops...",
-            text: error,
-            footer: '',
-            confirmButtonColor: "#07B201",
-        });
-    }
+    useImperativeHandle(ref, () => ({
+        submitForm: () => formikRef.current && formikRef.current.handleSubmit(),
+    }));
 
     return (
-
-        <>
-            <Formik
-                initialValues={{ ...dataToFormCidade() }}
-                enableReinitialize={true}
-                validate={
-                    values => {
-
-                        const errors = {}
-
-                        if (!values.nome) {
-                            errors.nome = "Obrigatório"
-                        }
-
-                        if (!values.cd_cidade) {
-                            errors.cd_cidade = "Obrigatório"
-                        }
-
-                        if (!values.sigla) {
-                            errors.sigla = "Obrigatório"
-                        }
-
-                        if (!values.estado_id) {
-                            errors.estado_id = "Obrigatório"
-                        }
-
-                        return errors;
-                    }
-                }
-
-                onSubmit={async (values, { setSubmitting }) => {
-
-                    await sendData({ ...values });
-
-                }}
-            >
-                {
-                    (
-                        {
-                            values,
-                            errors,
-                            touched,
-                            handleChange,
-                            handleBlur,
-                            handleSubmit,
-                            isSubmitting
-                        }
-                    ) => (
-
-                        <Modal handleConcluir={() => { handleSubmit(); }} title={(atualizarCadastro == true ? 'Atualizar' : 'Cadastrar') + ' Cidade'} size="lg" propsConcluir={{ 'disabled': loading }} labelConcluir={loading ? 'Salvando...' : 'Concluir'} dialogClassName={''} aria-labelledby={'aria-labelledby'} labelCanelar="Fechar" show={showModalCriarCidade} showHide={() => { setShowModalCriarCidade(); setAtualizarCadastro(false); setIdCidade(null); }}>
-                            {
-                                carregando && carregando == true
-                                    ?
-                                    (<Load />)
-                                    :
-                                    (
-                                        <form onSubmit={() => handleSubmit()}>
-                                            <Row className="my-3">
-                                                <Col xs="12" sm="12" md="12">
-                                                    <span className="label_title_grup_forms">Dados básicos</span>
-                                                </Col>
-                                            </Row>
-                                            <Row className="mb-1">
-                                                <Col xs="12" sm="12" md="6">
-                                                    <Field
-                                                        data={
-                                                            {
-                                                                hasLabel: true,
-                                                                contentLabel: 'Nome *',
-                                                                atributsFormLabel: {
-
-                                                                },
-                                                                atributsFormControl: {
-                                                                    type: 'text',
-                                                                    name: 'nome',
-                                                                    placeholder: 'fulano de tal',
-                                                                    id: 'nome',
-                                                                    onChange: handleChange,
-                                                                    onBlur: handleBlur,
-                                                                    value: values.nome,
-                                                                    className: `${estilos.input}`,
-                                                                    size: "sm"
-                                                                },
-                                                                atributsContainer: {
-                                                                    className: ''
-                                                                }
-                                                            }
-                                                        }
-
-                                                        component={FormControlInput}
-                                                    ></Field>
-                                                    <ErrorMessage className="alerta_error_form_label" name="nome" component="div" />
-                                                </Col>
-
-                                                <Col xs="12" sm="12" md="6">
-                                                    <Field
-                                                        data={
-                                                            {
-                                                                hasLabel: true,
-                                                                contentLabel: 'Sigla *',
-                                                                atributsFormLabel: {
-
-                                                                },
-                                                                atributsFormControl: {
-                                                                    type: 'text',
-                                                                    name: 'sigla',
-                                                                    placeholder: 'fulano de tal',
-                                                                    id: 'sigla',
-                                                                    onChange: handleChange,
-                                                                    onBlur: handleBlur,
-                                                                    value: values.sigla,
-                                                                    className: `${estilos.input}`,
-                                                                    size: "sm"
-                                                                },
-                                                                atributsContainer: {
-                                                                    className: ''
-                                                                }
-                                                            }
-                                                        }
-
-                                                        component={FormControlInput}
-                                                    ></Field>
-                                                    <ErrorMessage className="alerta_error_form_label" name="sigla" component="div" />
-                                                </Col>
-                                            </Row>
-
-
-                                            <Row className="mb-1">
-
-                                                <Col xs="12" sm="12" md="6">
-                                                    <Field
-                                                        data={
-                                                            {
-                                                                hasLabel: true,
-                                                                contentLabel: 'CD. Cidade *',
-                                                                atributsFormLabel: {
-
-                                                                },
-                                                                atributsFormControl: {
-                                                                    type: 'text',
-                                                                    name: 'cd_cidade',
-                                                                    placeholder: 'fulano de tal',
-                                                                    id: 'cd_cidade',
-                                                                    onChange: handleChange,
-                                                                    onBlur: handleBlur,
-                                                                    value: values.cd_cidade,
-                                                                    className: estilos.input,
-                                                                    size: "sm"
-                                                                },
-                                                                atributsContainer: {
-                                                                    className: ''
-                                                                }
-                                                            }
-                                                        }
-
-                                                        component={FormControlInput}
-                                                    ></Field>
-                                                    <ErrorMessage className="alerta_error_form_label" name="cd_cidade" component="div" />
-                                                </Col>
-                                                <Col xs="12" sm="12" md="6">
-                                                    <Field
-                                                        data={
-                                                            {
-                                                                hasLabel: true,
-                                                                contentLabel: 'Estado * ',
-                                                                atributsFormLabel: {
-
-                                                                },
-                                                                atributsFormControl: {
-                                                                    type: 'text',
-                                                                    name: 'estado_id',
-                                                                    placeholder: 'fulano de tal',
-                                                                    id: 'estado_id',
-                                                                    onChange: handleChange,
-                                                                    onBlur: handleBlur,
-                                                                    value: values.estado_id,
-                                                                    className: estilos.input,
-                                                                    size: "sm"
-                                                                },
-                                                                options: [...preparaCidadeToForm()],
-                                                                atributsContainer: {
-                                                                    className: ''
-                                                                }
-                                                            }
-                                                        }
-
-                                                        component={FormControlSelect}
-                                                    ></Field>
-                                                    <ErrorMessage className="alerta_error_form_label" name="estado_id" component="div" />
-                                                </Col>
-                                            </Row>
-                                        </form>
-                                    )
-                            }
-                        </Modal>
-                    )
-                }
-            </Formik>
-        </>
-    )
-}
+        <Formik
+            innerRef={formikRef}
+            initialValues={toInitialValues(record)}
+            enableReinitialize={true}
+            validate={validate}
+            onSubmit={(values) => submit(values)}
+        >
+            {({ handleSubmit }) => (
+                <form onSubmit={handleSubmit} id="FormCidade" noValidate>
+                    <Row>
+                        <FormField name="nmCidade" label="Nome" required autoFocus maxLength={255} />
+                        <FormField name="sigla" label="Sigla" maxLength={100} md={2} />
+                        <FormField name="cdCidade" label="Código IBGE" required maxLength={100} md={4} />
+                        <FormField
+                            name="estado_id"
+                            label="Estado"
+                            type="select"
+                            required
+                            options={toOptions(estados.list, { getLabel: (estado) => `${estado.nmEStado} (${estado.sigla})` })}
+                            disabled={estados.loading}
+                        />
+                    </Row>
+                </form>
+            )}
+        </Formik>
+    );
+});
 
 export default FormCidade;

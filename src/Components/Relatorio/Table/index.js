@@ -64,15 +64,6 @@ const Table = ({children, titulosTableArr,ignoreTableActions, rowsTableArr,loadi
 		}
 	}
 
-	React.useEffect(()=>{
-		console.log(selecionados)
-		console.log(selecionaTodos)
-	}, [selecionados, selecionaTodos])
-
-	const opt = [
-		{acao:()=>alert('Aqui'), label:'Editar', propsOption:{}, propsLabel:{}}
-	]
-
 	let arraySum = {};
 
 	return(
@@ -106,11 +97,9 @@ const Table = ({children, titulosTableArr,ignoreTableActions, rowsTableArr,loadi
 								  					titulosTable.map((item, index, arr)=>{
 								  						let labelCelHeadrTable 		= item.hasOwnProperty('label') ? item.label : '';
 								  						let propsLabelHeaderTable 	= item.hasOwnProperty('props') ? item.props: {};
-								  						let rand = Math.floor(Math.random()*999999);
-											  			console.log(labelCelHeadrTable)
 
 
-											  			return <th key={index+arr.length+labelCelHeadrTable+rand} { ...propsLabelHeaderTable} >{labelCelHeadrTable}</th>
+											  			return <th key={index} { ...propsLabelHeaderTable} >{labelCelHeadrTable}</th>
 
 											  		})
 								  				}
@@ -133,16 +122,14 @@ const Table = ({children, titulosTableArr,ignoreTableActions, rowsTableArr,loadi
 					  						id = Number(id);
 
 					  						let acoesRowBodyTable 	= item.hasOwnProperty('acoes') ? item.acoes: {};
-					  						let rand = Math.floor(Math.random()*999999);
 								  			
 								  			return (
-								  				<tr key={index+arr.length+id+'body'+rand} { ...propsRowBodyTable}>
+								  				<tr key={id > 0 ? id : 'row-'+index} { ...propsRowBodyTable}>
 								  					<td><Checkbox type="checkbox" value={id} checked={id > 0 ? selecionados.includes(id) : false} label="" setValue={handleChange} /></td>
 								  					{
 								  						celBodyTableArr && Array.isArray(celBodyTableArr) && celBodyTableArr.length > 0 ? (
 															celBodyTableArr.map((itemCel, indexCel, arrCel)=>{
 
-																let rand = Math.floor(Math.random()*999999);
 
 																let labelCel = itemCel.hasOwnProperty('label') ? itemCel.label :'';
 																let toSum = itemCel.hasOwnProperty('toSum') ? itemCel.toSum :0;
@@ -172,7 +159,7 @@ const Table = ({children, titulosTableArr,ignoreTableActions, rowsTableArr,loadi
 																
 
 																let propsCelBodyTable 	= itemCel.hasOwnProperty('props') ? itemCel.props : {};
-																return <td key={indexCel+id+arrCel.length+'td'+rand} {...propsCelBodyTable} onClick={()=>{if(!ignoreTableActions){setDataMenu(acoesRowBodyTable);setShowModalOptions(true)} }}  >{labelCel}</td>
+																return <td key={indexCel} {...propsCelBodyTable} onClick={()=>{if(!ignoreTableActions){setDataMenu(acoesRowBodyTable);setShowModalOptions(true)} }}  >{labelCel}</td>
 															})
 
 														) : (
@@ -203,10 +190,9 @@ const Table = ({children, titulosTableArr,ignoreTableActions, rowsTableArr,loadi
 										<td key={'__00_tfooter'} ></td>
 										{Object.keys(arraySum).map((ojKey, index, arr)=>{
 											let {valor,isCoin} = arraySum[ojKey]
-											let rand = Math.floor(Math.random()*999999);
 											
 											if(! (String(valor).trim().length > 0)){
-												return <td></td>
+												return <td key={'__'+index+'_tfooter__'}></td>
 											}
 				
 											let valorAtual = '';
@@ -215,7 +201,7 @@ const Table = ({children, titulosTableArr,ignoreTableActions, rowsTableArr,loadi
 											}else{
 												valorAtual = valor;
 											}
-											return <td key={'__'+rand+index+'_tfooter__'} >{valorAtual}</td>
+											return <td key={'__'+index+'_tfooter__'} >{valorAtual}</td>
 										})}
 
 										

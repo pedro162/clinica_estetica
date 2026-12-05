@@ -1,0 +1,84 @@
+.detailsCard {
+    background-color: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 0.75rem;
+    padding: 1.25rem 1.5rem 0.5rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+}
+
+.detailsTitle {
+    color: #1a1a1a;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.detailsLabel {
+    color: #6c757d;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.detailsValue {
+    color: #212529;
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+.formSection {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #36BFEA;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 0.35rem;
+    margin: 0.5rem 0 1rem;
+}
+
+.mobileSearch {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ced4da;
+    border-radius: 24px;
+    padding: 0 0.75rem 0 1rem;
+    background: #fff;
+}
+
+.mobileSearch input {
+    border: none;
+    outline: 0;
+    box-shadow: none !important;
+    height: 46px;
+    flex: 1;
+    background: transparent;
+}
+
+.mobileSearch button {
+    border: none;
+    background: transparent;
+    color: #6c757d;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.2em 0.6em;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badgeYes {
+    composes: badge;
+    background: #e6f7ee;
+    color: #0f7a3d;
+}
+
+.badgeNo {
+    composes: badge;
+    background: #f1f3f5;
+    color: #6c757d;
+}

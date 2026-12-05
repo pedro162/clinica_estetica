@@ -12,6 +12,7 @@ import Load from '../../Utils/Load/index.js'
 import {TOKEN_POST, CLIENT_ID,CLIENT_SECRET, CIDADE_SAVE_POST, CIDADE_UPDATE_POST, CIDADE_ONE_GET} from '../../../api/endpoints/geral.js'
 import Atualizar from '../Atualizar/index.js'
 import Swal from 'sweetalert2'
+import useErrorAlert from '../../../Hooks/useErrorAlert.js';
 
 const FormAgenda = ({dataAgendaChoice, dataEstado, setIdAgenda, idAgenda, showModalCriarAgenda, setShowModalCriarAgenda, callback, atualizarCadastro, setAtualizarCadastro, carregando})=>{
     
@@ -163,16 +164,7 @@ const FormAgenda = ({dataAgendaChoice, dataEstado, setIdAgenda, idAgenda, showMo
     }
     
 
-    if(error){
-        Swal.fire({
-            icon: "error",
-            title: "Oops...",
-            text: error,
-            footer: '',//'<a href="#">Why do I have this issue?</a>'
-            confirmButtonColor: "#07B201",
-            //width:'20rem',
-        });
-    }
+    useErrorAlert(error);
 
 
 	return(

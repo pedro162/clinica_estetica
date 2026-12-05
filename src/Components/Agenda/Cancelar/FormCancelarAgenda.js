@@ -11,6 +11,7 @@ import {FORMAT_DATA_PT_BR} from '../../../functions/index.js'
 import Swal from 'sweetalert2'
 
 import {TOKEN_POST, CLIENT_ID,CLIENT_SECRET, CONSULTA_SAVE_POST, AGENDA_ALL_POST, AGENDA_CANCELAR_POST,CLIENTES_ALL_POST, PROFISSIONAIS_ALL_POST, PROFISSIONAL_DIAS_EXPEDIENTE_ALL_POST} from '../../../api/endpoints/geral.js'
+import useErrorAlert from '../../../Hooks/useErrorAlert.js';
 
 
 const FormCancelarAgenda = ({dataAgendaChoice, setIdAgenda, idAgenda, showModalCancelarAgenda, setShowModalCancelarAgenda, callback, cancelarAgenda, setCancelarAgenda, carregando})=>{
@@ -171,16 +172,7 @@ const FormCancelarAgenda = ({dataAgendaChoice, setIdAgenda, idAgenda, showModalC
 	}
 	const dataFormatCancel = dataToFormCancelarAgenda();
 
-	if(error){
-        Swal.fire({
-            icon: "error",
-            title: "Oops...",
-            text: error,
-            footer: '',//'<a href="#">Why do I have this issue?</a>'
-            confirmButtonColor: "#07B201",
-            //width:'20rem',
-        });
-    }
+	useErrorAlert(error);
     
 	return(
 
