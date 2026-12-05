@@ -61,6 +61,10 @@ const PagamentoFields = () => {
     const planos = Array.isArray(forma?.plano_pagamento) ? forma.plano_pagamento : [];
     const operadores = Array.isArray(forma?.operador_financeiro) ? forma.operador_financeiro : [];
     const usaOperador = forma?.hasOperadorFinanceiro === 'yes' || operadores.length > 0;
+    const semPlanos = Boolean(values.forma_pagamento_id) && !loading && Boolean(forma) && planos.length === 0;
+    const placeholderPlano = !values.forma_pagamento_id ? 'Escolha a forma primeiro'
+        : loading ? 'Carregando planos...'
+            : semPlanos ? 'Nenhum plano vinculado' : 'Selecione...';
 
     const onChangeForma = (ev) => {
         setFieldValue('forma_pagamento_id', ev.target.value);
@@ -86,8 +90,9 @@ const PagamentoFields = () => {
                 type="select"
                 required
                 md={4}
-                options={toOptions(planos, { placeholder: values.forma_pagamento_id ? 'Selecione...' : 'Escolha a forma primeiro' })}
-                disabled={!values.forma_pagamento_id || loading}
+                options={toOptions(planos, { placeholder: placeholderPlano })}
+                disabled={!values.forma_pagamento_id || loading || semPlanos}
+                help={semPlanos ? 'Vincule um plano a esta forma em Financeiro › Formas de pagamento.' : undefined}
             />
             {usaOperador && (
                 <FormField
@@ -150,7 +155,7 @@ const FormContasReceber = forwardRef(({ id, record, setCarregando, onSuccess }, 
 
                     <div className={estilosCrud.formSection}>Cobrança</div>
                     <Row>
-                        <FormField name="vrLiquido" label="Valor (R$)" type="number" step="0.01" min="0" required md={4} />
+                        <FormField name="vrLiquido" label="Valor" type="money" min="0" required md={4} />
                         <FormField name="dtVencimento" label="Vencimento" type="date" required md={4} />
                         <FormField name="documento" label="Documento" maxLength={255} md={4} />
                         <PagamentoFields />

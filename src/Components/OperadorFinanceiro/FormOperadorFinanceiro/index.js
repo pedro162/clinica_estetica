@@ -121,9 +121,9 @@ const FormOperadorFinanceiro = forwardRef(({ id, record, setCarregando, onSucces
 
 					<div className={estilosCrud.formSection}>Valores</div>
 					<Row>
-						<FormField name="vrTarifa" label="Valor da tarifa" type="number" step="0.01" min={0} required md={4} />
-						<FormField name="vrDesconto" label="Valor de desconto" type="number" step="0.01" min={0} required md={4} />
-						<FormField name="vrPorcentagemDesconto" label="Desconto (%)" type="number" step="0.01" min={0} max={100} required md={4} />
+						<FormField name="vrTarifa" label="Valor da tarifa" type="money" min={0} required md={4} />
+						<FormField name="vrDesconto" label="Valor de desconto" type="money" min={0} required md={4} />
+						<FormField name="vrPorcentagemDesconto" label="Desconto" type="percent" min={0} max={100} required md={4} />
 					</Row>
 
 					<div className={estilosCrud.formSection}>Boletos</div>

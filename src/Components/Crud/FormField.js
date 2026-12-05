@@ -1,6 +1,14 @@
 import React from 'react';
 import { useField } from 'formik';
 import { Col, Form } from 'react-bootstrap';
+import { NumericFormat } from 'react-number-format';
+import { TEXT_MASKS, toMaskNumber } from './masks.js';
+
+/** Máscaras numéricas: o Formik guarda o número (ou '' quando vazio), a tela mostra o valor formatado. */
+const NUMBER_MASKS = {
+    money: { prefix: 'R$ ', decimalScale: 2, fixedDecimalScale: true, placeholder: 'R$ 0,00' },
+    percent: { suffix: ' %', decimalScale: 2, fixedDecimalScale: false, placeholder: '0 %' },
+};
 
 /**
  * Campo de formulário integrado ao Formik.
@@ -9,6 +17,9 @@ import { Col, Form } from 'react-bootstrap';
  * <FormField name="tipo" label="Tipo" type="select" options={[{label, value}]} />
  * <FormField name="ids" label="Planos" type="select" multiple options={...} />
  * <FormField name="obs" label="Observação" type="textarea" md={12} />
+ * <FormField name="vrLiquido" label="Valor" type="money" />          // R$ 1.234,56 -> 1234.56
+ * <FormField name="taxa" label="Taxa" type="percent" max={100} />    // 12,5 % -> 12.5
+ * <FormField name="documento" label="CPF / CNPJ" type="cpfcnpj" />  // também: phone, cep
  *
  * Exibe a mensagem de erro de validação somente após o campo ser tocado
  * (ou após a tentativa de envio).
@@ -25,13 +36,57 @@ const FormField = ({
     className = 'mb-3',
     ...inputProps
 }) => {
-    const [field, meta] = useField({ name, multiple: inputProps.multiple });
+    const [field, meta, helpers] = useField({ name, multiple: inputProps.multiple });
     const invalid = Boolean(meta.touched && meta.error);
     const controlId = inputProps.id || `field-${name}`;
 
     let control;
 
-    if (type === 'select') {
+    if (NUMBER_MASKS[type]) {
+        const { min, max, step, ...rest } = inputProps;
+        const minimum = min === undefined ? 0 : Number(min);
+        const maximum = max === undefined ? undefined : Number(max);
+
+        control = (
+            <NumericFormat
+                customInput={Form.Control}
+                size="sm"
+                inputMode="decimal"
+                thousandSeparator="."
+                decimalSeparator=","
+                allowNegative={minimum < 0}
+                isAllowed={({ floatValue }) => floatValue === undefined || maximum === undefined || floatValue <= maximum}
+                {...NUMBER_MASKS[type]}
+                name={field.name}
+                value={toMaskNumber(field.value)}
+                valueIsNumericString={false}
+                onValueChange={({ floatValue }, { source }) => {
+                    if (source === 'prop') return;
+                    helpers.setValue(floatValue === undefined ? '' : floatValue);
+                }}
+                onBlur={field.onBlur}
+                isInvalid={invalid}
+                {...rest}
+            />
+        );
+    } else if (TEXT_MASKS[type]) {
+        const mask = TEXT_MASKS[type];
+
+        control = (
+            <Form.Control
+                type="text"
+                size="sm"
+                inputMode={mask.inputMode}
+                placeholder={mask.placeholder}
+                maxLength={mask.maxLength}
+                {...field}
+                value={mask.format(field.value)}
+                onChange={(ev) => helpers.setValue(mask.format(ev.target.value))}
+                isInvalid={invalid}
+                {...inputProps}
+            />
+        );
+    } else if (type === 'select') {
         const value = inputProps.multiple
             ? (Array.isArray(field.value) ? field.value.map(String) : [])
             : (field.value ?? '');
