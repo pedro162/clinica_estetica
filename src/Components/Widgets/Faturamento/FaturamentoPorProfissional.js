@@ -51,7 +51,7 @@ const FaturamentoPorProfissional = (props)=>{
         { name: 'Profissional 05', vendas: 500 },
     ]
 
-    let fill = ['#8884d8', '#82ca9d', '#ffc658']
+    let fill = ['#9B3F78', '#00968A', '#B07A22']
 
 
     const parseDataProfissional = (dadosRequest)=>{
@@ -112,7 +112,7 @@ const FaturamentoPorProfissional = (props)=>{
 
     const montaDataProfissional = (dadosRequest)=>{
 
-      let coresFiliais = {1:'#8884d8',2:'#82ca9d',3:'#82ca9d',4:'#82ca9d',}
+      let coresFiliais = {1:'#9B3F78',2:'#00968A',3:'#00968A',4:'#00968A',}
       let dataLinhasChart = [
       
       ]
@@ -128,7 +128,7 @@ const FaturamentoPorProfissional = (props)=>{
             let dataKeyAtual = dataKey[idProfissional];
 
             if(!corAtual){
-                corAtual = '#8884d8';
+                corAtual = '#9B3F78';
             }
 
             /*
@@ -211,7 +211,7 @@ const FaturamentoPorProfissional = (props)=>{
 
     return(
         <>
-           <Card className={'mb-5'} title={'Faturamento por profissional'} propsHeader={{className: estilos.titulo_card}} noFooter={true} >
+           <Card className={'h-100'} title={'Faturamento por profissional'} propsHeader={{className: estilos.titulo_card}} noFooter={true} >
                 { loading && <Load/>}
 
                 {!loading && nadaEncontrado && <>Ops... <br/>Nada encontrado!</>}

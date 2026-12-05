@@ -98,7 +98,7 @@ const FormConsultaExterno = ({dataConsultaChoice, dataProfissionais, setIdConsul
                   title: "",
                   text: 'Registrado com sucesso',
                   footer: '',//'<a href="#">Why do I have this issue?</a>'
-                  confirmButtonColor: "#07B201",
+                  confirmButtonColor: "#8C4B6E",
                 });
 
                 callback();
@@ -119,7 +119,7 @@ const FormConsultaExterno = ({dataConsultaChoice, dataProfissionais, setIdConsul
                     title: "",
                     text: 'Registrado com sucesso',
                     footer: '',//'<a href="#">Why do I have this issue?</a>'
-                    confirmButtonColor: "#07B201",
+                    confirmButtonColor: "#8C4B6E",
                   });
 
                 if(callback){

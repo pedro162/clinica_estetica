@@ -370,7 +370,7 @@ const Horario = ({botoesHeader, rowsTableArr, ...props})=>{
 																				return(
 																					<>
 																						
-																							<Col className={'mt-1 p-2'}  style={{backgroundColor:'orange', color:'#000'}} {...propsDate}>
+																							<Col className={'mt-1 p-2'}  style={{backgroundColor:'var(--sb-accent-100)', color:'var(--sb-ink)', borderRadius:'8px'}} {...propsDate}>
 																								<div>
 												                                                	{dados?.hora}
 												                                                </div>

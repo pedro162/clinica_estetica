@@ -82,7 +82,7 @@ const ListMobile = ({children, titulosTableArr, ignoreTableActions, rowsTableArr
 		<>
 
 			<Row>
-                <Col  xs="12" sm="12" md="12" className={'mobile_card_report'} style={{maxHeight:'calc(100vh - 28vh)',  overflowY:'auto'}}>
+                <Col  xs="12" sm="12" md="12" className={'mobile_card_report sb-list'}>
                     {
                         bodyTable && Array.isArray(bodyTable) && bodyTable.length > 0 ? (
                             bodyTable.map((item, index, arr)=>{
@@ -113,7 +113,7 @@ const ListMobile = ({children, titulosTableArr, ignoreTableActions, rowsTableArr
                                 	
                                      <Col  key={id > 0 ? id : 'row-'+index}>
 
-                                     		<Row className={'pb-2 px-1'}  onClick={
+                                     		<Row className={'sb-list-item'}  onClick={
 												()=>{
 													if(!ignoreTableActions){
 														setDataMenu(acoesRowBodyTable);setShowModalOptions(true);
@@ -122,13 +122,13 @@ const ListMobile = ({children, titulosTableArr, ignoreTableActions, rowsTableArr
 												}
 										} style={{...style}} > 
 												{!withoutFirstCol && (
-													<Col xs="2" sm="2" md="2"  style={{textAlign:'left', alignItems:'center', justifyContent:'center', margin:'auto',fontSize:'25pt'}}>
-                                                    	<FontAwesomeIcon size={'sm'} icon={mainIcon}/>
+													<Col xs="2" sm="2" md="2" className={'sb-list-icon-col'}>
+                                                    	<span className={'sb-list-icon'}><FontAwesomeIcon icon={mainIcon}/></span>
                                                	 	</Col>
 												)}
                                                 <Col xs={withoutFirstCol} sm={withoutFirstCol} md={withoutFirstCol}  style={{textAlign:'left', fontSize:'10pt'}}>
                                                 	<Row className={'mb-1'}>
-                                                        <span style={{fontSize:'14pt', fontWeight:'bolder'}} >{titleRow}</span>
+                                                        <span className={'sb-list-title'}>{titleRow}</span>
                                                     </Row>
                                        
                                             	{
@@ -176,7 +176,7 @@ const ListMobile = ({children, titulosTableArr, ignoreTableActions, rowsTableArr
 																						}
 																						
 																						let propsCelBodyTable 	= itemCel.hasOwnProperty('props') ? itemCel.props : {};
-																						return <Col key={indexCel} {...propsCelBodyTable}><span>{title}</span> {labelCel}</Col>
+																						return <Col key={indexCel} {...propsCelBodyTable}><span className={'sb-list-label'}>{title}</span> <span className={'sb-list-value'}>{labelCel}</span></Col>
 																					})
 																				)
 																				:
@@ -193,7 +193,7 @@ const ListMobile = ({children, titulosTableArr, ignoreTableActions, rowsTableArr
 							  					}
 							  					</Col>
 							  				</Row>
-							  				<hr style={{margin:'0',padding:'0'}}/>
+							  				
 
                                      </Col>
                                 )
@@ -202,7 +202,7 @@ const ListMobile = ({children, titulosTableArr, ignoreTableActions, rowsTableArr
 
                         ) : (
                         	nadaEncontrado && <Row>
-                        		<Col style={{textAlign:'center'}} ><span>Ops...</span><br/><span style={{textAlign:'center'}}>Nenhum registro encontrado!</span></Col>
+                        		<Col className={'sb-empty'}><span className={'sb-empty-title'}>Nenhum registro encontrado</span><span>Ajuste os filtros e tente novamente.</span></Col>
                         	</Row>
                         )
                     
@@ -211,14 +211,16 @@ const ListMobile = ({children, titulosTableArr, ignoreTableActions, rowsTableArr
                      {
 						bodyTable && Array.isArray(bodyTable) && bodyTable.length > 0 && usePagination && (
 								<>		
-								{(qtdItemsTo > 0 && qtdItemsTotal > 0) && <div>Mostrando: {qtdItemsTo} de {qtdItemsTotal} registros</div>}							
-								<Pagination className='mt-3'>
+								<div className={'sb-pagination'}>
+								{(qtdItemsTo > 0 && qtdItemsTotal > 0) && <span className={'sb-pagination-info'}>Mostrando {qtdItemsTo} de {qtdItemsTotal}</span>}
+								<Pagination>
 										<Pagination.First onClick={()=>firstPageRout()} />
 										<Pagination.Prev onClick={()=>previousPageRout()} />
 										<Pagination.Item>Página {nrPageAtual ? nrPageAtual : 1} de { totalPageCount ? totalPageCount : 1}</Pagination.Item>
 										<Pagination.Next onClick={()=>nextPageRout()}  />
 										<Pagination.Last onClick={()=>lastPageRout()}  />
 								</Pagination>
+								</div>
 								</>
 								
 							)

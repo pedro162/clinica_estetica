@@ -63,7 +63,7 @@ const FormAgenda = ({dataAgendaChoice, dataEstado, setIdAgenda, idAgenda, showMo
                   title: "",
                   text: 'Registrado com sucesso',
                   footer: '',//'<a href="#">Why do I have this issue?</a>'
-                  confirmButtonColor: "#07B201",
+                  confirmButtonColor: "#8C4B6E",
                 });
             }
 
@@ -89,7 +89,7 @@ const FormAgenda = ({dataAgendaChoice, dataEstado, setIdAgenda, idAgenda, showMo
                   title: "",
                   text: 'Registrado com sucesso',
                   footer: '',//'<a href="#">Why do I have this issue?</a>'
-                  confirmButtonColor: "#07B201",
+                  confirmButtonColor: "#8C4B6E",
                 });
             }
 

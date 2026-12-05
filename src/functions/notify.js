@@ -1,7 +1,7 @@
 import Swal from 'sweetalert2'
 
-export const COLOR_SUCCESS = '#07B201';
-export const COLOR_DANGER = '#dc3545';
+export const COLOR_SUCCESS = '#8C4B6E';
+export const COLOR_DANGER = '#C2445A';
 
 export const notifySuccess = (text = 'Registrado com sucesso', title = '') => Swal.fire({
     icon: 'success',

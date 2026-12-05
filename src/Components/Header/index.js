@@ -1,112 +1,90 @@
 import React from 'react';
-import { Link } from 'react-router-dom/cjs/react-router-dom.min';
+import { Link, useLocation } from 'react-router-dom';
+import { Container, Navbar, Nav, NavDropdown } from 'react-bootstrap';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faSignOutAlt, faThLarge } from '@fortawesome/free-solid-svg-icons';
 import { UserContex } from '../../Context/UserContex.js';
-import { Container, Col, Row, Navbar, Nav, NavDropdown } from 'react-bootstrap';
-import estilos from './Header.module.css'
-import ExternalHeader from './ExternalHeader.js'
+import Brand from './Brand.js';
+import { INTERNAL_MENU, EXTERNAL_MENU } from './menu.js';
+import estilos from './Header.module.css';
 
-const Header = (props) => {
-    const { isAuthenticated, userLogout, getUser, dataUser, loading } = React.useContext(UserContex)
-    if (!isAuthenticated()) {
-        return <></>
+const initialsOf = (name) => String(name || '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('') || '?';
 
-    }
+const Header = () => {
+    const { isAuthenticated, userLogout, dataUser, loading } = React.useContext(UserContex);
+    const { pathname } = useLocation();
+    const [expanded, setExpanded] = React.useState(false);
 
-    if (loading) {
-        return (
-            <Navbar collapseOnSelect expand="lg" className={[estilos.containerHeader]} fixed="top" >
-                <Container fluid>
-                    <Navbar.Brand  ><Link className={[estilos.link, estilos.logo]} to="/" >Stúdio beleza</Link></Navbar.Brand>
-                    <Navbar.Toggle aria-controls="responsive-navbar-nav" />
+    if (!isAuthenticated()) return null;
 
-
-                    <Navbar.Collapse id="responsive-navbar-nav">
-
-                    </Navbar.Collapse>
-                </Container>
-            </Navbar>
-
-        )
-    } 
-
-    const { type, is_system, tenant_id } = dataUser ? dataUser : {};
-
-    if (type == 'external') {
-        return <ExternalHeader />;
-    }
-
-    const handleLinkClick = () => {
-        const navbarToggler = document.querySelector('.navbar-toggler');
-        if (navbarToggler) {
-            navbarToggler.click();
-        }
-    };
+    const menu = dataUser?.type === 'external' ? EXTERNAL_MENU : INTERNAL_MENU;
+    const close = () => setExpanded(false);
+    const isActive = (section) => section.items.some((item) => item.to === pathname);
 
     return (
-        <Navbar collapseOnSelect expand="lg" className={[estilos.containerHeader]} fixed="top" >
-            <Container fluid>
-                <Navbar.Brand  ><Link className={[estilos.link, estilos.logo]} to="/" >Stúdio beleza</Link></Navbar.Brand>
-                <Navbar.Toggle aria-controls="responsive-navbar-nav" />
+        <Navbar expand="lg" fixed="top" className={estilos.navbar} expanded={expanded} onToggle={setExpanded}>
+            <Container fluid className={estilos.inner}>
+                <Navbar.Brand as={Link} to="/" onClick={close} className="me-4">
+                    <Brand />
+                </Navbar.Brand>
+                <Navbar.Toggle aria-controls="main-navbar" className={estilos.toggle} />
 
+                <Navbar.Collapse id="main-navbar">
+                    {!loading && (
+                        <Nav className="me-auto">
+                            <Nav.Link as={Link} to="/home/painel" onClick={close} className={[estilos.navLink, ['/', '/home/painel'].includes(pathname) ? estilos.active : ''].join(' ')}>
+                                <FontAwesomeIcon icon={faThLarge} className={estilos.navIcon} /> Início
+                            </Nav.Link>
 
-                <Navbar.Collapse id="responsive-navbar-nav">
-                    <Nav className="me-auto">
-                        <NavDropdown title="Configurações" id="collasible-nav-dropdown">
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/configuracoes/filial" >Filiais</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/configuracoes/pais" >Paises</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/configuracoes/estado" >Estados</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/configuracoes/cidade" >Cidade</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/configuracoes/sistema" >Sistema</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/configuracoes/construtor/ficha" >Templates de fichas</Link></NavDropdown.Item>
-                        </NavDropdown>
-                        <NavDropdown title="Financeiro" id="collasible-nav-dropdown">
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/financeiro/contas_receber" >Contas a receber</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/financeiro/contas_receber/item" >Contas a receber itens</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/financeiro/movimentacoes/painel" >Movimentações financeiras</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/financeiro/caixa" >Caixas</Link></NavDropdown.Item>
+                            {menu.map((section) => (
+                                <NavDropdown
+                                    key={section.title}
+                                    id={`menu-${section.title}`}
+                                    className={[estilos.navDropdown, isActive(section) ? estilos.active : ''].join(' ')}
+                                    title={<><FontAwesomeIcon icon={section.icon} className={estilos.navIcon} /> {section.title}</>}
+                                >
+                                    {section.items.map((item) => (
+                                        <React.Fragment key={item.to}>
+                                            {item.divider && <NavDropdown.Divider />}
+                                            <NavDropdown.Item as={Link} to={item.to} onClick={close} active={item.to === pathname}>
+                                                <FontAwesomeIcon icon={item.icon} fixedWidth className={estilos.itemIcon} /> {item.label}
+                                            </NavDropdown.Item>
+                                        </React.Fragment>
+                                    ))}
+                                </NavDropdown>
+                            ))}
+                        </Nav>
+                    )}
 
-                        </NavDropdown>
-                        <NavDropdown title="Serviço" id="collasible-nav-dropdown">
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/ordem/servico/painel" >Ordem de serviço</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/servico/painel" >Serviço</Link></NavDropdown.Item>
-                        </NavDropdown>
-                        <NavDropdown title="Clientes" id="collasible-nav-dropdown">
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link style={{ width: '100%', height: '100%' }} onClick={handleLinkClick} to="/clientes/painel" >Clientes</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link style={{ width: '100%', height: '100%' }} onClick={handleLinkClick} to="/grupos/painel" >Grupos</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/consulta/index" >Consultas</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/fichas/index" >Fichas</Link></NavDropdown.Item>
-
-                        </NavDropdown>
-                        <NavDropdown title="Profissionais" id="collasible-nav-dropdown">
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/especialidades/painel" >Especialidades</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/profissionais/painel" >Profissionais</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/profissionais/dias-expediente" >Dias de expediente</Link></NavDropdown.Item>
-
-                        </NavDropdown>
-                        <NavDropdown title="Agenda" id="collasible-nav-dropdown">
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/agenda/painel" >Lista da agenda</Link></NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' ><Link className={[estilos.link]} onClick={handleLinkClick} to="/agenda/calendario" >Calendário da agenda</Link></NavDropdown.Item>
-
-                        </NavDropdown>
-                        {/* <NavDropdown title="Fiscal" id="collasible-nav-dropdown">
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' >Action</NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' >Another action</NavDropdown.Item>
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' >Something</NavDropdown.Item>
-                        </NavDropdown> */}
-
-                    </Nav>
-                    <Nav>
-                        <NavDropdown title="Usuário" id="collasible-nav-dropdown" drop="start">
-                            <NavDropdown.Item className={[estilos.itemMenu]} as='div' >Editar</NavDropdown.Item>
-                            <NavDropdown.Divider />
-                            <NavDropdown.Item onClick={() => userLogout()} className={[estilos.itemMenu]} as='div' >Sair</NavDropdown.Item>
+                    <Nav className="ms-auto">
+                        <NavDropdown
+                            id="menu-usuario"
+                            align="end"
+                            className={estilos.userDropdown}
+                            title={(
+                                <span className={estilos.user}>
+                                    <span className={estilos.avatar}>{initialsOf(dataUser?.name)}</span>
+                                    <span className={estilos.userName}>{dataUser?.name ?? 'Usuário'}</span>
+                                </span>
+                            )}
+                        >
+                            {dataUser?.email && <NavDropdown.ItemText className={estilos.userEmail}>{dataUser.email}</NavDropdown.ItemText>}
+                            {dataUser?.email && <NavDropdown.Divider />}
+                            <NavDropdown.Item onClick={() => { close(); userLogout(); }}>
+                                <FontAwesomeIcon icon={faSignOutAlt} fixedWidth className={estilos.itemIcon} /> Sair
+                            </NavDropdown.Item>
                         </NavDropdown>
                     </Nav>
                 </Navbar.Collapse>
             </Container>
         </Navbar>
-    )
-
-}
+    );
+};
 
 export default Header;

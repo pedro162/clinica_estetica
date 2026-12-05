@@ -52,7 +52,7 @@ const AtualizarCabecalhoForm = ({ dataOrdemServicoChoice, setDataOrdemServico, s
 				title: "",
 				text: 'Registrado com sucesso',
 				footer: '',
-				confirmButtonColor: "#07B201",
+				confirmButtonColor: "#8C4B6E",
 			});
 		}
 	}

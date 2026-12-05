@@ -61,7 +61,7 @@ const FormOrdemServicoIniciar = ({ dataOrdemServicoChoice, setIdOrdemServico, id
 				title: "",
 				text: 'Registrado com sucesso',
 				footer: '',
-				confirmButtonColor: "#07B201",
+				confirmButtonColor: "#8C4B6E",
 			});
 		}
 	}

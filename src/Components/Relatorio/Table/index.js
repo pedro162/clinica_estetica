@@ -1,242 +1,140 @@
 import React from 'react';
-import {Table as TableBootstrap, Row, Col } from 'react-bootstrap';
-import Card from '../../Utils/Card/index.js'
-import Checkbox from '../../FormControl/Checkbox.js'
-import Load from '../../Utils/Load/index.js'
-import MenuOpcoes from '../MenuOpcoes/index.js'
-import {FORMAT_CALC_COD, FORMAT_MONEY} from '../../../functions/index.js'
+import { Table as TableBootstrap } from 'react-bootstrap';
 import Pagination from 'react-bootstrap/Pagination';
+import Card from '../../Utils/Card/index.js';
+import Load from '../../Utils/Load/index.js';
+import MenuOpcoes from '../MenuOpcoes/index.js';
+import { FORMAT_CALC_COD, FORMAT_MONEY } from '../../../functions/index.js';
 
-const Table = ({children, titulosTableArr,ignoreTableActions, rowsTableArr,loading, nadaEncontrado, botoesHeader, usePagination, nrPageAtual, previousPageRout, nextPageRout, firstPageRout, lastPageRout, totalPageCount, qtdItemsTo, qtdItemsTotal, ... props})=>{
-	const titulosTable = titulosTableArr ? titulosTableArr : []
-	const bodyTable =  rowsTableArr ? rowsTableArr : []
-	const [selecionados, setSelecionados] = React.useState([])
-	const [selecionaTodos, setSelecionaTodos] = React.useState(false)	
-    const [showModalOptions, setShowModalOptions] = React.useState(false)
-    const [dataMenu, setDataMenu] = React.useState([])
+/**
+ * Tabela de resultados (desktop).
+ * Clique na linha abre o menu de ações (`acoes` de cada linha), salvo com ignoreTableActions.
+ * Células com `toSum` são totalizadas no rodapé (`isCoin` formata como moeda).
+ */
+const Table = ({
+    titulosTableArr,
+    ignoreTableActions,
+    rowsTableArr,
+    loading,
+    botoesHeader,
+    usePagination,
+    nrPageAtual,
+    previousPageRout,
+    nextPageRout,
+    firstPageRout,
+    lastPageRout,
+    totalPageCount,
+    qtdItemsTo,
+    qtdItemsTotal,
+    title = 'Resultados',
+}) => {
+    const titulos = Array.isArray(titulosTableArr) ? titulosTableArr : [];
+    const rows = Array.isArray(rowsTableArr) ? rowsTableArr : [];
+    const [showModalOptions, setShowModalOptions] = React.useState(false);
+    const [dataMenu, setDataMenu] = React.useState([]);
 
-	const handleChange = (target)=>{
-		let id = target.value;
-		id = Number(id)
+    // Totais do rodapé
+    const totals = {};
+    rows.forEach(({ celBodyTableArr = [] }) => {
+        celBodyTableArr.forEach((cel, index) => {
+            if (!cel?.toSum) return;
+            const current = totals[index] ?? { valor: 0, isCoin: false };
+            totals[index] = {
+                valor: current.valor + Number(FORMAT_CALC_COD(cel.label)),
+                isCoin: current.isCoin || Boolean(cel.isCoin),
+            };
+        });
+    });
+    const hasTotals = Object.keys(totals).length > 0;
+    const colCount = Math.max(titulos.length, 1);
 
-		if(target.checked){
-			setSelecionados([...selecionados, id])
-		}else{
-			setSelecionados(
-				selecionados.filter((item)=>{
-					return item != id
-				})
-			)
-		}
-	}
+    const openActions = (acoes) => {
+        if (ignoreTableActions || !Array.isArray(acoes) || acoes.length === 0) return;
+        setDataMenu(acoes);
+        setShowModalOptions(true);
+    };
 
-	const selecionarTodos = (target)=>{
-		let itens = [];
+    const cardTitle = (
+        <span className="sb-card-title">
+            {title}
+            {qtdItemsTotal > 0 && <span className="sb-count">{qtdItemsTotal}</span>}
+        </span>
+    );
 
-		if(target){
-			if(target.checked){
-				if(bodyTable && Array.isArray(bodyTable) && bodyTable.length > 0){
-					bodyTable.map((item, index, arr)=>{
-			  			
-			  			let propsRowBodyTable 	= item.hasOwnProperty('propsRow') ? item.propsRow: {};
-		  				let id = propsRowBodyTable.hasOwnProperty('id') ? propsRowBodyTable.id: 0;
-		  				id = Number(id);
+    return (
+        <>
+            <Card title={cardTitle} propsCard={{ className: 'cardFilter' }} botoesHeader={botoesHeader} noFooter={true} bodyClassName="p-0">
+                {loading ? (
+                    <div className="py-5"><Load /></div>
+                ) : (
+                    <>
+                        <div className="table-responsive">
+                            <TableBootstrap hover size="sm" className="mb-0 sb-table">
+                                {titulos.length > 0 && (
+                                    <thead>
+                                        <tr>
+                                            {titulos.map((item, index) => (
+                                                <th key={index} {...(item.props || {})}>{item.label ?? ''}</th>
+                                            ))}
+                                        </tr>
+                                    </thead>
+                                )}
+                                <tbody>
+                                    {rows.length > 0 ? rows.map((row, index) => {
+                                        const { celBodyTableArr = [], propsRow = {}, acoes } = row;
+                                        const id = Number(propsRow.id);
+                                        const clickable = !ignoreTableActions && Array.isArray(acoes) && acoes.length > 0;
 
-			  			id = Number(id);
+                                        return (
+                                            <tr key={id > 0 ? id : `row-${index}`} {...propsRow} style={{ cursor: clickable || propsRow.onClick ? 'pointer' : 'default', ...(propsRow.style || {}) }}>
+                                                {celBodyTableArr.map((cel, indexCel) => (
+                                                    <td key={indexCel} {...(cel.props || {})} onClick={() => openActions(acoes)}>{cel.label ?? ''}</td>
+                                                ))}
+                                            </tr>
+                                        );
+                                    }) : (
+                                        <tr>
+                                            <td colSpan={colCount} className="sb-empty">
+                                                <span className="sb-empty-title">Nenhum registro encontrado</span>
+                                                <span>Ajuste os filtros e tente novamente.</span>
+                                            </td>
+                                        </tr>
+                                    )}
+                                </tbody>
+                                {hasTotals && rows.length > 0 && (
+                                    <tfoot>
+                                        <tr>
+                                            {titulos.map((_, index) => (
+                                                <td key={index}>
+                                                    {totals[index] ? (totals[index].isCoin ? FORMAT_MONEY(totals[index].valor) : totals[index].valor) : (index === 0 ? 'Total' : '')}
+                                                </td>
+                                            ))}
+                                        </tr>
+                                    </tfoot>
+                                )}
+                            </TableBootstrap>
+                        </div>
 
-			  			if(id > 0){
-			  				itens.push(id)
-			  			}
-			  			
-					})
-				}
-
-				setSelecionados([...itens])
-				setSelecionaTodos(true)
-			}else{
-				setSelecionados([])
-				setSelecionaTodos(false)
-			}
-			
-
-		}else{
-			setSelecionaTodos(false)
-		}
-	}
-
-	let arraySum = {};
-
-	return(
-		<>
-			<Card
-				title="Relatório"
-				propsCard={{className:'cardFilter'}}
-				botoesHeader={botoesHeader}
-
-			>
-				<div>
-				
-				{
-
-					loading 
-
-					?
-						<Load/>
-					:
-						<>
-							<TableBootstrap striped bordered hover size="sm" style={{width:'100%',maxHeight:'36rem', overflow:'auto'}} className={'mx-2'} >				 
-							  	{
-							  		titulosTable && Array.isArray(titulosTable) && titulosTable.length > 0 ? (
-							  			<thead>
-							  				<tr  >
-							  					<th>
-							  						<Checkbox type="checkbox" checked={selecionaTodos} setValue={selecionarTodos} label="" />
-							  					</th>
-								  				{
-
-								  					titulosTable.map((item, index, arr)=>{
-								  						let labelCelHeadrTable 		= item.hasOwnProperty('label') ? item.label : '';
-								  						let propsLabelHeaderTable 	= item.hasOwnProperty('props') ? item.props: {};
-
-
-											  			return <th key={index} { ...propsLabelHeaderTable} >{labelCelHeadrTable}</th>
-
-											  		})
-								  				}
-							  				</tr>
-							  			</thead>
-							  			
-
-							  	) : ('')
-
-							  	}
-							  <tbody>
-							  	{	
-									
-							  		bodyTable && Array.isArray(bodyTable) && bodyTable.length > 0 ? (
-
-							  			bodyTable.map((item, index, arr)=>{
-					  						let celBodyTableArr 		= item.hasOwnProperty('celBodyTableArr') ? item.celBodyTableArr : [];
-					  						let propsRowBodyTable 	= item.hasOwnProperty('propsRow') ? item.propsRow: {};
-					  						let id = propsRowBodyTable.hasOwnProperty('id') ? propsRowBodyTable.id: 0;
-					  						id = Number(id);
-
-					  						let acoesRowBodyTable 	= item.hasOwnProperty('acoes') ? item.acoes: {};
-								  			
-								  			return (
-								  				<tr key={id > 0 ? id : 'row-'+index} { ...propsRowBodyTable}>
-								  					<td><Checkbox type="checkbox" value={id} checked={id > 0 ? selecionados.includes(id) : false} label="" setValue={handleChange} /></td>
-								  					{
-								  						celBodyTableArr && Array.isArray(celBodyTableArr) && celBodyTableArr.length > 0 ? (
-															celBodyTableArr.map((itemCel, indexCel, arrCel)=>{
-
-
-																let labelCel = itemCel.hasOwnProperty('label') ? itemCel.label :'';
-																let toSum = itemCel.hasOwnProperty('toSum') ? itemCel.toSum :0;
-																
-																let isCoin              = itemCel.hasOwnProperty('isCoin') ? itemCel.isCoin :0;
-																if(arraySum[indexCel] && arraySum[indexCel].hasOwnProperty("isCoin")){
-																	if(isCoin){
-																		arraySum[indexCel]['isCoin'] = isCoin;
-																	}
-																	if(toSum){
-																		arraySum[indexCel]['valor'] = Number(FORMAT_CALC_COD(labelCel)) + Number(FORMAT_CALC_COD(arraySum[indexCel]['valor']))
-																	}else{
-																		arraySum[indexCel]['valor'] = ''
-																	}
-																}else{
-																	arraySum[indexCel] = {'isCoin':'','valor':''}
-																	if(isCoin){
-																		arraySum[indexCel]['isCoin'] = isCoin;
-																	}
-																	if(toSum){
-																		arraySum[indexCel]['valor'] = Number(FORMAT_CALC_COD(labelCel)) + Number(FORMAT_CALC_COD(arraySum[indexCel]['valor']))
-																	}else{
-																		arraySum[indexCel]['valor'] = ''
-																	}
-
-																}
-																
-
-																let propsCelBodyTable 	= itemCel.hasOwnProperty('props') ? itemCel.props : {};
-																return <td key={indexCel} {...propsCelBodyTable} onClick={()=>{if(!ignoreTableActions){setDataMenu(acoesRowBodyTable);setShowModalOptions(true)} }}  >{labelCel}</td>
-															})
-
-														) : (
-															<td colSpan={titulosTable.length + 1} className="text-center">
-																Nenhum registro encontrado
-															</td>
-														)
-								  					}
-								  				</tr>
-								  			)
-								  			
-
-								  		})
-
-							  		) : (
-										<tr>
-											<td colSpan={titulosTable.length + 1} className="text-center">
-												Nenhum registro encontrado
-											</td>
-										</tr>
-									)
-				  					
-				  				}				    
-							  </tbody>
-							  <tfoot>
-								{arraySum && (
-									<tr>
-										<td key={'__00_tfooter'} ></td>
-										{Object.keys(arraySum).map((ojKey, index, arr)=>{
-											let {valor,isCoin} = arraySum[ojKey]
-											
-											if(! (String(valor).trim().length > 0)){
-												return <td key={'__'+index+'_tfooter__'}></td>
-											}
-				
-											let valorAtual = '';
-											if(isCoin){
-												valorAtual = FORMAT_MONEY(valor);
-											}else{
-												valorAtual = valor;
-											}
-											return <td key={'__'+index+'_tfooter__'} >{valorAtual}</td>
-										})}
-
-										
-									</tr>
-
-								)}
-								
-							  </tfoot>
-							</TableBootstrap>
-							{
-								usePagination && (
-										<>	
-											{(qtdItemsTo > 0 && qtdItemsTotal > 0) && <div>Mostrando: {qtdItemsTo} de {qtdItemsTotal} registros</div>}									
-											<Pagination>
-													<Pagination.First onClick={()=>firstPageRout()} />
-													<Pagination.Prev onClick={()=>previousPageRout()} />
-													<Pagination.Item>Página {nrPageAtual ? nrPageAtual : 1} de { totalPageCount ? totalPageCount : 1}</Pagination.Item>
-													<Pagination.Next onClick={()=>nextPageRout()}  />
-													<Pagination.Last onClick={()=>lastPageRout()}  />
-											</Pagination>
-										</>
-									)
-
-
-
-							}
-						</>
-					
-				}
-				
-				</div>
-			</Card>
-			<MenuOpcoes showModal={showModalOptions} setShowModal={setShowModalOptions} opcoes={dataMenu} />
-		</>
-		)
-}
+                        {usePagination && rows.length > 0 && (
+                            <div className="sb-pagination px-3 py-2">
+                                {qtdItemsTo > 0 && qtdItemsTotal > 0 && (
+                                    <span className="sb-pagination-info">Mostrando {qtdItemsTo} de {qtdItemsTotal}</span>
+                                )}
+                                <Pagination>
+                                    <Pagination.First onClick={() => firstPageRout && firstPageRout()} />
+                                    <Pagination.Prev onClick={() => previousPageRout && previousPageRout()} />
+                                    <Pagination.Item active>Página {nrPageAtual || 1} de {totalPageCount || 1}</Pagination.Item>
+                                    <Pagination.Next onClick={() => nextPageRout && nextPageRout()} />
+                                    <Pagination.Last onClick={() => lastPageRout && lastPageRout()} />
+                                </Pagination>
+                            </div>
+                        )}
+                    </>
+                )}
+            </Card>
+            <MenuOpcoes showModal={showModalOptions} setShowModal={setShowModalOptions} opcoes={dataMenu} />
+        </>
+    );
+};
 
 export default Table;

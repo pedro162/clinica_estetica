@@ -1,10 +1,10 @@
 .c_load{
-    animation: is-rotating 1s infinite;
-    border: 10px solid #e5e5e5;
+    animation: is-rotating 0.8s linear infinite;
+    border: 4px solid var(--sb-primary-100);
     border-radius: 50%;
-    border-top-color: #51d4db;
-    height: 80px;
-    width: 80px;
+    border-top-color: var(--sb-primary);
+    height: 44px;
+    width: 44px;
     text-align: center;
     margin: auto;
 }

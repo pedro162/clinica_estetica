@@ -1,139 +1,66 @@
 import React from 'react';
-import estilos from './MenuBotoes.module.css'
-import { Link } from 'react-router-dom/cjs/react-router-dom.min';
-import {Col, Row, Button } from 'react-bootstrap';
-import { faHome, faSearch, faCog, faFlag, faBuilding, faGlobe, faPlus, faCity, faTimes, faHandHolding, faUser, faUsers, faFolderOpen, faClone, faFileAlt, faTasks, faUserMd, faList, faCalendarAlt,faCoins, faPuzzlePiece } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {UserContex} from '../../Context/UserContex.js'
+import { Link } from 'react-router-dom';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+    faCalendarAlt, faUser, faCashRegister, faHandHoldingUsd, faNotesMedical, faFolderOpen, faExchangeAlt,
+    faFileAlt, faUserMd, faSpa, faCog, faPlus,
+} from '@fortawesome/free-solid-svg-icons';
+import { UserContex } from '../../Context/UserContex.js';
+import estilos from './MenuBotoes.module.css';
 
-const MenuBotoes = (props)=>{
-    const {getToken, dataUser, isMobile, historyUser} = React.useContext(UserContex);
-    const {type, is_system, tenant_id} = dataUser ? dataUser : {};
-    
-    let botoesRotas = [        
-        {
-            'label':'Agenda',
-            'iconLabel':<FontAwesomeIcon icon={faCalendarAlt} />,
-            'url':'/agenda/calendario',
-        },
-        {
-            'label':'Clientes',
-            'iconLabel':<FontAwesomeIcon icon={faUser} />,
-            'url':'/clientes/painel',
-        },
-        {
-            'label':'Caixa',
-            'iconLabel':<FontAwesomeIcon icon={faCoins} />,
-            'url':'/financeiro/caixa',
-        },
-        {
-            'label':'C. receber',
-            'iconLabel':<FontAwesomeIcon icon={faHandHolding} />,
-            'url':'/financeiro/contas_receber',
-        },
-        {
-            'label':'Consulta',
-            'iconLabel':<FontAwesomeIcon icon={faPlus} />,
-            'url':'/consulta/index',
-        },
-        {
-            'label':'Cons. realizadas',
-            'iconLabel':<FontAwesomeIcon icon={faClone} />,
-            'url':'/consulta/index',
-        },
-        {
-            'label':'Fichas',
-            'iconLabel':<FontAwesomeIcon icon={faFolderOpen} />,
-            'url':'/fichas/index',
-        },
-        {
-            'label':'M. caixa',
-            'iconLabel':<FontAwesomeIcon icon={faList} />,
-            'url':'/financeiro/movimentacoes/painel',
-        },
-        {
-            'label':'O. serviço',
-            'iconLabel':<FontAwesomeIcon icon={faFileAlt} />,
-            'url':'/ordem/servico/painel',
-        },
-        {
-            'label':'Profissionais',
-            'iconLabel':<FontAwesomeIcon icon={faUserMd} />,
-            'url':'/profissionais/painel',
-        },
-        {
-            'label':'Serviços',
-            'iconLabel':<FontAwesomeIcon icon={faTasks} />,
-            'url':'/servico/painel',
-        },
-        {
-            'label':'Config...',
-            'iconLabel':<FontAwesomeIcon icon={faCog} />,
-            'url':'/configuracoes/sistema',
-        },
+const INTERNAL_SHORTCUTS = [
+    { label: 'Agenda', icon: faCalendarAlt, url: '/agenda/calendario' },
+    { label: 'Atendimentos', icon: faNotesMedical, url: '/consulta/index' },
+    { label: 'Clientes', icon: faUser, url: '/clientes/painel' },
+    { label: 'Fichas', icon: faFolderOpen, url: '/fichas/index' },
+    { label: 'Ordens de serviço', icon: faFileAlt, url: '/ordem/servico/painel' },
+    { label: 'Serviços', icon: faSpa, url: '/servico/painel' },
+    { label: 'Contas a receber', icon: faHandHoldingUsd, url: '/financeiro/contas_receber' },
+    { label: 'Caixas', icon: faCashRegister, url: '/financeiro/caixa' },
+    { label: 'Movimentações', icon: faExchangeAlt, url: '/financeiro/movimentacoes/painel' },
+    { label: 'Profissionais', icon: faUserMd, url: '/profissionais/painel' },
+    { label: 'Configurações', icon: faCog, url: '/configuracoes/sistema' },
+];
 
-    ]
+const EXTERNAL_SHORTCUTS = [
+    { label: 'Agendar', icon: faPlus, url: '/consulta/criar' },
+    { label: 'Agenda', icon: faCalendarAlt, url: '/agenda/calendario' },
+    { label: 'Atendimentos', icon: faNotesMedical, url: '/consulta/index' },
+    { label: 'Fichas', icon: faFolderOpen, url: '/fichas/index' },
+];
 
-    if(type=='external'){
-        botoesRotas = [
-        
-            {
-                'label':'Agenda',
-                'iconLabel':<FontAwesomeIcon icon={faCalendarAlt} />,
-                'url':'/agenda/calendario',
-            },
-            {
-                'label':'Consulta',
-                'iconLabel':<FontAwesomeIcon icon={faPlus} />,
-                'url':'/consulta/criar',
-            },
-            {
-                'label':'Cons. realizadas',
-                'iconLabel':<FontAwesomeIcon icon={faClone} />,
-                'url':'/consulta/index',
-            },
-            {
-                'label':'Fichas',
-                'iconLabel':<FontAwesomeIcon icon={faFolderOpen} />,
-                'url':'/fichas/index',
-            },
+const saudacao = () => {
+    const hora = new Date().getHours();
+    if (hora < 12) return 'Bom dia';
+    if (hora < 18) return 'Boa tarde';
+    return 'Boa noite';
+};
 
-        ]
-    }
+/** Tela inicial no celular: saudação + atalhos. */
+const MenuBotoes = () => {
+    const { dataUser } = React.useContext(UserContex);
+    const shortcuts = dataUser?.type === 'external' ? EXTERNAL_SHORTCUTS : INTERNAL_SHORTCUTS;
+    const firstName = String(dataUser?.name || '').trim().split(/\s+/)[0];
+    const hoje = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
 
-    return(
-        <>            
-            <Row className={estilos.estilo_container_botoes_menu}>
-                <Col>
-                    <Row style={{marginTop:'20pt'}}>
-                    
-                    {
-                        Array.isArray(botoesRotas) && botoesRotas.length > 0  ? (
-                                botoesRotas.map(({label, iconLabel, url}, index, arr)=>{
+    return (
+        <div className={estilos.container}>
+            <div className={estilos.hero}>
+                <span className={estilos.date}>{hoje}</span>
+                <h1 className={estilos.greeting}>{saudacao()}{firstName ? `, ${firstName}` : ''}</h1>
+                <p className={estilos.subtitle}>O que vamos fazer hoje?</p>
+            </div>
 
-                                    return(
-                                        <Col sm='4' xs='4' md='4' key={'MenuBotoes_'+index}  className={'my-2'} >
-                                             <Link className={null}  to={url} style={{width:'100%', height:'100%'}} >
-                                                <Button style={{alignItems: 'center', width: '100%', height: '80pt', color: '#FFF', backgroundColor: 'rgba(204, 204, 204, 0.2)', border: 'none', boxShadow:'2px 2px 4px #ddd', display: 'flex', flexDirection: 'column', alignSelf: 'center' }}>
-                                                    <span style={{fontSize:'32pt', marginTop: 'auto', color:'#74D4F2', opacity: '1 !important', fontWeight:'bolder'}} >{iconLabel}</span>
-                                                    <span className={estilos.estilo_label_button}>{label}</span>
-                                                </Button>
-
-                                            </Link>
-                                        </Col>
-
-                                    ) 
-                                })
-
-                            ) : (null)
-                    }
-                    
-                    </Row>
-                </Col>
-            </Row>
-         </>
-
-    )
-}
+            <div className={estilos.grid}>
+                {shortcuts.map(({ label, icon, url }) => (
+                    <Link key={label} to={url} className={estilos.tile}>
+                        <span className={estilos.tileIcon}><FontAwesomeIcon icon={icon} /></span>
+                        <span className={estilos.tileLabel}>{label}</span>
+                    </Link>
+                ))}
+            </div>
+        </div>
+    );
+};
 
 export default MenuBotoes;

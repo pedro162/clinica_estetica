@@ -50,7 +50,7 @@ const Visualizar = ({ idOrdemServico, setIdOrdemServico, callback, atualizarOrde
 							title: "Oops...",
 							text: erroValidaao,
 							footer: '',
-							confirmButtonColor: "#07B201",
+							confirmButtonColor: "#8C4B6E",
 						});
 					} else {
 						setDataOrdemServico(json)

@@ -1,5 +1,6 @@
 import React from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import './theme/theme.css';
 import './App.css';
 import {
   Home, NotFound, Login, ProtectedRoute, Clientes, Grupos, ContasReceber, Caixa, Filial, Parametro, Pais, Estado, Cidade, Agenda,
@@ -76,12 +77,12 @@ const PROTECTED_ROUTES = [
 function App() {
 
   return (
-    <div className="px-2">
+    <div className="app-shell">
       <Router history={history}>
         <UserStorange>
           <Header />
-          <Container fluid className={'container_mobile'} >
-            <main className={"main_class"}>
+          <Container fluid className="app-main">
+            <main>
               <Switch>
                 <Route path="/usuario/login" component={Login} />
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { CrudList } from '../Crud/index.js';
+import { CrudList, StatusBadge } from '../Crud/index.js';
 import { FORMAT_DATA_PT_BR, FORMAT_MONEY } from '../../functions/index.js';
 import Modal from '../Utils/Modal/index.js';
 import ContasReceberItem from '../ContasReceberItem/index.js';
@@ -9,18 +9,11 @@ import Atualizar from './Atualizar/index.js';
 import Visualizar from './Visualizar/index.js';
 import Baixar from './Baixar/index.js';
 
-/** Destaque visual por situação (classes do bootstrap). */
-const rowClass = (row) => {
-    if (row.status === 'pago') return 'text-success';
-    if (row.status === 'devolvido') return 'text-muted';
-    return '';
-};
-
 const COLUMNS = [
     { label: 'Código', key: 'id', mobile: false },
     { label: 'Cliente', key: 'name', mobile: false, minWidth: '160px' },
     { label: 'Filial', key: 'name_filial', mobile: false },
-    { label: 'Situação', render: (row) => <span className={rowClass(row)}>{statusContaReceberLabel(row.status)}</span> },
+    { label: 'Situação', render: (row) => <StatusBadge value={row.status} label={statusContaReceberLabel(row.status)} /> },
     { label: 'Cobrança', render: (row) => row.name_cob_tp ?? row.cdCobrancaTipo, mobile: false },
     { label: 'Valor', render: (row) => FORMAT_MONEY(row.vrLiquido) },
     { label: 'Pago', render: (row) => FORMAT_MONEY(row.vrPago), mobile: false },

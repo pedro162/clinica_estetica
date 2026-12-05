@@ -2,7 +2,7 @@ import React from 'react';
 import { Col, Row, Button } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSearch, faPlus, faChevronUp, faChevronDown, faBroom } from '@fortawesome/free-solid-svg-icons';
+import { faSearch, faPlus, faChevronUp, faChevronDown, faEraser } from '@fortawesome/free-solid-svg-icons';
 import Filter from '../Relatorio/Filter/index.js';
 import Breadcrumbs from '../Helper/Breadcrumbs.js';
 import MobileSearch from './MobileSearch.js';
@@ -16,7 +16,7 @@ import MobileSearch from './MobileSearch.js';
  * breadcrumbs: [{ label, to? }] (o "Início" é adicionado automaticamente)
  * mobileSearchField: nome do filtro usado na busca rápida do mobile
  * onCadastrar / cadastrarLabel: botão de cadastro (omitir para esconder)
- * hideHeader: oculta breadcrumbs (útil quando a tela é usada como seletor em modal)
+ * hideHeader: oculta breadcrumbs e título (tela aberta dentro de um modal ou como seletor)
  */
 const CrudPage = ({
     title,
@@ -45,43 +45,49 @@ const CrudPage = ({
 
     const acoesBottomCard = [
         {
+            label: 'Limpar',
+            icon: <FontAwesomeIcon icon={faEraser} />,
+            props: { onClick: limpar, className: 'btn btn-sm btn-outline-secondary' },
+        },
+        {
             label: 'Pesquisar',
             icon: <FontAwesomeIcon icon={faSearch} />,
             props: { onClick: () => pesquisar(), className: 'btn btn-sm botao_success' },
         },
-        {
-            label: 'Limpar',
-            icon: <FontAwesomeIcon icon={faBroom} />,
-            props: { onClick: limpar, className: 'btn btn-sm btn-secondary mx-2' },
-        },
-        onCadastrar && {
-            label: cadastrarLabel,
-            icon: <FontAwesomeIcon icon={faPlus} />,
-            props: { onClick: onCadastrar, className: 'btn btn-sm btn-secondary' },
-        },
-    ].filter(Boolean);
+    ];
+
+    const botaoCadastrar = onCadastrar && (
+        <Button variant="primary" size="sm" className="px-3" onClick={onCadastrar}>
+            <FontAwesomeIcon icon={faPlus} /> {cadastrarLabel}
+        </Button>
+    );
 
     const acoesHeaderCard = [
         {
             label: '',
-            icon: <FontAwesomeIcon icon={mostrarFiltros ? faChevronDown : faChevronUp} />,
-            props: { onClick: () => setMostrarFiltros(!mostrarFiltros), className: 'btn btn-sm btn-secondary' },
+            icon: <FontAwesomeIcon icon={mostrarFiltros ? faChevronUp : faChevronDown} />,
+            props: { onClick: () => setMostrarFiltros(!mostrarFiltros), className: 'btn btn-sm btn-light', title: mostrarFiltros ? 'Recolher filtros' : 'Expandir filtros' },
         },
     ];
 
     return (
         <>
-            {!hideHeader && (
-                <Breadcrumbs
-                    items={[
-                        { props: {}, label: <Link to={'/home/painel'}>Início</Link> },
-                        ...breadcrumbs.map(({ label, to }) => ({ props: {}, label: to ? <Link to={to}>{label}</Link> : label })),
-                        { props: {}, label: title },
-                    ]}
-                    buttonFiltroMobile={true}
-                    setMostarFiltros={setMostrarFiltros}
-                    mostarFiltros={mostrarFiltros}
-                />
+            {!hideHeader ? (
+                <div className="sb-page-header">
+                    <div>
+                        <Breadcrumbs
+                            items={[
+                                { props: {}, label: <Link to={'/home/painel'}>Início</Link> },
+                                ...breadcrumbs.map(({ label, to }) => ({ props: {}, label: to ? <Link to={to}>{label}</Link> : label })),
+                                { props: { active: true }, label: title },
+                            ]}
+                        />
+                        <h1 className="sb-page-title">{title}</h1>
+                    </div>
+                    {botaoCadastrar && <div className="sb-page-actions">{botaoCadastrar}</div>}
+                </div>
+            ) : (
+                botaoCadastrar && <div className="d-flex justify-content-end mb-2">{botaoCadastrar}</div>
             )}
 
             <Row>
@@ -96,18 +102,13 @@ const CrudPage = ({
                     />
                 </Col>
 
-                <Col xs="12" className={'mobile_card_report pt-3'} style={{ backgroundColor: '#FFF' }}>
+                <Col xs="12" className={'mobile_card_report mb-3'}>
                     <MobileSearch
                         value={filters[mobileSearchField]}
                         onChange={(value) => setFilterValue(mobileSearchField, value)}
                         onSearch={() => pesquisar()}
                         placeholder={mobileSearchPlaceholder}
                     />
-                    {onCadastrar && (
-                        <Button className={'btn btn-sm btn-secondary rounded-pill mb-2'} onClick={onCadastrar}>
-                            <FontAwesomeIcon icon={faPlus} /> {cadastrarLabel}
-                        </Button>
-                    )}
                 </Col>
 
                 <Col xs="12">

@@ -1,5 +1,5 @@
 import React from 'react';
-import { CrudList } from '../Crud/index.js';
+import { CrudList, StatusBadge } from '../Crud/index.js';
 import { FORMAT_DATA_PT_BR, FORMAT_MONEY } from '../../functions/index.js';
 import Modal from '../Utils/Modal/index.js';
 import MovimentacoesFinanceiras from '../MovimentacoesFinanceiras/index.js';
@@ -14,7 +14,7 @@ const COLUMNS = [
     { label: 'Código', key: 'id', mobile: false },
     { label: 'Conta a receber', key: 'conta_receber_id' },
     { label: 'Cliente', render: clienteDoItem, mobile: false, minWidth: '160px' },
-    { label: 'Situação', render: (row) => statusItemLabel(row.status) },
+    { label: 'Situação', render: (row) => <StatusBadge value={row.status} label={statusItemLabel(row.status)} /> },
     { label: 'Forma', render: (row) => row.forma_pagamento?.name ?? row.cdCobrancaTipo, mobile: false },
     { label: 'Valor', render: (row) => FORMAT_MONEY(row.vrLiquido) },
     { label: 'Pago', render: (row) => FORMAT_MONEY(row.vrPago) },

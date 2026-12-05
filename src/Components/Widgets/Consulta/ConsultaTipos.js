@@ -45,7 +45,7 @@ const ConsultaTipos = (props)=>{
         ]
     }
 
-    let fill = ['#8884d8', '#82ca9d', '#ffc658']
+    let fill = ['#9B3F78', '#00968A', '#B07A22']
 
     /*{ name: 'Grupo A', value: 400 },
   { name: 'Grupo B', value: 300 },
@@ -124,8 +124,8 @@ const ConsultaTipos = (props)=>{
 
     const montaDataFilial = (dadosRequest)=>{
 
-      let coresFiliais = {1:'#8884d8',2:'#82ca9d',3:'#82ca9d',4:'#82ca9d',}
-      let dataLinhasChart = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#0088FE', '#00C49F', '#FFBB28', '#FF8042']
+      let coresFiliais = {1:'#9B3F78',2:'#00968A',3:'#00968A',4:'#00968A',}
+      let dataLinhasChart = ['#9B3F78', '#00968A', '#B07A22', '#4A63C8', '#DB5A63']
 
       let {dataReturn, dataKey} = parseDataFilial(dadosRequest)
 
@@ -175,7 +175,7 @@ const ConsultaTipos = (props)=>{
 
     return(
         <>
-            <Card className={'mb-5'} title={'Tipos de atendimentos'} propsHeader={{className: estilos.titulo_card}} noFooter={true} >
+            <Card className={'h-100'} title={'Tipos de atendimentos'} propsHeader={{className: estilos.titulo_card}} noFooter={true} >
                 <Row>
                     <Col style={{display:'flex', flexDirection:'column', alignItems:'center'}} >
                         {<PieChart widthChart={300} heightChart={300} titleChart={'Tipos de atendimentos'} dataChart={dataConsultaTipo} dataKey={'value'} dataChartColors={dataLinhasConsultaTipo} />}

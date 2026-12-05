@@ -1,5 +1,5 @@
 import React from 'react';
-import { CrudList } from '../Crud/index.js';
+import { CrudList, StatusBadge } from '../Crud/index.js';
 import { FORMAT_DATA_PT_BR } from '../../functions/index.js';
 import { tipoAtendimentoLabel, prioridadeLabel, statusAtendimentoLabel, isAtendimentoEncerrado } from './constants.js';
 import Cancelar from './Cancelar/index.js';
@@ -14,7 +14,7 @@ const COLUMNS = [
     { label: 'Tipo', render: (row) => tipoAtendimentoLabel(row.tipo) },
     { label: 'Data', render: (row) => `${FORMAT_DATA_PT_BR(row.dt_inicio)} ${row.hr_inicio ? String(row.hr_inicio).slice(0, 5) : ''}` },
     { label: 'Prioridade', render: (row) => prioridadeLabel(row.prioridade) },
-    { label: 'Status', render: (row) => statusAtendimentoLabel(row.status) },
+    { label: 'Status', render: (row) => <StatusBadge value={row.status} label={statusAtendimentoLabel(row.status)} /> },
 ];
 
 /**
